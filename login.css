@@ -1,0 +1,25 @@
+@font-face {
+    font-family: 'Open Sans';
+    src: url();
+}
+#form{
+    height: 400px;
+    width: 360px;
+    background-color: #d48e18;
+    border-radius:20px;
+    border: 8px solid #442c02;
+}
+.jersey-10-regular {
+  font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.dotgothic16-regular {
+  font-family: "DotGothic16", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+form label{
+    color:#442c02;
+    font-size: 20px;
+}
