@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrar cuenta - Seven Days</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <main class="contenedor">
+
+        <h2>Borrar cuenta</h2>
+
+        <form id="form" action="borrar_cuenta.php" method="POST" novalidate>
+
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" name="usuario" required>
+            <small id="error-usuario">Introduce tu usuario.</small>
+
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" name="contrasena" required>
+            <small id="error-contrasena">Introduce tu contraseña.</small>
+
+            <label>
+                <input type="checkbox" id="confirmar" name="confirmar" required>
+                Confirmo que quiero borrar mi cuenta.
+            </label>
+            <small id="error-confirmar">Debes confirmar que quieres eliminar tu cuenta.</small>
+
+            <button type="submit" class="entrar">Borrar cuenta</button>
+
+            <div class="botones">
+                <a  href="login.html">
+                    Volver
+                </a>
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>
+
