@@ -1,0 +1,46 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+}
+
+.inicio {
+    width: 100%;
+    height: 100vh;
+    background-image: url("../imagenes/LandingPage.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-align: center;
+    padding-top: 100px;
+}
+
+.titulo {
+    font-family: Georgia, serif;
+    display:flex;
+    justify-content: center;
+    flex-direction: column;
+    font-size: 45px;
+    color: navy;
+    text-decoration: underline;
+}
+
+.boton-comenzar {
+    background-color: transparent;
+    border: 2px solid lime;
+    color: lime;
+    padding: 15px 40px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.boton-comenzar:hover {
+    background-color: lime;
+    color: black;
+}
