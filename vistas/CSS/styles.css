@@ -30,7 +30,7 @@ body {
     text-decoration: underline;
 }
 
-.boton-comenzar {
+#boton-comenzar {
     background-color: transparent;
     border: 2px solid yellow;
     color: yellow;
