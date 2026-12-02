@@ -1,5 +1,5 @@
 <?php
-    require_once "../MODELOS/MPersonaje";
+    require_once "../MODELOS/MPersonaje.php";
 
     class CPersonajes{
         public $vista;

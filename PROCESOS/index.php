@@ -5,7 +5,7 @@
     require_once "../CONTROLADORES/" . $controlador . ".php";
 
     $CControlador=new $controlador;
-    $datos=$CControlador->$metodo;
+    $datos=$CControlador->$metodo();
 
     include $CControlador->vista;
 ?>
