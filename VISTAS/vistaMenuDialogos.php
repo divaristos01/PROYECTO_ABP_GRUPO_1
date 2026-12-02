@@ -7,7 +7,7 @@
 </head>
 <body>
     <h1>MENU DE DIALOGOS</h1>
-        <a href="vistaAlta.html">ALTA DIALOGOS</a>
+        <a href="../VISTAS/vistaAlta.html">ALTA DIALOGOS</a>
     </header>
     <main>
         <table>
