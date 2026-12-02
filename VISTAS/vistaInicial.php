@@ -8,7 +8,7 @@
 <body>
     <header>
         <h1>VISUALIZACION DE PERSONAJES</h1>
-        <a href="vistaMenuDialogos.php">MENU DIALOGOS</a>
+        <a href="../PROCESOS/index.php?controlador=CDialogos&metodo=mostrarInfoDialogos">MENU DIALOGOS</a>
     </header>
     <main>
         <table>
