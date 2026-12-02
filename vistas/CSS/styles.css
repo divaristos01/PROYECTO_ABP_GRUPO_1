@@ -1,0 +1,50 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+}
+
+.inicio {
+    width: 100%;
+    height: 100vh;
+    background-image: url("../imagenes/LandingPage.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-align: center;
+}
+
+.titulo {
+    font-family: "Jersey 10", serif;
+    display:flex;
+    justify-content: center;
+    flex-direction: column;
+    font-size: 90px;
+    color: navy;
+    text-decoration: underline;
+}
+
+#boton-comenzar {
+    background-color: transparent;
+    border: 2px solid yellow;
+    color: yellow;
+    font-family: "DotGothic16", serif;
+    padding: 15px 40px;
+    font-size: 20px;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.boton-comenzar:hover {
+    background-color: yellow;
+    color: white;
+}
