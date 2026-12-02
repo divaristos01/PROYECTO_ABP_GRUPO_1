@@ -21,7 +21,23 @@
                 return true;
             }
             $codigo=$this->conexion->errno;
-
+            if($codigo==1062){
+                //valor repetido en una columna UNIQUE o PRIMARY KEY
+                $this->error="PRIMARY KEY O UNIQUE DUPLICADA.";
+            }elseif($codigo==1452){
+                //la clave ajena tiene un valor que no existe en la tabla referenciada
+                $this->error="El personaje indicado no existe relacionado no existe.";
+            }elseif($codigo==1406){
+                //el texto supera el tamaño de la columna
+                $this->error="Algún dato es demasiado largo.";
+            }elseif($codigo==1366){
+                //el valor no es válido para la columna
+                $this->error="Algún dato tiene un formato incorrecto.";
+            }else{
+                //cualquier otro error
+                $this->error="Error al guardar: " . $this->conexion->error;
+            }
+            return false;
             
         }
     }
