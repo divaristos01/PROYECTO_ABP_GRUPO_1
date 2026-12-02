@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrarse - Seven Days</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <main class="contenedor">
+
+        <h2>Registrarse</h2>
+
+        <form id="form" action="registro.php" method="POST" novalidate>
+
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" name="usuario" required minlength="3">
+            <small id="error-usuario">El usuario debe tener al menos 3 caracteres.</small>
+
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" name="contrasena" required minlength="6">
+            <small id="error-contrasena">Mínimo 6 caracteres y una mayúscula.</small>
+
+            <label for="repetir">Repetir contraseña</label>
+            <input type="password" id="repetir" name="repetir" required>
+            <small id="error-repetir">Las contraseñas no coinciden.</small>
+
+            <button type="submit" class="entrar">Registrarse</button>
+
+            <div class="botones">
+                <input type="button" value="Volver" onclick="window.location.href='login.html'">
+            </div>
+
+        </form>
+    <script type="module" src="../../js/app.js"></script>
+</main>
+
+</body>
+</html>
