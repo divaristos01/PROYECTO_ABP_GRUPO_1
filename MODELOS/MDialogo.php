@@ -15,7 +15,7 @@
         }
 
         public function altaDialogos($idPersonaje, $mensaje){
-            $sql="INSERT INTO Dialogos(idPersonaje, mensaje) VALUES ($idPersonaje, $mensaje)";
+            $sql="INSERT INTO Dialogos(idPersonaje, mensaje) VALUES ('$idPersonaje', '$mensaje')";
             
             if($this->conexion->query($sql)){
                 return true;
