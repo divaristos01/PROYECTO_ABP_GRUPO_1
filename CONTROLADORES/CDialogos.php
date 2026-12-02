@@ -14,6 +14,16 @@
             $this->vista="../VISTAS/mensaje.php";
             return $objDialogo->error;
         }
+
+        public function insertarDialogo(){
+            $objDialogo=new Dialogos();
+            $datos=$objDialogo->altaDialogos($_POST["personaje"], $_POST["mensaje"]);
+            $this->vista="../VISTAS/mensaje.php";
+            if(!$datos){
+                return $objDialogo->error;
+            }
+            return "EL DIALOGO SE HA INTRODUCIDO CORRECTAMENTE";
+        }
     }
 
 ?>
