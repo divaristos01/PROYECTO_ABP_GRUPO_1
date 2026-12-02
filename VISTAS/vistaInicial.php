@@ -24,7 +24,6 @@
                         echo "<td>" . $fila['nombre'] . "</td>";
                         echo '<td><img src="' . $fila['sprite'] . '" alt="imagen"></td>';
                         echo '<td><a href="">MODIFICAR</a></td>';
-                        echo '<td><a href="">ELIMINAR</a></td>';
                     echo "</tr>";
                 }
             ?>
