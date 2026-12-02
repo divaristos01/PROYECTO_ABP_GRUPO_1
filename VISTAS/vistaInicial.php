@@ -8,7 +8,7 @@
 <body>
     <header>
         <h1>VISUALIZACION DE PERSONAJES</h1>
-        <a href="vistaMenuDialogos">MENU DIALOGOS</a>
+        <a href="vistaMenuDialogos.php">MENU DIALOGOS</a>
     </header>
     <main>
         <table>
