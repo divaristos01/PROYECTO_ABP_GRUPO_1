@@ -24,5 +24,15 @@
             }
             return "EL DIALOGO SE HA INTRODUCIDO CORRECTAMENTE";
         }
+
+        public function modificarDialogo(){
+            $objDialogo=new Dialogos();
+            $datos=$objDialogo->modificar($_GET["numD"], $_GET["idPers"], $_POST["mensaje"]);
+            $this->vista="../VISTAS/mensaje.php";
+            if(!$datos){
+                return $objDialogo->error;
+            }
+            return "EL DIALOGO SE HA MODIFICADO CORRECTAMENTE";
+        }
     }
 ?>
