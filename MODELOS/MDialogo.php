@@ -40,5 +40,30 @@
             return false;
             
         }
+
+        public function modificar($numD, $idPer, $mensaje){
+            $sql="UPDATE Dialogos SET mensaje='$mensaje' WHERE num_dialogo='$numD' AND idPersonaje='$idPer'";
+            $resultado=$this->conexion->query($sql);
+            if($resultado){
+                return true;
+            }
+
+            $codigo=$this->conexion->errno;
+
+            if($codigo==1048){
+                //se intenta guardar NULL en una columna NOT NULL
+                $this->error="Falta un campo obligatorio.";
+            }elseif($codigo==1406){
+                //el texto supera el tamaño de la columna
+                $this->error="El mensaje es demasiado largo.";
+            }elseif($codigo==1366){
+                //el valor no es válido para la columna
+                $this->error="El mensaje tiene un formato incorrecto.";
+            }else{
+                //cualquier otro error
+                $this->error="Error al guardar: " . $this->conexion->error;
+            }
+            return false;
+        }
     }
 ?>
