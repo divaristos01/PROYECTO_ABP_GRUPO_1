@@ -27,7 +27,7 @@
 
         public function modificarDialogo(){
             $objDialogo=new Dialogos();
-            $datos=$objDialogo->modificar($_GET["numD"], $_GET["idPers"], $_POST["mensaje"]);
+            $datos=$objDialogo->modificar($_POST["numD"], $_POST["idPers"], $_POST["mensaje"]);
             $this->vista="../VISTAS/mensaje.php";
             if(!$datos){
                 return $objDialogo->error;
