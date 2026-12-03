@@ -22,7 +22,7 @@
                         echo "<td>" . $fila['idPersonaje'] . "</td>";
                         echo "<td>" . $fila['num_dialogo'] . "</td>";
                         echo "<td>" . $fila['mensaje'] . "</td>";
-                        echo '<td><a href="../VISTAS/vistaModDia.html?numD=' . $fila['num_dialogo'] . '&idPers=' . $fila['idPersonaje'] . '">MODIFICAR</a></td>';
+                        echo '<td><a href="../VISTAS/vistaModDia.php?numD=' . $fila['num_dialogo'] . '&idPers=' . $fila['idPersonaje'] . '">MODIFICAR</a></td>';
                         echo '<td><a href="">ELIMINAR</a></td>';
                     echo "</tr>";
                 }
