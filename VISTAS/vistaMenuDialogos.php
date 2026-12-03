@@ -23,7 +23,7 @@
                         echo "<td>" . $fila['num_dialogo'] . "</td>";
                         echo "<td>" . $fila['mensaje'] . "</td>";
                         echo '<td><a href="../VISTAS/vistaModDia.php?numD=' . $fila['num_dialogo'] . '&idPers=' . $fila['idPersonaje'] . '">MODIFICAR</a></td>';
-                        echo '<td><a href="">ELIMINAR</a></td>';
+                        echo '<td><a href="../PROCESOS/index.php?controlador=CDialogos&metodo=modificarDialogo&numD=' . $fila['num_dialogo'] . '&idPers=' . $fila['idPersonaje'] . '">ELIMINAR</a></td>';
                     echo "</tr>";
                 }
             ?>
