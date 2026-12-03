@@ -34,5 +34,15 @@
             }
             return "EL DIALOGO SE HA MODIFICADO CORRECTAMENTE";
         }
+
+        public function eliminarDialogo(){
+            $objDialogo=new Dialogos();
+            $datos=$objDialogo->eliminar($_GET["numD"], $_GET["idPers"]);
+            $this->vista="../VISTAS/mensaje.php";
+            if(!$datos){
+                return $objDialogo->error;
+            }
+            return "EL DIALOGO SE HA ELIMINADO CORRECTAMENTE";
+        }
     }
 ?>
