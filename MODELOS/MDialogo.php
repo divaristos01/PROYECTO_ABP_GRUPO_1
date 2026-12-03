@@ -65,5 +65,15 @@
             }
             return false;
         }
+
+        public function eliminar($numD, $idPer){
+            $sql="DELETE FROM Dialogos WHERE num_dialogo='$numD' AND idPersonaje='$idPer'";
+            $resultado=$this->conexion->query($sql);
+
+            if($resultado && $this->conexion->affected_rows==1){
+                return true;
+            }
+            return false;
+        }
     }
 ?>
