@@ -7,7 +7,7 @@
 </head>
 <body>
     <h1>MENU DE DIALOGOS</h1>
-        <a href="../VISTAS/vistaAlta.html">ALTA DIALOGOS</a>
+        <a href="../vistas/vistaAlta.html">ALTA DIALOGOS</a>
     </header>
     <main>
         <table>
@@ -22,8 +22,8 @@
                         echo "<td>" . $fila['idPersonaje'] . "</td>";
                         echo "<td>" . $fila['num_dialogo'] . "</td>";
                         echo "<td>" . $fila['mensaje'] . "</td>";
-                        echo '<td><a href="../VISTAS/vistaModDia.php?numD=' . $fila['num_dialogo'] . '&idPers=' . $fila['idPersonaje'] . '">MODIFICAR</a></td>';
-                        echo '<td><a href="../PROCESOS/index.php?controlador=CDialogos&metodo=eliminarDialogo&numD=' . $fila['num_dialogo'] . '&idPers=' . $fila['idPersonaje'] . '">ELIMINAR</a></td>';
+                        echo '<td><a href="../vistas/vistaModDia.php?numD=' . $fila['num_dialogo'] . '&idPers=' . $fila['idPersonaje'] . '">MODIFICAR</a></td>';
+                        echo '<td><a href="../index.php?controlador=CDialogos&metodo=eliminarDialogo&numD=' . $fila['num_dialogo'] . '&idPers=' . $fila['idPersonaje'] . '">ELIMINAR</a></td>';
                     echo "</tr>";
                 }
             ?>

@@ -8,7 +8,7 @@
 <body>
     <header>
         <h1>VISUALIZACION DE PERSONAJES</h1>
-        <a href="../PROCESOS/index.php?controlador=CDialogos&metodo=mostrarInfoDialogos">MENU DIALOGOS</a>
+        <a href="../index.php?controlador=CDialogos&metodo=mostrarInfoDialogos">MENU DIALOGOS</a>
     </header>
     <main>
         <table>
@@ -23,7 +23,7 @@
                         echo "<td>" . $fila['idPersonaje'] . "</td>";
                         echo "<td>" . $fila['nombre'] . "</td>";
                         echo '<td><img src="' . $fila['sprite'] . '" alt="imagen"></td>';
-                        echo '<td><a href="../VISTAS/vistaModPers.php?idPers='.$fila['idPersonaje'].'">MODIFICAR</a></td>';
+                        echo '<td><a href="../vistas/vistaModPers.php?idPers='.$fila['idPersonaje'].'">MODIFICAR</a></td>';
                     echo "</tr>";
                 }
             ?>
