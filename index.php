@@ -12,7 +12,7 @@
         $metodo="mostrarInfoPersonaje";
     }
 
-    require_once "controlodores/" . $controlador . ".php";
+    require_once "controladores/" . $controlador . ".php";
 
     $CControlador=new $controlador;
     $datos=$CControlador->$metodo();
