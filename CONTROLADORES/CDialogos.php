@@ -1,5 +1,5 @@
 <?php
-    require_once "../modelos/MDialogo.php";
+    require_once "modelos/MDialogo.php";
 
     class CDialogos{
         public $vista;
@@ -8,7 +8,7 @@
             $objDialogo=new Dialogos();
             $datos=$objDialogo->mostrarInfoDialogos();
             if($datos==true){
-                $this->vista="../vistas/vistaMenuDialogos.php";
+                $this->vista="vistas/vistaMenuDialogos.php";
                 return $datos;
             }
             $this->vista="vistas/mensaje.php";
@@ -18,7 +18,7 @@
         public function insertarDialogo(){
             $objDialogo=new Dialogos();
             $datos=$objDialogo->altaDialogos($_POST["personaje"], $_POST["mensaje"]);
-            $this->vista="../vistas/mensaje.php";
+            $this->vista="vistas/mensaje.php";
             if(!$datos){
                 return $objDialogo->error;
             }
@@ -28,7 +28,7 @@
         public function modificarDialogo(){
             $objDialogo=new Dialogos();
             $datos=$objDialogo->modificar($_POST["numD"], $_POST["idPers"], $_POST["mensaje"]);
-            $this->vista="../vistas/mensaje.php";
+            $this->vista="vistas/mensaje.php";
             if(!$datos){
                 return $objDialogo->error;
             }
@@ -38,7 +38,7 @@
         public function eliminarDialogo(){
             $objDialogo=new Dialogos();
             $datos=$objDialogo->eliminar($_GET["numD"], $_GET["idPers"]);
-            $this->vista="../vistas/mensaje.php";
+            $this->vista="vistas/mensaje.php";
             if(!$datos){
                 return $objDialogo->error;
             }

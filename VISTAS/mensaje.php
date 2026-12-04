@@ -7,6 +7,6 @@
 </head>
 <body>
     <?php   echo $datos   ?>
-    <a href="../index.php?controlador=CPersonajes&metodo=mostrarInfoPersonaje">MENU PERSONAJES</a>
+    <a href="index.php?controlador=CPersonajes&metodo=mostrarInfoPersonaje">MENU PERSONAJES</a>
 </body>
 </html>
