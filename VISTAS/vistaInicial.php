@@ -23,7 +23,7 @@
                         echo "<td>" . $fila['idPersonaje'] . "</td>";
                         echo "<td>" . $fila['nombre'] . "</td>";
                         echo '<td><img src="' . $fila['sprite'] . '" alt="imagen"></td>';
-                        echo '<td><a href="">MODIFICAR</a></td>';
+                        echo '<td><a href="../VISTAS/vistaModPers.php?idPers='.$fila['idPersonaje'].'">MODIFICAR</a></td>';
                     echo "</tr>";
                 }
             ?>

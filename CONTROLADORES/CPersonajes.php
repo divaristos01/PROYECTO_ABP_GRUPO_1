@@ -17,7 +17,7 @@
             return $objMPer->error;
         }
 
-        public function modificarDialogo(){
+        public function modificarPers(){
             $objMPer=new Personajes;
             $datos=$objMPer->modificarPers($_POST["idPers"], $_POST["nombre"], $_POST["sprite"]);
             $this->vista="../VISTAS/mensaje.php";
