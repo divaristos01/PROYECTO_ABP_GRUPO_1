@@ -1,7 +1,7 @@
 export default class ControladorUsuario {
 
-    constructor(modelo) {
-        this.modelo = new modelo;
+    constructor() {
+        this.modelo = new ModeloEscena();
     }
 
     obtenerRespuesta() {
@@ -9,6 +9,6 @@ export default class ControladorUsuario {
     }
 
     procesarOpcion(num){
-        return this.modelo.obtenerOpcion(num)
+        return this.modelo.obtenerOpcion(num);
     }
 }

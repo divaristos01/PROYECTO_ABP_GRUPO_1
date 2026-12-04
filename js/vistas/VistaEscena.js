@@ -1,9 +1,9 @@
 export default class VistaEscena {
     controlador;
     escena;
-    constructor(controlador, escena) {
-        this.controlador = controlador;
-        this.escena = escena;
+    constructor() {
+        this.controlador = new ControladorEscena();
+        this.escena = document.getElementById("escena");
 
         this.escena.addEventListener("click", async (evento) => {
             const opcion1 = this.escena.getElementById("opcion1");
