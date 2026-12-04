@@ -16,6 +16,16 @@
             $this->vista="../VISTAS/mensaje.php";
             return $objMPer->error;
         }
+
+        public function modificarDialogo(){
+            $objMPer=new Personajes;
+            $datos=$objMPer->modificarPers($_POST["idPers"], $_POST["nombre"], $_POST["sprite"]);
+            $this->vista="../VISTAS/mensaje.php";
+            if(!$datos){
+                return $objMPer->error;
+            }
+            return "EL PERSONAJE SE HA MODIFICADO CORRECTAMENTE";
+        }
     }
 
 ?>
