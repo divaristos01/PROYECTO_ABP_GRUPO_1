@@ -5,7 +5,7 @@
 }
 
 body {
-  background-color: #d48e18; /* Fondo naranja principal */
+  background-color: #d48e18;
   font-family: "DotGothic16", sans-serif;
   color: #442c02;
   min-height: 100%;
@@ -15,7 +15,7 @@ body {
   padding-top: 40px;
 }
 
-/* Título superior */
+/*Título*/
 h1 {
   font-family: "Jersey 10", sans-serif;
   font-size: 60px;
@@ -26,7 +26,7 @@ h1 {
 td{
   max-width: 500px;
 }
-/* Contenedor principal (la caja marrón oscura) */
+/*Contenedor principal*/
 .admin-container {
   display: flex;
   gap: 30px;
@@ -76,7 +76,6 @@ td{
   flex-direction: column;
 }
 
-/* Título dentro del panel */
 .admin-content h1 {
   font-family: "Jersey 10", sans-serif;
   font-size: 40px;
@@ -88,8 +87,8 @@ td{
 /* ================= BOTÓN VOLVER ================= */
 .btn-volver {
   position: absolute;
-  bottom: -30px;
-  right: 30px;
+  bottom: -10px;
+  right: 0px;
   background-color: #d48e18;
   color: #442c02;
   font-family: "DotGothic16", sans-serif;
@@ -133,7 +132,6 @@ td img {
   border-radius: 8px;
 }
 
-/* Enlaces/Botones dentro de las tablas */
 td a {
   display: inline-block;
   background-color: #442c02;
