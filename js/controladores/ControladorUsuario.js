@@ -9,10 +9,10 @@ export default class ControladorUsuario {
     validar(form) {
 
         let datos = {
-            usuario: form.querySelector("#usuario")?.value || "",
-            contrasena: form.querySelector("#contrasena")?.value || "",
-            repetir: form.querySelector("#repetir")?.value || "",
-            confirmar: form.querySelector("#confirmar")?.checked || false
+            usuario: form.getElementById("usuario")?.value || "",
+            contrasena: form.getElementById("contrasena")?.value || "",
+            repetir: form.getElementById("repetir")?.value || "",
+            confirmar: form.getElementById("confirmar")?.checked || false
         };
 
         let accion = form.getAttribute("action");
