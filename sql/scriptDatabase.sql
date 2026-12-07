@@ -3,11 +3,11 @@
 -- BASE DE DATOS: SEVEN DAYS
 -- =============================================
 
-CREATE DATABASE IF NOT EXISTS seven_days
+CREATE DATABASE IF NOT EXISTS isladesierta
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_spanish_ci;
 
-USE seven_days;
+USE isladesierta;
 
 
 -- =============================================
@@ -268,3 +268,24 @@ CREATE TABLE PartidaObjeto (
         ON UPDATE CASCADE
 
 ) ENGINE=InnoDB;
+
+-- =============================================
+-- INSERTAR PERSONAJES
+-- =============================================
+
+INSERT INTO Personaje (nombre, sprite) VALUES
+('Rajoy', 'rajoy.png'),
+('Metrika', 'metrika.png'),
+('Barajas', 'barajas.png'),
+('Ester Expósito', 'ester_exposito.png');
+
+
+-- =============================================
+-- INSERTAR UN DIALOGO POR PERSONAJE
+-- =============================================
+
+INSERT INTO Dialogos (idPersonaje, mensaje) VALUES
+(1, 'Cuanto peor mejor para todos y cuanto peor para todos mejor.'),
+(2, 'Aquí hay que organizarse si queremos sobrevivir.'),
+(3, 'Yo solo digo que esto tiene muy mala pinta.'),
+(4, 'No pienso quedarme aquí esperando a que nos rescaten.');

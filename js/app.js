@@ -13,11 +13,11 @@ const escena = document.getElementById("escena");
 // Crear vista
 if (form) {
     const modelo = new ModeloUsuario();
-    const controlador = new ControladorUsuario(modelo);
+    const vista = new VistaUsuario();
+    const controlador = new ControladorUsuario(modelo,vista);
     controlador.probarValidaciones();
-    const vista = new VistaUsuario(controlador, form);
+    //const vista = new VistaUsuario(controlador, form);
 }else if(escena){
-    const modelo = new ModeloEscena();
-    const controlador = new ControladorEscena(modelo);
-    const vista = new VistaEscena(controlador, escena);
+    const vista = new VistaEscena();
+    vista.obtenerEscena();
 }
