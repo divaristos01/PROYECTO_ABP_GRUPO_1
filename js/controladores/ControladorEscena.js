@@ -5,14 +5,14 @@ export default class ControladorEscena {
         this.modelo = new ModeloEscena();
     }
 
-    obtenerRespuesta(idPersonaje) {
-        return this.modelo.obtenerRespuesta(idPersonaje);
+    obtenerRespuesta() {
+        return this.modelo.obtenerRespuesta();
     }
 
-    procesarOpcion(idPersonaje, num) {
-        return this.modelo.obtenerOpcion(idPersonaje, num);
+    procesarOpcion(num){
+        return this.modelo.obtenerOpcion(num);
     }
-
+    
     getMision() {
         return this.modelo.getMision();
     }
