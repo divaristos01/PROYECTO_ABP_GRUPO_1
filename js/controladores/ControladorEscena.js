@@ -1,4 +1,4 @@
-export default class ControladorUsuario {
+export default class ControladorEscena {
 
     constructor() {
         this.modelo = new ModeloEscena();
