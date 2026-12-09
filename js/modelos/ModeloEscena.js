@@ -1,7 +1,9 @@
 export default class ModeloEscena {
     url;
+    mision;
     constructor() {
         this.url = "php/procesos/index.php?controlador=CDialogo&metodo=";
+        this.mision = getMision();
     }
 
     async obtenerRespuesta() {
@@ -13,5 +15,8 @@ export default class ModeloEscena {
         const opciones = await fetch(this.url + "obtenerOpcion");
         return await opciones.json();
     }
-
+    async getMision() {
+        const mision = await fetch(this.url + "getMision");
+        return await mision.text();
+    }
 }

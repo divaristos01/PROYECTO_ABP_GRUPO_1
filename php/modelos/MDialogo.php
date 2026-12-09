@@ -75,5 +75,15 @@
             }
             return false;
         }
+
+        public function obtenerRespuesta(){
+            $sql="SELECT * FROM Dialogos";
+            $resultado=$this->conexion->query($sql);
+            if($resultado->num_rows==0){
+                $this->error="NO HAY DIALOGOS DISPONIBLES";
+            }elseif($resultado->num_rows>=1){
+                return $resultado;
+            }
+        }
     }
 ?>
