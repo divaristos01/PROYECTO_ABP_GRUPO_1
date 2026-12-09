@@ -44,7 +44,7 @@ body {
     transform: translate(-50%, -50%);
 }
 
-.boton-comenzar:hover {
+#boton-comenzar:hover {
     background-color: yellow;
     color: white;
 }
