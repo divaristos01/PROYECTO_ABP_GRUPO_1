@@ -5,7 +5,7 @@ export default class VistaEscena {
         this.controlador = new ControladorEscena();
         this.escena = document.getElementById("escena");
     }
-    obetenerEscena() {
+    obtenerEscena() {
         this.escena.addEventListener("click", async (evento) => {
             const opcion1 = this.escena.getElementById("opcion1");
             const opcion2 = this.escena.getElementById("opcion2");
@@ -16,6 +16,7 @@ export default class VistaEscena {
             opcion1.textContent = await this.controlador.procesarOpcion(1);
             opcion2.textContent = await this.controlador.procesarOpcion(2);
             opcion3.textContent = await this.controlador.procesarOpcion(3);
+            console.log(respuesta);
         });
     }
 }
