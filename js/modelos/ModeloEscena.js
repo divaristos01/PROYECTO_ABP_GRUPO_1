@@ -6,17 +6,18 @@ export default class ModeloEscena {
         this.mision = getMision();
     }
 
-    async obtenerRespuesta() {
-        const respuesta = await fetch(this.url + "obtenerRespuesta");
-        return await respuesta.json();
+    async obtenerRespuesta(idPersonaje) {
+        const res = await fetch(`${this.url}obtenerRespuesta&idPersonaje=${idPersonaje}`);
+        return await res.json();
     }
 
-    async obtenerOpcion() {
-        const opciones = await fetch(this.url + "obtenerOpcion");
-        return await opciones.json();
+    async obtenerOpcion(idPersonaje, num) {
+        const res = await fetch(`${this.url}obtenerOpcion&idPersonaje=${idPersonaje}&num=${num}`);
+        return await res.json();
     }
+
     async getMision() {
-        const mision = await fetch(this.url + "getMision");
-        return await mision.text();
+        const res = await fetch(this.url + "getMision");
+        return await res.text();
     }
 }

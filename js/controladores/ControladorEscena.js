@@ -1,14 +1,19 @@
-export default class ControladorEscena {
+import ModeloEscena from "../modelos/ModeloEscena.js";
 
+export default class ControladorEscena {
     constructor() {
         this.modelo = new ModeloEscena();
     }
 
-    obtenerRespuesta() {
-        return this.modelo.obtenerRespuesta();
+    obtenerRespuesta(idPersonaje) {
+        return this.modelo.obtenerRespuesta(idPersonaje);
     }
 
-    procesarOpcion(num){
-        return this.modelo.obtenerOpcion(num);
+    procesarOpcion(idPersonaje, num) {
+        return this.modelo.obtenerOpcion(idPersonaje, num);
+    }
+
+    getMision() {
+        return this.modelo.getMision();
     }
 }
