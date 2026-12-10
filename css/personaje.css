@@ -1,0 +1,206 @@
+/*DIEGO*/
+
+html{
+    width: 1400px;
+    margin: 0 auto;
+    font-size: 16px;
+    font-family: "DotGothic16", serif;
+}
+
+body{
+    width: 100%;
+    height: auto;
+    background-color: #d48c15;
+    color: #4a2c00;
+    margin: 0;
+}
+
+header{
+    height: 100px;
+    text-align: center;
+    margin: 0;
+}
+
+main{
+    height: auto;
+    padding: 10px;
+}
+
+section{
+    width: 100%;
+    height: auto;
+}
+
+img{
+    width: 170px;
+    height: 275px;
+    padding: 30px;
+    object-fit: contain;/*hace que la imagen se ajuste dentro de su caja sin deformarse ni recortarse*/
+    background-color: #3d2800;
+    border-radius: 12px;
+    display: block;
+    margin: 0 0 10px;
+}
+
+header h1{
+    font-size: 4.5rem;
+    font-family: "Jersey 10", serif;
+    text-decoration: underline;
+    margin: 0;
+    height: 100%;
+    /* para centrar el titulo tanto horizontal como verticalmente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#volver{
+    width: 150px;
+    height: 46px;
+    margin-top: 40px;
+    border: 2px solid white;
+    border-radius: 12px;
+}
+
+#volver a{
+    text-decoration: none;
+    color: #4a2c00;
+    font-weight: bold;
+    font-size: 1.3rem;
+    /* para centrar el texto dentro del boton */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+#volver a:hover{
+    background-color: aliceblue;
+    transition-duration: 2s;
+}
+
+main h2{
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+aside h2{
+    padding-left: 20px;
+}
+
+aside ul{
+    margin: 10px 0 0;
+    padding-left: 20px;
+}
+
+aside li{
+    font-size: 1.7rem;
+    margin-bottom: 5px;
+}
+
+#ficha{
+    /* grid de 3 columnas: gustos | imagen | relacion */
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    justify-items: center;
+    align-items: start;
+    row-gap: 15px;
+}
+
+/* los coloco en su sitio sin cambiar el orden del HTML */
+#gustos{
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#retrato{
+    grid-column: 2;
+    grid-row: 2;
+}
+
+#titulo-relacion{
+    grid-column: 3;
+    grid-row: 1;
+}
+
+#relacion{
+    grid-column: 3;
+    grid-row: 2;
+    width: 100%;
+    /* grid de 3 columnas: la barra en medio y el porcentaje a la derecha */
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    justify-items: center;
+    align-items: center;
+}
+
+#barra{
+    grid-column: 2;
+    width: 44px;
+    height: 345px;
+    padding: 9px;
+    background-color: white;
+    border-radius: 16px;
+    /* flexbox para que el relleno se quede abajo */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+#nivel{
+    height: 50%;
+    background-color: #cc4c78;
+    border-radius: 12px;
+}
+
+#porcentaje{
+    grid-column: 3;
+    margin: 0;
+    font-size: 3.2rem;
+}
+
+/* tablet */
+@media (max-width: 1024px) {
+
+  html {
+    width: 100%;
+  }
+
+  header h1 {
+    font-size: 3.2rem;
+  }
+
+  img {
+    width: 140px;
+    height: 222px;
+    padding: 20px;
+  }
+
+  main h2 {
+    font-size: 1.4rem;
+  }
+
+  aside li {
+    font-size: 1.3rem;
+  }
+
+  #barra {
+    width: 36px;
+    height: 276px;
+    padding: 7px;
+  }
+
+  #porcentaje {
+    font-size: 2.4rem;
+  }
+
+  #volver {
+    width: 130px;
+    height: 42px;
+  }
+
+  #volver a {
+    font-size: 1.1rem;
+  }
+
+}
