@@ -49,7 +49,7 @@
             $objDialogo=new Dialogos();
             $resultado = $objDialogo->obtenerRespuesta();
             $datos = $resultado->fetch_all(MYSQLI_ASSOC);
-
+            $this->vista="vistas/ventanaJuego.html";
             echo json_encode($datos);
         }
 

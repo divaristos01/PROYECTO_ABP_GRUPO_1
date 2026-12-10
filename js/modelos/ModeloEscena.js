@@ -15,6 +15,7 @@ export default class ModeloEscena {
         const opciones = await fetch(this.url + "obtenerOpcion");
         return await opciones.json();
     }
+    
     async getMision() {
         const mision = await fetch(this.url + "getMision");
         return await mision.text();
