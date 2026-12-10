@@ -85,5 +85,15 @@
                 return $resultado;
             }
         }
+        public function getMision() {
+            $sql = "SELECT mision FROM Dialogos LIMIT 1";
+            $resultado = $this->conexion->query($sql);
+            if ($resultado && $resultado->num_rows > 0) {
+                $fila = $resultado->fetch_all();
+                return $fila['mision'];
+            } else {
+                return null; // O maneja el caso en que no haya resultados
+            }
+        }
     }
 ?>

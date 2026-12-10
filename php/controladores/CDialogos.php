@@ -46,9 +46,11 @@
         }
 
         public function obtenerRespuesta(){
-            $objDialogo=new Dialogos();
-            $datos=$objDialogo->obtenerRespuesta();
-            return $datos;
+            $resultado = $modelo->obtenerRespuesta();
+
+            $datos = $resultado->fetch_all(MYSQLI_ASSOC);
+
+            echo json_encode($datos);
         }
 
     }
