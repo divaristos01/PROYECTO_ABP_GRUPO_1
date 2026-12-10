@@ -53,5 +53,10 @@
             echo json_encode($datos);
         }
 
+        public function obtenerImagenPersonaje(){
+            $resultado = $modelo->obtenerImagenPersonaje();
+            return $resultado;
+        }
+
     }
 ?>

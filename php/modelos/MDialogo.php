@@ -85,11 +85,21 @@
                 return $resultado;
             }
         }
-        public function getMision() {
-            $sql = "SELECT mision FROM Dialogos LIMIT 1";
+        public function obtenerImagenPersonaje($idPersonaje) {
+            $sql = "SELECT sprite FROM Personajes WHERE idPersonaje = '" . $idPersonaje . "'";
             $resultado = $this->conexion->query($sql);
             if ($resultado && $resultado->num_rows > 0) {
-                $fila = $resultado->fetch_all();
+                $fila = $resultado->fetch_assoc();
+                return $fila['sprite'];
+            } else {
+                return null; // O maneja el caso en que no haya resultados
+            }
+        }
+        public function getMision($idPartida) {
+            $sql = "SELECT mision FROM Partidas WHERE idPartida = '" . $idPartida . "'";
+            $resultado = $this->conexion->query($sql);
+            if ($resultado && $resultado->num_rows > 0) {
+                $fila = $resultado->fetch_assoc();
                 return $fila['mision'];
             } else {
                 return null; // O maneja el caso en que no haya resultados

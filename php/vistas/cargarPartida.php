@@ -7,16 +7,6 @@
     <title>Cargar Partida</title>
 </head>
 <body>
-
-    <header>
-        <nav>
-            <button>Mapa</button>
-            <button>Misiones</button>
-            <button>Mañana</button>
-            <button>Partida</button>
-        </nav>
-    </header>
-
     <main>
 
         <section>
