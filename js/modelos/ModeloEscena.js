@@ -2,7 +2,7 @@ export default class ModeloEscena {
     url;
     mision;
     constructor() {
-        this.url = "../index.php?controlador=CDialogo&metodo=";
+        this.url = "../index.php?controlador=CDialogos&metodo=";
         // this.mision = getMision();
     }
 
