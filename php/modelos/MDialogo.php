@@ -85,5 +85,35 @@
                 return $resultado;
             }
         }
+
+        public function obtenerRespuesta(){
+            $sql="SELECT * FROM Dialogos";
+            $resultado=$this->conexion->query($sql);
+            if($resultado->num_rows==0){
+                $this->error="NO HAY DIALOGOS DISPONIBLES";
+            }elseif($resultado->num_rows>=1){
+                return $resultado;
+            }
+        }
+        public function obtenerImagenPersonaje($idPersonaje) {
+            $sql = "SELECT sprite FROM Personajes WHERE idPersonaje = '" . $idPersonaje . "'";
+            $resultado = $this->conexion->query($sql);
+            if ($resultado && $resultado->num_rows > 0) {
+                $fila = $resultado->fetch_assoc();
+                return $fila['sprite'];
+            } else {
+                return null; // O maneja el caso en que no haya resultados
+            }
+        }
+        public function getMision($idPartida) {
+            $sql = "SELECT mision FROM Partidas WHERE idPartida = '" . $idPartida . "'";
+            $resultado = $this->conexion->query($sql);
+            if ($resultado && $resultado->num_rows > 0) {
+                $fila = $resultado->fetch_assoc();
+                return $fila['mision'];
+            } else {
+                return null; // O maneja el caso en que no haya resultados
+            }
+        }
     }
 ?>

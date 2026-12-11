@@ -51,5 +51,19 @@
             return $datos;
         }
 
+
+        public function obtenerRespuesta(){
+            $resultado = $modelo->obtenerRespuesta();
+
+            $datos = $resultado->fetch_all(MYSQLI_ASSOC);
+
+            echo json_encode($datos);
+        }
+
+        public function obtenerImagenPersonaje(){
+            $resultado = $modelo->obtenerImagenPersonaje();
+            return $resultado;
+        }
+
     }
 ?>

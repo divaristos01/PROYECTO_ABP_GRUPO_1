@@ -1,0 +1,35 @@
+<?php
+    require_once "modelos/MPartidas.php";
+
+    class CPartidas{
+        public $vista;
+        public $modelo;
+
+        public function __construct()
+        {
+            $this->vista = "";
+            $this->modelo = new Partidas();
+        }
+
+        public function visualizarCargarPartidas(){
+            $datos = $this->modelo->visualizarCargarPartidas();
+            $this->vista = "vistas/cargarPartida.php";
+            return $datos;
+        }
+
+        public function iniciarSesion(){
+            $usuario = $_POST['usuario'];
+            $contrasena = $_POST['contrasena'];
+            if ($this->modelo->iniciarSesion($usuario, $contrasena)) {
+                // Inicio de sesión exitoso
+                $_SESSION['usuario'] = $usuario;
+                return $this->visualizarCargarPartidas();
+            } else {
+                // Inicio de sesión fallido
+                $error = "Usuario o contraseña incorrectos.";
+                $this->vista = "vistas/login.html";
+                return $error;
+            }
+        }
+    }
+?>
