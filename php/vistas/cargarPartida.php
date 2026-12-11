@@ -10,7 +10,7 @@
     <main>
 
         <section>
-            <p>Usuario: Juan</p>
+            <p>Usuario: <?php echo $_SESSION['usuario'] ?></p>
         </section>
 
         <section>
