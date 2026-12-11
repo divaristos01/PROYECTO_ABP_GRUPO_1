@@ -23,13 +23,18 @@
             if ($this->modelo->iniciarSesion($usuario, $contrasena)) {
                 // Inicio de sesión exitoso
                 $_SESSION['usuario'] = $usuario;
-                return $this->visualizarCargarPartidas();
+                $this->vista = "vistas/menu.html";
             } else {
                 // Inicio de sesión fallido
                 $error = "Usuario o contraseña incorrectos.";
                 $this->vista = "vistas/login.html";
                 return $error;
             }
+        }
+
+        public function cerrarSesion(){
+            session_destroy();
+            $this->vista = "vistas/login.html";
         }
     }
 ?>

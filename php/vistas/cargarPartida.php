@@ -45,8 +45,8 @@
                     }
 
                     echo "<a href='../index.php?controlador=CPartidas&metodo=cargarPartida&idPartida=" .
-                        $fila["idPartida"] . "'>" .
-                        $fila["idPartida"] . " - DÍA " .
+                        $fila["idPartida"] . "'>" 
+                        ." DÍA " .
                         $fila["diaSemana"] . " - " .
                         $tramo . " - " .
                         $ubicacion .
@@ -54,7 +54,7 @@
                 }
             ?>
 
-            <a href="./menuPrincipal.php">Volver</a>
+            <a href="./vistas/menu.html">Volver</a>
 
         </section>
 
