@@ -52,8 +52,10 @@
         }
 
 
-        public function obtenerRespuesta(){
-            $resultado = $modelo->obtenerRespuesta();
+        public function obtenerRespuestaa(){
+            $objDialogo=new Dialogos();
+
+            $resultado = $objDialogo->obtenerRespuesta();
 
             $datos = $resultado->fetch_all(MYSQLI_ASSOC);
 
@@ -61,9 +63,9 @@
         }
 
         public function obtenerImagenPersonaje(){
-            $resultado = $modelo->obtenerImagenPersonaje();
+            $objDialogo=new Dialogos();
+            $resultado = $objDialogo->obtenerImagenPersonaje();
             return $resultado;
         }
-
     }
 ?>
