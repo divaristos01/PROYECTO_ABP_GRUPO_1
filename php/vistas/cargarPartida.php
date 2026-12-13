@@ -16,6 +16,7 @@
         </section>
 
         <section>
+            <h2>Cargar Partida</h2>
             <?php
                 foreach ($datos as $fila) {
 
