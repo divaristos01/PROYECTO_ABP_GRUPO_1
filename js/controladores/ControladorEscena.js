@@ -1,19 +1,27 @@
 import ModeloEscena from "../modelos/ModeloEscena.js";
 
 export default class ControladorEscena {
-    constructor() {
+    constructor(idPartida) {
         this.modelo = new ModeloEscena();
+        this.idPartida = idPartida;
     }
 
-    obtenerRespuesta() {
-        return this.modelo.obtenerRespuesta();
+    cargarDatos() {
+        return this.modelo.cargarDatos();
     }
 
-    procesarOpcion(num){
-        return this.modelo.obtenerOpcion(num);
+    obtenerEscenaActual() {
+        return {
+            lugar: this.modelo.obtenerLugarActual(this.idPartida),
+            personajes: this.modelo.obtenerPersonajesEnLugar(this.idPartida)
+        };
     }
-    
-    getMision() {
-        return this.modelo.getMision();
+
+    obtenerDialogo(idPersonaje) {
+        return this.modelo.obtenerDialogoSiguiente(this.idPartida, idPersonaje);
+    }
+
+    registrarDecision(idPersonaje, numDialogo, idOpciones) {
+        this.modelo.registrarDecision(this.idPartida, idPersonaje, numDialogo, idOpciones);
     }
 }

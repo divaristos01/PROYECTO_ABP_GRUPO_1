@@ -102,6 +102,8 @@ main {
   height: 100%;
   width: auto;
   image-rendering: pixelated;
+  pointer-events: auto; /* Permite hacer clic en la imagen */
+  cursor: pointer;      
 }
 
 .dialogos {
