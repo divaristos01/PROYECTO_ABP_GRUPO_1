@@ -36,5 +36,13 @@
             session_destroy();
             $this->vista = "vistas/login.html";
         }
+
+        public function registrar() {
+            $usuario = $_POST['usuario'];
+            $contrasena = $_POST['contrasena'];
+            $contrasena = password_hash($contrasena, PASSWORD_BCRYPT);
+            $this->modelo->registrarUsuario($usuario, $contrasena);
+            $this->vista = "vistas/login.html";
+        }
     }
 ?>

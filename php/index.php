@@ -3,7 +3,6 @@
     if(!isset($_POST['usuario'])){
         if(!isset($_SESSION['usuario'])){
             session_abort();
-            echo "No has iniciado sesion aún";
             header("Location: ./vistas/login.html");
             exit;
         }
