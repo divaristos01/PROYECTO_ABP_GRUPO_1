@@ -2,7 +2,7 @@
   box-sizing: border-box;
 }
 
-html, body {
+html {
   margin: 0;
   padding: 0;
   width: 100%;
@@ -12,14 +12,18 @@ html, body {
 }
 
 body {
-  display: flex;
-  flex-direction: column;
+  margin: 0;
+  padding: 0;
   width: 100vw;
   height: 100vh;
+  overflow: hidden;
+  background-color: #442c02;
+  /* flexbox: header arriba, escena en medio y opciones abajo */
+  display: flex;
+  flex-direction: column;
   border: 4px solid #442c02;
 }
 
-/* ================= 1. HEADER Y NAV SUPERIOR ================= */
 header {
   height: 55px;
   background-color: #d48e18;
@@ -27,7 +31,77 @@ header {
   flex-shrink: 0;
 }
 
+main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.escena {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  background-image: url("../img/Comenzar.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+/* ================= PANEL INFERIOR (.opciones) ================= */
+.opciones {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 20px;
+  height: 150px;
+  padding: 18px 30px;
+  background-color: #d48e18;
+  border-top: 4px solid #442c02;
+  flex-shrink: 0;
+}
+
+.opciones button {
+  width: 28%;
+  max-width: 320px;
+  height: 100%;
+  background-color: #442c02;
+  color: #d48e18;
+  border: none;
+  border-radius: 16px;
+  font-family: "DotGothic16", sans-serif;
+  font-size: 26px;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.2s;
+}
+
+.opciones button:hover {
+  background-color: #5a3b04;
+  transform: scale(1.02);
+}
+
+/* ================= PERSONAJE E IMAGEN ================= */
+.personaje {
+  position: absolute;
+  top: 60px;
+  right: 3%;
+  height: 92%;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.personaje img {
+  height: 100%;
+  width: auto;
+  image-rendering: pixelated;
+}
+
+/* ================= NAV SUPERIOR ================= */
 header nav {
+  /* grid de 4 columnas iguales para los botones del menu */
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   width: 100%;
@@ -54,25 +128,7 @@ header nav a:hover {
   background-color: #b8770e;
 }
 
-/* ================= 2. MAIN Y ESCENA CENTRAL ================= */
-main {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
-
-.escena {
-  position: relative;
-  flex: 1;
-  width: 100%;
-  background-image: url("../img/Comenzar.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  overflow: hidden;
-}
-
+/* ================= ELEMENTOS SOBRE LA ESCENA ================= */
 .usuario {
   position: absolute;
   top: 20px;
@@ -85,23 +141,6 @@ main {
   border: 4px solid #442c02;
   border-radius: 14px;
   z-index: 10;
-}
-
-.personaje {
-  position: absolute;
-  top: 60px;
-  right: 3%;
-  height: 92%;
-  display: flex;
-  align-items: flex-end;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.personaje img {
-  height: 100%;
-  width: auto;
-  image-rendering: pixelated;
 }
 
 .dialogos {
@@ -175,34 +214,51 @@ main {
   z-index: 5;
 }
 
-/* ================= 3. PANEL INFERIOR (.opciones) ================= */
-.opciones {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  gap: 20px;
-  height: 150px;
-  padding: 18px 30px;
-  background-color: #d48e18;
-  border-top: 4px solid #442c02;
-  flex-shrink: 0;
-}
+/* tablet */
+@media (max-width: 1024px) {
 
-.opciones button {
-  width: 28%;
-  max-width: 320px;
-  height: 100%;
-  background-color: #442c02;
-  color: #d48e18;
-  border: none;
-  border-radius: 16px;
-  font-family: "DotGothic16", sans-serif;
-  font-size: 26px;
-  cursor: pointer;
-  transition: transform 0.1s, background-color 0.2s;
-}
+  header {
+    height: 50px;
+  }
 
-.opciones button:hover {
-  background-color: #5a3b04;
-  transform: scale(1.02);
+  .opciones {
+    height: 120px;
+    padding: 14px 20px;
+  }
+
+  .opciones button {
+    width: 30%;
+    font-size: 20px;
+  }
+
+  .personaje {
+    top: 55px;
+    height: 85%;
+  }
+
+  header nav a {
+    font-size: 16px;
+  }
+
+  .usuario {
+    top: 15px;
+    left: 15px;
+    font-size: 26px;
+  }
+
+  .dialogos {
+    bottom: 130px;
+    width: 80%;
+  }
+
+  .dialogo {
+    font-size: 16px;
+  }
+
+  .descripcion {
+    min-height: 120px;
+    padding: 14px 20px;
+    font-size: 18px;
+  }
+
 }

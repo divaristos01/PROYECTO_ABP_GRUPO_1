@@ -23,12 +23,12 @@ h1 {
   margin-bottom: 30px;
   text-align: center;
 }
-td{
-  max-width: 500px;
-}
+
 /*Contenedor principal*/
 .admin-container {
-  display: flex;
+  /* grid de dos columnas: menu lateral | panel de contenido */
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
   gap: 30px;
   width: 90%;
   max-width: 1200px;
@@ -41,11 +41,10 @@ td{
 
 /* ================= MENÚ LATERAL ================= */
 .admin-sidebar {
-  width: 250px;
+  /* flexbox para repartir los botones en vertical */
   display: flex;
   flex-direction: column;
   gap: 20px;
-  flex-shrink: 0;
 }
 
 .admin-sidebar a {
@@ -68,7 +67,6 @@ td{
 
 /* ================= PANEL DE CONTENIDO ================= */
 .admin-content {
-  flex: 1;
   background-color: #d48e18;
   border-radius: 20px;
   padding: 40px;
@@ -82,6 +80,62 @@ td{
   text-align: center;
   margin-bottom: 25px;
   text-decoration: underline;
+}
+
+.admin-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 500px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.admin-content input[type="text"] {
+  width: 100%;
+  height: 50px;
+  padding: 0 15px;
+  font-family: "DotGothic16", sans-serif;
+  font-size: 18px;
+  border: 4px solid #442c02;
+  border-radius: 10px;
+  background-color: #d48e18;
+  color: #442c02;
+}
+
+.admin-content input[type="text"]:focus {
+  outline: none;
+  border-color: #2b1c01;
+}
+
+.admin-content input[type="submit"] {
+  height: 50px;
+  background-color: #442c02;
+  color: #d48e18;
+  font-family: "DotGothic16", sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 10px;
+}
+
+.admin-content input[type="submit"]:hover {
+  background-color: #2b1c01;
+}
+
+.mensaje-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  flex-grow: 1;
 }
 
 /* ================= BOTÓN VOLVER ================= */
@@ -111,6 +165,10 @@ table {
   width: 100%;
   border-collapse: collapse;
   margin-bottom: 20px;
+}
+
+td {
+  max-width: 500px;
 }
 
 th, td {
@@ -146,53 +204,55 @@ td a:hover {
   transform: scale(1.05);
   background-color: #2b1c01;
 }
-.admin-content form {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  max-width: 500px;
-  margin: 0 auto;
-  width: 100%;
-}
-.admin-content input[type="text"] {
-  width: 100%;
-  height: 50px;
-  padding: 0 15px;
-  font-family: "DotGothic16", sans-serif;
-  font-size: 18px;
-  border: 4px solid #442c02;
-  border-radius: 10px;
-  background-color: #d48e18;
-  color: #442c02;
-}
-.admin-content input[type="text"]:focus {
-  outline: none;
-  border-color: #2b1c01;
-}
-.admin-content input[type="submit"] {
-  height: 50px;
-  background-color: #442c02;
-  color: #d48e18;
-  font-family: "DotGothic16", sans-serif;
-  font-size: 20px;
-  font-weight: bold;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  margin-top: 10px;
-}
-.admin-content input[type="submit"]:hover {
-  background-color: #2b1c01;
-}
-.mensaje-panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  text-align: center;
-  font-size: 28px;
-  font-weight: bold;
-  flex-grow: 1;
+
+/* tablet */
+@media (max-width: 1024px) {
+
+  body {
+    padding-top: 25px;
+  }
+
+  h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+  }
+
+  .admin-container {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 20px;
+    width: 95%;
+    padding: 20px;
+  }
+
+  .admin-sidebar a {
+    font-size: 18px;
+    padding: 15px;
+  }
+
+  .admin-content {
+    padding: 25px;
+  }
+
+  .admin-content h1 {
+    font-size: 32px;
+  }
+
+  .mensaje-panel {
+    font-size: 22px;
+  }
+
+  .btn-volver {
+    font-size: 20px;
+    padding: 8px 30px;
+  }
+
+  th, td {
+    font-size: 16px;
+    padding: 8px;
+  }
+
+  td img {
+    height: 45px;
+  }
+
 }
