@@ -50,11 +50,5 @@
             $datos=$objDialogo->obtenerRespuesta();
             return $datos;
         }
-
-        public function obtenerImagenPersonaje(){
-            $objDialogo=new Dialogos();
-            $resultado = $objDialogo->obtenerImagenPersonaje();
-            return $resultado;
-        }
     }
 ?>
