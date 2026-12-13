@@ -85,16 +85,6 @@
                 return $resultado;
             }
         }
-
-        public function obtenerRespuesta(){
-            $sql="SELECT * FROM Dialogos";
-            $resultado=$this->conexion->query($sql);
-            if($resultado->num_rows==0){
-                $this->error="NO HAY DIALOGOS DISPONIBLES";
-            }elseif($resultado->num_rows>=1){
-                return $resultado;
-            }
-        }
         public function obtenerImagenPersonaje($idPersonaje) {
             $sql = "SELECT sprite FROM Personajes WHERE idPersonaje = '" . $idPersonaje . "'";
             $resultado = $this->conexion->query($sql);

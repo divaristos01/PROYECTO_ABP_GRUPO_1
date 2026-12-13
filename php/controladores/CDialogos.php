@@ -51,17 +51,6 @@
             return $datos;
         }
 
-
-        public function obtenerRespuestaa(){
-            $objDialogo=new Dialogos();
-
-            $resultado = $objDialogo->obtenerRespuesta();
-
-            $datos = $resultado->fetch_all(MYSQLI_ASSOC);
-
-            echo json_encode($datos);
-        }
-
         public function obtenerImagenPersonaje(){
             $objDialogo=new Dialogos();
             $resultado = $objDialogo->obtenerImagenPersonaje();
