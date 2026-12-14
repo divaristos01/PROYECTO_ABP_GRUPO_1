@@ -1,12 +1,12 @@
 <?php
-    /*session_start();
+    session_start();
     if(!isset($_POST['usuario'])){
         if(!isset($_SESSION['usuario'])){
             session_abort();
             header("Location: ./vistas/login.html");
             exit;
         }
-    }*/
+    }
     if(isset($_GET["controlador"])){
         $controlador=$_GET["controlador"];
     }else{
