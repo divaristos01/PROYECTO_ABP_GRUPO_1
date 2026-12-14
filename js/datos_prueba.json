@@ -1,0 +1,290 @@
+{
+  "Lugar": [
+    {
+      "idLugar": 1,
+      "nombre": "Playa del Naufragio",
+      "imagen": "playa_naufragio.jpg"
+    },
+    {
+      "idLugar": 2,
+      "nombre": "Selva Interior",
+      "imagen": "selva_interior.jpg"
+    },
+    {
+      "idLugar": 3,
+      "nombre": "Acantilado Norte",
+      "imagen": "acantilado_norte.jpg"
+    },
+    {
+      "idLugar": 4,
+      "nombre": "Cueva Oscura",
+      "imagen": "cueva_oscura.jpg"
+    }
+  ],
+  "Personaje": [
+    {
+      "idPersonaje": 1,
+      "nombre": "Rajoy",
+      "sprite": "rajoy.png"
+    },
+    {
+      "idPersonaje": 2,
+      "nombre": "Metrika",
+      "sprite": "metrika.png"
+    },
+    {
+      "idPersonaje": 3,
+      "nombre": "Barajas",
+      "sprite": "barajas.png"
+    },
+    {
+      "idPersonaje": 4,
+      "nombre": "Ester Expósito",
+      "sprite": "ester_exposito.png"
+    }
+  ],
+  "Dialogos": [
+    {
+      "idPersonaje": 1,
+      "num_dialogo": 1,
+      "mensaje": "Cuanto peor mejor para todos y cuanto peor para todos mejor."
+    },
+    {
+      "idPersonaje": 1,
+      "num_dialogo": 2,
+      "mensaje": "Es el vecino el que elige el alcalde y es el alcalde el que quiere que sean los vecinos el alcalde."
+    },
+    {
+      "idPersonaje": 2,
+      "num_dialogo": 3,
+      "mensaje": "Aquí hay que organizarse si queremos sobrevivir."
+    },
+    {
+      "idPersonaje": 2,
+      "num_dialogo": 4,
+      "mensaje": "He calculado que las provisiones solo durarán tres días más."
+    },
+    {
+      "idPersonaje": 3,
+      "num_dialogo": 5,
+      "mensaje": "Yo solo digo que esto tiene muy mala pinta."
+    },
+    {
+      "idPersonaje": 4,
+      "num_dialogo": 6,
+      "mensaje": "No pienso quedarme aquí esperando a que nos rescaten."
+    }
+  ],
+  "Opciones": [
+    {
+      "idPersonaje": 1,
+      "num_dialogo": 1,
+      "idOpciones": 1,
+      "contenido": "Asentir confundido"
+    },
+    {
+      "idPersonaje": 1,
+      "num_dialogo": 1,
+      "idOpciones": 2,
+      "contenido": "Pedir que lo repita"
+    },
+    {
+      "idPersonaje": 1,
+      "num_dialogo": 1,
+      "idOpciones": 3,
+      "contenido": "Ignorarlo y seguir"
+    },
+    {
+      "idPersonaje": 2,
+      "num_dialogo": 3,
+      "idOpciones": 1,
+      "contenido": "Apoyar su plan"
+    },
+    {
+      "idPersonaje": 2,
+      "num_dialogo": 3,
+      "idOpciones": 2,
+      "contenido": "Proponer buscar comida"
+    },
+    {
+      "idPersonaje": 3,
+      "num_dialogo": 5,
+      "idOpciones": 1,
+      "contenido": "Intentar animarlo"
+    },
+    {
+      "idPersonaje": 3,
+      "num_dialogo": 5,
+      "idOpciones": 2,
+      "contenido": "Darle la razón"
+    },
+    {
+      "idPersonaje": 4,
+      "num_dialogo": 6,
+      "idOpciones": 1,
+      "contenido": "Explorar la selva juntos"
+    },
+    {
+      "idPersonaje": 4,
+      "num_dialogo": 6,
+      "idOpciones": 2,
+      "contenido": "Pedirle que tenga calma"
+    }
+  ],
+  "Misiones": [
+    {
+      "idMision": 1,
+      "nombre": "Primeros auxilios y refugio"
+    },
+    {
+      "idMision": 2,
+      "nombre": "Señal de socorro en el acantilado"
+    },
+    {
+      "idMision": 3,
+      "nombre": "El misterio de la cueva"
+    }
+  ],
+  "Usuarios": [
+    {
+      "idUsuario": 1,
+      "jugador": "Superviviente01",
+      "password": "clave1234",
+      "esAdmin": false
+    },
+    {
+      "idUsuario": 2,
+      "jugador": "AdminIsla",
+      "password": "admin2026",
+      "esAdmin": true
+    }
+  ],
+  "MisionesDialogos": [
+    {
+      "idMision": 1,
+      "idPersonaje": 1,
+      "num_dialogo": 1
+    },
+    {
+      "idMision": 1,
+      "idPersonaje": 2,
+      "num_dialogo": 3
+    },
+    {
+      "idMision": 2,
+      "idPersonaje": 3,
+      "num_dialogo": 5
+    },
+    {
+      "idMision": 2,
+      "idPersonaje": 4,
+      "num_dialogo": 6
+    }
+  ],
+  "Partida": [
+    {
+      "idPartida": 1,
+      "tramos": 2,
+      "diaSemana": 3,
+      "ubicacion": 1,
+      "idUsuario": 1,
+      "ramaHistoria": 1
+    },
+    {
+      "idPartida": 2,
+      "tramos": 1,
+      "diaSemana": 1,
+      "ubicacion": 2,
+      "idUsuario": 2,
+      "ramaHistoria": 2
+    }
+  ],
+  "Objeto": [
+    {
+      "idObjeto": 1,
+      "nombre": "Bengala de emergencia",
+      "descripcion": "Una bengala roja resistente al agua encontrada entre los restos del avión."
+    },
+    {
+      "idObjeto": 2,
+      "nombre": "Cantimplora metálica",
+      "descripcion": "Contiene algo de agua dulce, aunque está un poco abollada."
+    },
+    {
+      "idObjeto": 3,
+      "nombre": "Machete oxidado",
+      "descripcion": "Útil para abrirse paso entre la maleza densa de la selva."
+    },
+    {
+      "idObjeto": 4,
+      "nombre": "Radio averiada",
+      "descripcion": "Emite estática, pero parece que le falta una batería para funcionar."
+    }
+  ],
+  "personajePartidaLugar": [
+    {
+      "idPartida": 1,
+      "idPersonaje": 1,
+      "idLugar": 1,
+      "vivo": true,
+      "relacion": 65
+    },
+    {
+      "idPartida": 1,
+      "idPersonaje": 2,
+      "idLugar": 1,
+      "vivo": true,
+      "relacion": 80
+    },
+    {
+      "idPartida": 1,
+      "idPersonaje": 3,
+      "idLugar": 2,
+      "vivo": true,
+      "relacion": 40
+    },
+    {
+      "idPartida": 1,
+      "idPersonaje": 4,
+      "idLugar": 3,
+      "vivo": false,
+      "relacion": 20
+    },
+    {
+      "idPartida": 2,
+      "idPersonaje": 1,
+      "idLugar": 2,
+      "vivo": true,
+      "relacion": 50
+    },
+    {
+      "idPartida": 2,
+      "idPersonaje": 4,
+      "idLugar": 2,
+      "vivo": true,
+      "relacion": 90
+    }
+  ],
+  "PartidaObjeto": [
+    {
+      "idPartida": 1,
+      "idObjeto": 1,
+      "estado": 1
+    },
+    {
+      "idPartida": 1,
+      "idObjeto": 2,
+      "estado": 2
+    },
+    {
+      "idPartida": 1,
+      "idObjeto": 3,
+      "estado": 3
+    },
+    {
+      "idPartida": 2,
+      "idObjeto": 4,
+      "estado": 1
+    }
+  ]
+}
