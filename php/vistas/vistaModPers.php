@@ -18,10 +18,10 @@
 
         <main class="admin-content">
             <h1>MODIFICACION</h1>
-            <form action="../index.php?controlador=CPersonajes&metodo=modificarPers" method="post">
+            <form action="../index.php?controlador=CPersonajes&metodo=modificarPers" enctype="multipart/form-data" method="post">
                 <input type="hidden" name="idPers" value="<?php echo $_GET['idPers']; ?>">
                 <input type="text" name="nombre" placeholder="nombre">
-                <input type="text" name="sprite" placeholder="sprite(acaba en .png)">
+                <input type="file" name="sprite" placeholder="sprite(acaba en .png)">
                 <input type="submit">
             </form>
         </main>

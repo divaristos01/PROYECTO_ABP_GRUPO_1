@@ -1,69 +1,67 @@
 <?php
     require_once "configdb.php";
-    
+
     class Dialogos extends Conexion{
         public $error="";
 
         public function mostrarInfoDialogos(){
             $sql="SELECT * FROM Dialogos";
-            $resultado=$this->conexion->query($sql);
-            if($resultado->num_rows==0){
-                $this->error="NO HAY DIALOGOS DISPONIBLES";
-            }elseif($resultado->num_rows>=1){
+
+            try{
+                $resultado=$this->conexion->query($sql);
+                if($resultado->num_rows==0){
+                    $this->error="NO HAY DIALOGOS DISPONIBLES";
+                    return false;
+                }
                 return $resultado;
+            }catch(mysqli_sql_exception $e){
+                $this->error="Error al consultar: " . $this->conexion->error;
+                return false;
             }
         }
 
         public function altaDialogos($idPersonaje, $mensaje){
             $sql="INSERT INTO Dialogos(idPersonaje, mensaje) VALUES ('$idPersonaje', '$mensaje')";
-            
-            if($this->conexion->query($sql)){
+
+            try{
+                $this->conexion->query($sql);
                 return true;
+            }catch(mysqli_sql_exception $e){
+                $codigo=$this->conexion->errno;
+                if($codigo==1062){
+                    $this->error="PRIMARY KEY O UNIQUE DUPLICADA.";
+                }elseif($codigo==1452){
+                    $this->error="El personaje indicado no existe.";
+                }elseif($codigo==1406){
+                    $this->error="Algún dato es demasiado largo.";
+                }elseif($codigo==1366){
+                    $this->error="Algún dato tiene un formato incorrecto.";
+                }else{
+                    $this->error="Error al guardar: " . $this->conexion->error;
+                }
+                return false;
             }
-            $codigo=$this->conexion->errno;
-            if($codigo==1062){
-                //valor repetido en una columna UNIQUE o PRIMARY KEY
-                $this->error="PRIMARY KEY O UNIQUE DUPLICADA.";
-            }elseif($codigo==1452){
-                //la clave ajena tiene un valor que no existe en la tabla referenciada
-                $this->error="El personaje indicado no existe relacionado no existe.";
-            }elseif($codigo==1406){
-                //el texto supera el tamaño de la columna
-                $this->error="Algún dato es demasiado largo.";
-            }elseif($codigo==1366){
-                //el valor no es válido para la columna
-                $this->error="Algún dato tiene un formato incorrecto.";
-            }else{
-                //cualquier otro error
-                $this->error="Error al guardar: " . $this->conexion->error;
-            }
-            return false;
-            
         }
 
         public function modificar($numD, $idPer, $mensaje){
             $sql="UPDATE Dialogos SET mensaje='$mensaje' WHERE num_dialogo='$numD' AND idPersonaje='$idPer'";
-            $resultado=$this->conexion->query($sql);
-            if($resultado){
+
+            try{
+                $this->conexion->query($sql);
                 return true;
+            }catch(mysqli_sql_exception $e){
+                $codigo=$this->conexion->errno;
+                if($codigo==1048){
+                    $this->error="Falta un campo obligatorio.";
+                }elseif($codigo==1406){
+                    $this->error="El mensaje es demasiado largo.";
+                }elseif($codigo==1366){
+                    $this->error="El mensaje tiene un formato incorrecto.";
+                }else{
+                    $this->error="Error al guardar: " . $this->conexion->error;
+                }
+                return false;
             }
-
-            $codigo=$this->conexion->errno;
-
-            if($codigo==1048){
-                //se intenta guardar NULL en una columna NOT NULL
-                $this->error="Falta un campo obligatorio.";
-            }elseif($codigo==1406){
-                //el texto supera el tamaño de la columna
-                $this->error="El mensaje es demasiado largo.";
-            }elseif($codigo==1366){
-                //el valor no es válido para la columna
-                $this->error="El mensaje tiene un formato incorrecto.";
-            }else{
-                //cualquier otro error
-                $this->error="Error al guardar: " . $this->conexion->error;
-            }
-            return false;
         }
 
         public function eliminar($numD, $idPer){
@@ -85,11 +83,21 @@
                 return $resultado;
             }
         }
-        public function getMision() {
-            $sql = "SELECT mision FROM Dialogos LIMIT 1";
+        public function obtenerImagenPersonaje($idPersonaje) {
+            $sql = "SELECT sprite FROM Personajes WHERE idPersonaje = '" . $idPersonaje . "'";
             $resultado = $this->conexion->query($sql);
             if ($resultado && $resultado->num_rows > 0) {
-                $fila = $resultado->fetch_all();
+                $fila = $resultado->fetch_assoc();
+                return $fila['sprite'];
+            } else {
+                return null; // O maneja el caso en que no haya resultados
+            }
+        }
+        public function getMision($idPartida) {
+            $sql = "SELECT mision FROM Partidas WHERE idPartida = '" . $idPartida . "'";
+            $resultado = $this->conexion->query($sql);
+            if ($resultado && $resultado->num_rows > 0) {
+                $fila = $resultado->fetch_assoc();
                 return $fila['mision'];
             } else {
                 return null; // O maneja el caso en que no haya resultados

@@ -1,29 +1,21 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/cargarPartida.css">
     <title>Cargar Partida</title>
 </head>
 <body>
-
-    <header>
-        <nav>
-            <button>Mapa</button>
-            <button>Misiones</button>
-            <button>Mañana</button>
-            <button>Partida</button>
-        </nav>
-    </header>
-
     <main>
 
         <section>
-            <p>Usuario: Juan</p>
+            <p>Usuario: <?php echo $_SESSION['usuario'] ?></p>
         </section>
 
         <section>
+            <h2>Cargar Partida</h2>
             <?php
                 foreach ($datos as $fila) {
 
@@ -55,8 +47,8 @@
                     }
 
                     echo "<a href='../index.php?controlador=CPartidas&metodo=cargarPartida&idPartida=" .
-                        $fila["idPartida"] . "'>" .
-                        $fila["idPartida"] . " - DÍA " .
+                        $fila["idPartida"] . "'>" 
+                        ." DÍA " .
                         $fila["diaSemana"] . " - " .
                         $tramo . " - " .
                         $ubicacion .
@@ -64,7 +56,7 @@
                 }
             ?>
 
-            <a href="./menuPrincipal.php">Volver</a>
+            <a href="./vistas/menu.html">Volver</a>
 
         </section>
 
