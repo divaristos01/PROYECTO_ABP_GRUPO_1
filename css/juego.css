@@ -97,6 +97,7 @@ main {
   height: 100%;
   width: auto;
   image-rendering: pixelated;
+  pointer-events: auto;
 }
 
 /* ================= NAV SUPERIOR ================= */
