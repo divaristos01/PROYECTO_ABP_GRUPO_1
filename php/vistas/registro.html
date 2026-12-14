@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar Sesión - Seven Days</title>
     <link rel="stylesheet" href="../../css/login.css">
+    <link rel="stylesheet" href="../css/login.css">
 </head>
 <body>
 
@@ -13,7 +14,7 @@
 
         <h2>Registro</h2>
 
-        <form id="form" action="../index.php?controlador=CPartidas&metodo=registrar" method="POST">
+        <form id="form" action="./index.php?controlador=CPartidas&metodo=registrar" method="POST">
 
             <label for="usuario">Usuario</label>
             <input type="text" id="usuario" name="usuario">
@@ -27,7 +28,7 @@
 
                 <a href="deleteAccount.html">Borrar cuenta</a>
 
-                <a href="login.html">Iniciar sesión</a>
+                <a href="./index.php?controlador=CPartidas&metodo=mostrarLogin">Iniciar sesión</a>
 
             </div>
 

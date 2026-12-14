@@ -56,6 +56,12 @@
             $usuario = $_POST['usuario'];
             $contrasena = $_POST['contrasena'];
             $this->modelo->registrarUsuario($usuario, $contrasena);
+            $this->vista = "vistas/registro.html";
+        }
+        public function mostrarRegistro() {
+            $this->vista = "vistas/registro.html";
+        }
+        public function mostrarLogin() {
             $this->vista = "vistas/login.html";
         }
 

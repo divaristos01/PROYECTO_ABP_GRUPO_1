@@ -95,6 +95,7 @@ main {
 
 .personaje img {
   height: 100%;
+  pointer-events: auto;
   width: auto;
   image-rendering: pixelated;
 }
