@@ -50,7 +50,7 @@
     { "idMision": 1, "idPersonaje": 4, "num_dialogo": 7 }
   ],
   "Partida": [
-    { "idPartida": 1, "tramos": 2, "diaSemana": 3, "ubicacion": 4, "idUsuario": 1, "ramaHistoria": 1 }
+    { "idPartida": 1, "tramos": 2, "diaSemana": 3, "ubicacion": 1, "idUsuario": 1, "ramaHistoria": 1 }
   ],
   "Objeto": [
     { "idObjeto": 1, "nombre": "Bengala de emergencia", "descripcion": "Una bengala roja." }

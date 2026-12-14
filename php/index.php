@@ -1,23 +1,27 @@
 <?php
     session_start();
-    if(!isset($_POST['usuario'])){
-        if(!isset($_SESSION['usuario'])){
-            session_abort();
-            header("Location: ./vistas/login.html");
-            exit;
+    $esLogin = isset($_GET["metodo"]) && $_GET["metodo"] === "mostrarLogin";
+
+    if(!$esLogin){
+        if(!isset($_POST['usuario'])){
+            if(!isset($_SESSION['usuario'])){
+                session_abort();
+                header("Location: ./vistas/login.html");
+                exit;
+            }
         }
     }
     if(isset($_GET["controlador"])){
         $controlador=$_GET["controlador"];
     }else{
-        $controlador="CPersonajes";
+        $controlador="CPartidas";
     }
 
     //método por defecto
     if(isset($_GET["metodo"])){
         $metodo=$_GET["metodo"];
     }else{
-        $metodo="mostrarInfoPersonaje";
+        $metodo="mostrarLogin";
     }
 
     require_once "controladores/" . $controlador . ".php";
