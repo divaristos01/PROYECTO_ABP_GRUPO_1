@@ -1,14 +1,13 @@
 <?php
     session_start();
-    $esLogin = isset($_GET["metodo"]) && $_GET["metodo"] === "mostrarLogin";
-
-    if(!$esLogin){
-        if(!isset($_POST['usuario'])){
-            if(!isset($_SESSION['usuario'])){
-                session_abort();
-                header("Location: ./vistas/login.html");
-                exit;
-            }
+    if(!isset($_POST['usuario'])){
+        if(!isset($_SESSION['usuario'])){
+            session_abort();
+            require_once "controladores/CPartidas.php";
+            $CControlador = new CPartidas();
+            $CControlador->mostrarLogin();
+            require_once $CControlador->vista;
+            exit;
         }
     }
     if(isset($_GET["controlador"])){
