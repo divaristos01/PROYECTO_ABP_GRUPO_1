@@ -11,7 +11,7 @@
     <main>
 
         <section>
-            <p>Usuario: <?php echo $_SESSION['usuario'] ?></p>
+            <p>Usuario: <?php echo $_SESSION['usuario']; ?></p>
         </section>
 
         <section>

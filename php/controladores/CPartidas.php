@@ -3,13 +3,6 @@
 
     class CPartidas{
         public $vista;
-        public $modelo;
-
-        public function __construct()
-        {
-            $this->vista = "";
-            $this->modelo = new Partidas();
-        }
 
         public function visualizarCargarPartidas(){
             $datos = $this->modelo->visualizarCargarPartidas();
@@ -18,9 +11,10 @@
         }
 
         public function iniciarSesion(){
+            $modelo = new Partidas();
             $usuario = $_POST['usuario'];
             $contrasena = $_POST['contrasena'];
-            if ($this->modelo->iniciarSesion($usuario, $contrasena)) {
+            if ($modelo->iniciarSesion($usuario, $contrasena)) {
                 // Inicio de sesión exitoso
                 $_SESSION['usuario'] = $usuario;
                 $this->vista = "vistas/menu.html";
@@ -32,9 +26,41 @@
             }
         }
 
+        public function iniciarSesionAdmin(){
+            $modelo = new Partidas();
+            $usuario = $_POST['usuario'];
+            $contrasena = $_POST['contrasena'];
+            $modelo = new Partidas();
+            if ($modelo->iniciarSesion($usuario, $contrasena)) {
+                // Inicio de sesión exitoso
+                $_SESSION['usuario'] = $usuario;
+                $this->vista = "vistas/menuAdministrador.html";
+            } else {
+                // Inicio de sesión fallido
+                $error = "Usuario o contraseña incorrectos.";
+                $this->vista = "vistas/loginAdmin.html";
+                return $error;
+            }
+        }
+
         public function cerrarSesion(){
             session_destroy();
             $this->vista = "vistas/login.html";
         }
+
+        public function registrar() {
+            $usuario = $_POST['usuario'];
+            $contrasena = $_POST['contrasena'];
+            $modelo = new Partidas();
+            $modelo->registrarUsuario($usuario, $contrasena);
+            $this->vista = "vistas/registro.html";
+        }
+        public function mostrarRegistro() {
+            $this->vista = "vistas/registro.html";
+        }
+        public function mostrarLogin() {
+            $this->vista = "vistas/login.html";
+        }
+
     }
 ?>

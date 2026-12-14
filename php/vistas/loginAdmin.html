@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Seven Days</title>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/login.css">
+</head>
+<body>
+
+    <main class="contenedor">
+
+        <h2>Iniciar Sesión</h2>
+
+        <form id="form" action="../index.php?controlador=CPartidas&metodo=iniciarSesionAdmin" method="POST">
+
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" name="usuario">
+
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" name="contrasena">
+
+            <button type="submit" class="entrar">Entrar</button>
+
+            <div class="botones">
+
+                <a href="deleteAccount.html">Borrar cuenta</a>
+
+                <a href="registro.html">Registrarse</a>
+
+            </div>
+
+        </form>
+        <script src="../js/app.js"></script>
+    </main>
+
+</body>
+</html>

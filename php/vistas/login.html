@@ -7,6 +7,7 @@
     <title>Iniciar Sesión - Seven Days</title>
     <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../css/login.css">
+    <link rel="stylesheet" href="../css/login.css">
 </head>
 <body>
 
@@ -14,7 +15,7 @@
 
         <h2>Iniciar Sesión</h2>
 
-        <form id="form" action="../index.php?controlador=CPartidas&metodo=iniciarSesion" method="POST">
+        <form id="form" action="./index.php?controlador=CPartidas&metodo=iniciarSesion" method="POST">
 
             <label for="usuario">Usuario</label>
             <input type="text" id="usuario" name="usuario">
@@ -26,9 +27,9 @@
 
             <div class="botones">
 
-                <input type="button" value="Borrar cuenta" onclick="window.location.href='deleteAccount.html'">
+                <a href="deleteAccount.html">Borrar cuenta</a>
 
-                <input type="button" value="Registrarse" onclick="window.location.href='signup.html'">
+                <a href="./index.php?controlador=CPartidas&metodo=mostrarRegistro">Registrarse</a>
 
             </div>
 

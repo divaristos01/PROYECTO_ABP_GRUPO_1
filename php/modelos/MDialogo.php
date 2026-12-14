@@ -103,5 +103,15 @@
                 return null; // O maneja el caso en que no haya resultados
             }
         }
+
+        public function obtenerPersonajeDialogos($numDialogo) {
+            $sql = "SELECT idPersonaje FROM Dialogos WHERE num_dialogo = '" . $numDialogo . "'";
+            $resultado = $this->conexion->query($sql);
+            if ($resultado && $resultado->num_rows > 0) {
+                return $resultado->fetch_assoc();
+            } else {
+                return null; // O maneja el caso en que no haya resultados
+            }
+        }
     }
 ?>
