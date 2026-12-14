@@ -1,5 +1,5 @@
 <?php
-    mysqli_report(MYSQLI_REPORT_OFF);
+   mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
     class Conexion{
         private $servidor='localhost';
         private $usuario='root';

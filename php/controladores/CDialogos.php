@@ -50,6 +50,5 @@
             $datos=$objDialogo->obtenerRespuesta();
             return $datos;
         }
-
     }
 ?>

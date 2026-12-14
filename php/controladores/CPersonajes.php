@@ -19,7 +19,11 @@
 
         public function modificarPers(){
             $objMPer=new Personajes;
-            $datos=$objMPer->modificarPers($_POST["idPers"], $_POST["nombre"], $_POST["sprite"]);
+
+            $sprite=$_FILES["sprite"]["name"];
+            move_uploaded_file($_FILES["sprite"]["tmp_name"], "../img/".$sprite);
+
+            $datos=$objMPer->modificarPers($_POST["idPers"], $_POST["nombre"], $sprite);
             $this->vista="vistas/mensaje.php";
             if(!$datos){
                 return $objMPer->error;

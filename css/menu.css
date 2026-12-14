@@ -1,0 +1,114 @@
+/*DIEGO*/
+*{
+    box-sizing: border-box;
+}
+
+html{
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    font-size: 16px;
+    font-family: "DotGothic16", serif;
+}
+
+body{
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.contenedor{
+    /* flexbox para centrar el menu en la pantalla */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    background-image: url("../img/login.png");
+    text-align: center;
+}
+
+main h2{
+    color: #442c02;
+    font-family: "Jersey 10", serif;
+    font-size: 50px;
+    text-decoration: underline;
+    margin: 0 0 15px 0;
+}
+
+#menu{
+    /* grid de 3 filas iguales, un boton en cada una */
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr;
+    justify-items: center;
+    align-items: center;
+    width: 435px;
+    max-width: 100%;
+    height: 469px;
+    background-color: #d48e18;
+    border-radius: 14px;
+    border: 8px solid #442c02;
+}
+
+#menu a,
+#cerrar{
+    /* para centrar el texto dentro de cada boton */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: #442c02;
+    font-size: 24px;
+    background-color: #d48e18;
+    border: 6px solid #442c02;
+}
+
+#menu a:hover,
+#cerrar:hover{
+    background-color: #442c02;
+    color: #d48e18;
+    transition-duration: 1s;
+}
+
+#menu a{
+    width: 340px;
+    height: 97px;
+}
+
+#cerrar{
+    position: absolute;
+    top: 7px;
+    right: 18px;
+    width: 254px;
+    height: 73px;
+}
+
+/* tablet */
+@media (max-width: 1024px) {
+
+  main h2 {
+    font-size: 26px;
+  }
+
+  #menu {
+    width: 380px;
+    height: 420px;
+  }
+
+  #menu a {
+    width: 300px;
+    height: 85px;
+    font-size: 20px;
+  }
+
+  #cerrar {
+    top: 10px;
+    right: 10px;
+    width: 210px;
+    height: 60px;
+    font-size: 20px;
+  }
+
+}
