@@ -3,6 +3,12 @@
 
     class CPartidas{
         public $vista;
+        public $modelo;
+
+        public function __construct() {
+            $this->modelo = new Partidas();
+            $this->vista = "";
+        }
 
         public function visualizarCargarPartidas(){
             $datos = $this->modelo->visualizarCargarPartidas();
@@ -11,10 +17,9 @@
         }
 
         public function iniciarSesion(){
-            $modelo = new Partidas();
             $usuario = $_POST['usuario'];
             $contrasena = $_POST['contrasena'];
-            if ($modelo->iniciarSesion($usuario, $contrasena)) {
+            if ($this->modelo->iniciarSesion($usuario, $contrasena)) {
                 // Inicio de sesión exitoso
                 $_SESSION['usuario'] = $usuario;
                 $this->vista = "vistas/menu.html";
@@ -27,11 +32,9 @@
         }
 
         public function iniciarSesionAdmin(){
-            $modelo = new Partidas();
             $usuario = $_POST['usuario'];
             $contrasena = $_POST['contrasena'];
-            $modelo = new Partidas();
-            if ($modelo->iniciarSesion($usuario, $contrasena)) {
+            if ($this->modelo->iniciarSesion($usuario, $contrasena)) {
                 // Inicio de sesión exitoso
                 $_SESSION['usuario'] = $usuario;
                 $this->vista = "vistas/menuAdministrador.html";
@@ -51,11 +54,11 @@
         public function registrar() {
             $usuario = $_POST['usuario'];
             $contrasena = $_POST['contrasena'];
-            $modelo = new Partidas();
-            $modelo->registrarUsuario($usuario, $contrasena);
+            $this->modelo->registrarUsuario($usuario, $contrasena);
             $this->vista = "vistas/registro.html";
         }
-        public function mostrarRegistro() {
+		
+		public function mostrarRegistro() {
             $this->vista = "vistas/registro.html";
         }
         public function mostrarLogin() {
