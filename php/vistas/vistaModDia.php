@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ALTA</title>
-    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="../css/estilos.css">
 </head>
-<body>
+<body class="admin-page">
     <h1>MODIFICAR DIÁLOGO</h1>
 
     <div class="admin-container">

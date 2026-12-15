@@ -1,31 +1,42 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ALTA</title>
-    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="../css/estilos.css">
 </head>
-<body>
+<body id="alta">
+
     <h1>ALTA DE DIÁLOGO</h1>
 
-    <div class="admin-container">
-        <aside class="admin-sidebar">
+    <div id="contenedor-admin">
+
+        <aside id="menu-admin">
             <a href="../index.php?controlador=CPersonajes&metodo=mostrarInfoPersonaje">PERSONAJES</a>
-            <a href="../index.php?controlador=CDialogos&metodo=mostrarInfoDialogos" class="active">DIÁLOGOS</a>
+            <a href="../index.php?controlador=CDialogos&metodo=mostrarInfoDialogos" id="activo">DIÁLOGOS</a>
         </aside>
 
-        <main class="admin-content">
+        <main id="contenido-admin">
+
             <h1>NUEVO DIÁLOGO</h1>
-            <form action="../index.php?controlador=CDialogos&metodo=insertarDialogo" method="post">
+
+            <form id="form-alta-dialogo" action="../index.php?controlador=CDialogos&metodo=insertarDialogo" method="post">
+
                 <input type="text" name="personaje" placeholder="idPersonaje">
+
                 <input type="text" name="mensaje" placeholder="mensaje">
-                <input type="submit">
+
+                <input type="submit" value="Enviar">
+
             </form>
+
         </main>
 
-        <a href="../index.php?controlador=CDialogos&metodo=mostrarInfoDialogos" class="btn-volver">VOLVER</a>
+        <a href="../index.php?controlador=CDialogos&metodo=mostrarInfoDialogos" id="volver-admin">VOLVER</a>
+
     </div>
+
 </body>
 </html>

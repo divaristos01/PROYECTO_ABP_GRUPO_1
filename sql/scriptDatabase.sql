@@ -109,7 +109,7 @@ CREATE TABLE Misiones (
 CREATE TABLE Usuarios (
     idUsuario SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
     jugador VARCHAR(50) NOT NULL,
-    password VARCHAR(12) NOT NULL,
+    password VARCHAR(60) NOT NULL,
     esAdmin BOOLEAN NOT NULL,
 
     CONSTRAINT pk_usuarios

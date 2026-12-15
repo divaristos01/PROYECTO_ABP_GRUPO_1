@@ -2,16 +2,16 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Añadir misión - Seven Days</title>
+    <link rel="stylesheet" href="../css/estilos.css">
 </head>
-<body>
-
+<body class="misiones-page">
     <main>
 
         <h1>AÑADIR MISIÓN</h1>
 
-        <form action="../index.php?controlador=CMisiones&metodo=anadirMision" method="POST">
+        <form action="./index.php?controlador=CMisiones&metodo=anadirMision" method="POST">
 
             <label for="nombre">Nombre de la misión:</label>
             <input type="text" id="nombre" name="nombre" required>
@@ -24,7 +24,7 @@
 
         <br>
 
-        <a href="../index.php?controlador=CMisiones&metodo=mostrarMenuMisiones">
+        <a href="./index.php?controlador=CMisiones&metodo=mostrarMenuMisiones">
             Volver al menú de misiones
         </a>
 

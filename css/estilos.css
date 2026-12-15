@@ -1,0 +1,1584 @@
+@import url("https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&display=swap");
+
+/* ================= GENERAL ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    font-size: 16px;
+    font-family: "DotGothic16", serif;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* ================= INICIO Y LOGIN ================= */
+#inicio,
+#contenedor {
+    width: 100%;
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-align: center;
+}
+
+/* ================= INICIO (index.html) ================= */
+#inicio {
+    background-image: url("../img/LandingPage.png");
+}
+
+#titulo {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    font-family: "Jersey 10", serif;
+    font-size: 90px;
+    color: navy;
+    text-decoration: underline;
+}
+
+#boton-comenzar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 15px 40px;
+    border: 2px solid yellow;
+    background-color: transparent;
+    color: yellow;
+    font-family: "DotGothic16", serif;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#boton-comenzar:hover {
+    background-color: yellow;
+    color: white;
+}
+
+/* ================= LOGIN ================= */
+#contenedor {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-image: url("../img/login.png");
+}
+
+main h2 {
+    margin: 0 0 15px 0;
+    color: #442c02;
+    font-family: "Jersey 10", sans-serif;
+    font-size: 60px;
+    text-decoration: underline;
+}
+
+#form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 380px;
+    max-width: 100%;
+    min-height: 400px;
+    height: auto;
+    padding: 25px 20px;
+    background-color: #d48e18;
+    border: 10px solid #442c02;
+    border-radius: 20px;
+}
+
+form > label {
+    margin-top: 6px;
+    color: #442c02;
+    font-family: "Jersey 10", sans-serif;
+    font-size: 36px;
+    line-height: 1;
+}
+
+/* Campos de nombre de usuario y contraseña del inicio de sesión */
+#form input[type="text"],
+#form input[type="password"] {
+    display: block;
+    box-sizing: border-box;
+    width: 260px;
+    max-width: 100%;
+    height: 42px;
+    margin: 4px 0 10px;
+    padding: 6px 10px;
+    border: 4px solid #442c02;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 16px;
+    line-height: normal;
+}
+
+#form input[type="text"]:focus,
+#form input[type="password"]:focus {
+    outline: 2px solid #684607;
+    outline-offset: 2px;
+}
+
+/* Checkbox de borrar cuenta */
+label[for="confirmar"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: 280px;
+    margin-top: 10px;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 14px;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+#confirmar {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #442c02;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+form input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #442c02;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+form small {
+    color: #6b1400;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Botones de login, registro y acciones */
+.entrar,
+form button,
+form input[type="button"],
+form input[type="submit"] {
+    width: 155px;
+    height: 40px;
+    margin-top: 10px;
+    border: 4px solid #442c02;
+    background-color: #d48e18;
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+a.entrar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+.entrar:hover,
+form button:hover,
+form input[type="button"]:hover,
+form input[type="submit"]:hover {
+    background-color: #442c02;
+    color: #d48e18;
+}
+
+#botones {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+#botones .entrar {
+    margin-top: 0;
+}
+
+/* ================= MENU ================= */
+.contenedor {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    background-image: url("../img/login.png");
+    text-align: center;
+}
+
+.contenedor main h2 {
+    margin: 0 0 15px 0;
+    color: #442c02;
+    font-family: "Jersey 10", serif;
+    font-size: 50px;
+    text-decoration: underline;
+}
+
+#menu {
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr;
+    justify-items: center;
+    align-items: center;
+    width: 435px;
+    max-width: 100%;
+    height: 469px;
+    border: 8px solid #442c02;
+    border-radius: 14px;
+    background-color: #d48e18;
+}
+
+#menu a,
+#cerrar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 6px solid #442c02;
+    background-color: #d48e18;
+    color: #442c02;
+    font-size: 24px;
+    text-decoration: none;
+}
+
+#menu a:hover,
+#cerrar:hover {
+    background-color: #442c02;
+    color: #d48e18;
+    transition-duration: 1s;
+}
+
+#menu a {
+    width: 340px;
+    height: 97px;
+}
+
+#cerrar {
+    position: absolute;
+    top: 7px;
+    right: 18px;
+    width: 254px;
+    height: 73px;
+}
+
+/* ================= TABLET ================= */
+@media (max-width: 1024px) {
+    #titulo {
+        font-size: 64px;
+    }
+
+    #boton-comenzar {
+        padding: 12px 30px;
+        font-size: 18px;
+    }
+
+    #contenedor main h2 {
+        font-size: 48px;
+    }
+
+    #form {
+        width: 340px;
+        min-height: 360px;
+    }
+
+    form > label {
+        font-size: 30px;
+    }
+
+    .contenedor main h2 {
+        font-size: 26px;
+    }
+
+    #menu {
+        width: 380px;
+        height: 420px;
+    }
+
+    #menu a {
+        width: 300px;
+        height: 85px;
+        font-size: 20px;
+    }
+
+    #cerrar {
+        top: 10px;
+        right: 10px;
+        width: 210px;
+        height: 60px;
+        font-size: 20px;
+    }
+}
+
+
+/* ================= CARGAR PARTIDA ================= */
+#cargar-partida {
+    min-height: 100vh;
+    background-color: #d48c15;
+    color: #4a2c00;
+}
+
+#cargar-partida main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+    padding: 20px;
+    overflow: hidden;
+}
+
+#usuario {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 296px;
+    height: 90px;
+    margin: 0;
+    border: 2px solid #4a2c00;
+    border-radius: 14px;
+}
+
+#usuario p {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+#partidas {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    width: 93%;
+    margin: 27px 0 8px;
+    padding: 8px 15px;
+    overflow-y: auto;
+    background-color: #684607;
+    border-radius: 6px;
+}
+
+#partidas h2 {
+    margin: 0 0 4px;
+    text-align: center;
+    color: white;
+    font-family: "DotGothic16", serif;
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+#partidas a {
+    display: flex;
+    align-items: center;
+    height: 46px;
+    margin-bottom: 26px;
+    padding-left: 3px;
+    border-radius: 12px;
+    background-color: #170f00;
+    color: #e8dcc4;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#partidas a:hover {
+    background-color: #d48c15;
+    color: #4a2c00;
+    transition-duration: 1s;
+}
+
+#partidas br {
+    display: none;
+}
+
+#partidas a:last-child {
+    position: sticky;
+    bottom: 0;
+    align-self: flex-end;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: 153px;
+    min-height: 46px;
+    margin: auto 0 0;
+    padding: 0;
+    border: 2px solid white;
+    border-radius: 12px;
+    background-color: #d48c15;
+    color: #4a2c00;
+    font-size: 1rem;
+    text-decoration: none;
+    z-index: 2;
+}
+
+#partidas a:last-child:hover {
+    background-color: aliceblue;
+    color: #4a2c00;
+    transition-duration: 2s;
+}
+
+/* ================= CARGAR PARTIDA - TABLET ================= */
+@media (max-width: 1024px) {
+    #usuario {
+        width: 240px;
+        height: 70px;
+    }
+
+    #usuario p {
+        font-size: 1.4rem;
+    }
+
+    #partidas {
+        width: 95%;
+    }
+
+    #partidas h2 {
+        font-size: 1.3rem;
+    }
+
+    #partidas a {
+        height: 40px;
+        margin-bottom: 18px;
+        font-size: 1.1rem;
+    }
+
+    #partidas a:last-child {
+        width: 130px;
+        font-size: 1.1rem;
+    }
+}
+
+
+/* ================= ALTA DE DIALOGO ================= */
+#alta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 0;
+    background-color: #d48e18;
+    color: #442c02;
+}
+
+#alta > h1 {
+    margin-bottom: 30px;
+    color: #442c02;
+    font-family: "Jersey 10", sans-serif;
+    font-size: 60px;
+    text-align: center;
+}
+
+#contenedor-admin {
+    position: relative;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 30px;
+    width: 90%;
+    max-width: 1200px;
+    min-height: 600px;
+    padding: 30px;
+    border-radius: 25px;
+    background-color: #442c02;
+}
+
+#menu-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#menu-admin a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    border-radius: 15px;
+    background-color: #d48e18;
+    color: #442c02;
+    font-size: 22px;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+#menu-admin a:hover,
+#menu-admin #activo {
+    transform: scale(1.02);
+    background-color: #b8770e;
+}
+
+#contenido-admin {
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    border-radius: 20px;
+    background-color: #d48e18;
+}
+
+#contenido-admin h1 {
+    margin-bottom: 25px;
+    color: #442c02;
+    font-family: "Jersey 10", sans-serif;
+    font-size: 40px;
+    text-align: center;
+    text-decoration: underline;
+}
+
+#form-alta-dialogo {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+#form-alta-dialogo input[type="text"] {
+    width: 100%;
+    height: 50px;
+    padding: 0 15px;
+    border: 4px solid #442c02;
+    border-radius: 10px;
+    background-color: #d48e18;
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 18px;
+}
+
+#form-alta-dialogo input[type="text"]:focus {
+    outline: none;
+    border-color: #2b1c01;
+}
+
+#form-alta-dialogo input[type="submit"] {
+    height: 50px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background-color: #442c02;
+    color: #d48e18;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#form-alta-dialogo input[type="submit"]:hover {
+    background-color: #2b1c01;
+}
+
+#volver-admin {
+    position: absolute;
+    right: 0;
+    bottom: -10px;
+    padding: 10px 40px;
+    border: 3px solid #fff;
+    border-radius: 15px;
+    background-color: #d48e18;
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+#volver-admin:hover {
+    background-color: #fff;
+}
+
+@media (max-width: 1024px) {
+    #alta {
+        padding-top: 25px;
+    }
+
+    #alta > h1 {
+        margin-bottom: 20px;
+        font-size: 48px;
+    }
+
+    #contenedor-admin {
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 20px;
+        width: 95%;
+        padding: 20px;
+    }
+
+    #menu-admin a {
+        padding: 15px;
+        font-size: 18px;
+    }
+
+    #contenido-admin {
+        padding: 25px;
+    }
+
+    #contenido-admin h1 {
+        font-size: 32px;
+    }
+
+    #volver-admin {
+        padding: 8px 30px;
+        font-size: 20px;
+    }
+}
+
+
+/* ================= ADMINISTRACION: PERSONAJES Y DIALOGOS ================= */
+body.admin-page {
+    min-height: 100vh;
+    padding: 15px 0;
+    background-color: #d48e18;
+    color: #442c02;
+}
+body.admin-page > header {
+    width: 100%; padding: 10px 20px; text-align: center;
+}
+body.admin-page > header h1,
+body.admin-page > h1 {
+    margin: 0 0 20px; color: #442c02;
+    font-family: "Jersey 10", sans-serif; font-size: 48px; text-align: center;
+}
+.admin-container {
+    position: relative; display: grid;
+    grid-template-columns: 250px minmax(0, 1fr); gap: 30px;
+    width: 95%; max-width: 1400px; min-height: 600px;
+    margin: 0 auto; padding: 30px; border-radius: 25px;
+    background-color: #442c02;
+}
+.admin-sidebar { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
+.admin-sidebar a {
+    display: flex; justify-content: center; align-items: center;
+    min-height: 72px; padding: 15px; border-radius: 15px;
+    background-color: #d48e18; color: #442c02;
+    font-family: "DotGothic16", sans-serif; font-size: 20px;
+    text-align: center; text-decoration: none;
+    transition: background-color .2s, transform .2s;
+}
+.admin-sidebar a:hover, .admin-sidebar a.active { background-color: #b8770e; transform: scale(1.02); }
+.admin-content {
+    min-width: 0; padding: 35px; overflow-x: auto;
+    border-radius: 20px; background-color: #d48e18;
+}
+.admin-content h1 {
+    margin: 0 0 25px; color: #442c02;
+    font-family: "Jersey 10", sans-serif; font-size: 38px;
+    text-align: center; text-decoration: underline;
+}
+.admin-content table {
+    width: 100%; border-collapse: collapse; color: #442c02;
+    font-family: "DotGothic16", sans-serif; text-align: center;
+}
+.admin-content th, .admin-content td { padding: 12px 10px; border: 3px solid #442c02; }
+.admin-content th { background-color: #442c02; color: #d48e18; font-size: 17px; }
+.admin-content td { font-size: 15px; }
+.admin-content td img { display: block; width: 90px; max-height: 100px; margin: 0 auto; object-fit: contain; }
+.admin-content td a {
+    display: inline-block; padding: 8px 12px; border-radius: 8px;
+    background-color: #442c02; color: #d48e18; text-decoration: none;
+}
+.admin-content td a:hover { background-color: #684607; }
+.admin-content form { display: flex; flex-direction: column; gap: 15px; width: 100%; max-width: 500px; margin: 0 auto; }
+.admin-content form input[type="text"], .admin-content form input[type="file"] {
+    width: 100%; min-height: 50px; padding: 10px 15px;
+    border: 4px solid #442c02; border-radius: 10px;
+    background-color: #d48e18; color: #442c02;
+    font-family: "DotGothic16", sans-serif; font-size: 17px;
+}
+.admin-content form input[type="text"]:focus { outline: 2px solid #684607; outline-offset: 2px; }
+.admin-content form input[type="submit"] {
+    width: 155px; min-height: 50px; margin-top: 5px; border: 0;
+    border-radius: 10px; background-color: #442c02; color: #d48e18;
+    font-family: "DotGothic16", sans-serif; font-size: 19px; cursor: pointer;
+}
+.admin-content form input[type="submit"]:hover { background-color: #684607; }
+.admin-container .btn-volver {
+    position: absolute; right: 30px; bottom: -18px; display: inline-block;
+    padding: 10px 35px; border: 3px solid #fff; border-radius: 12px;
+    background-color: #d48e18; color: #442c02;
+    font-family: "DotGothic16", sans-serif; font-size: 20px; text-decoration: none;
+}
+.admin-container .btn-volver:hover { background-color: #fff; }
+@media (max-width: 800px) {
+    body.admin-page > header h1, body.admin-page > h1 { font-size: 36px; }
+    .admin-container { grid-template-columns: 1fr; gap: 20px; width: 96%; padding: 18px; }
+    .admin-sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-sidebar a { min-height: 55px; font-size: 16px; }
+    .admin-content { padding: 20px; }
+    .admin-content h1 { font-size: 30px; }
+    .admin-content table { min-width: 550px; }
+    .admin-container .btn-volver { right: 20px; bottom: -15px; font-size: 16px; }
+}
+
+/* =========================================================
+   VENTANA DE JUEGO
+   Los estilos están aislados para no afectar a otras vistas.
+   El body de ventanaJuego debe tener id="ventana-juego".
+   ========================================================= */
+
+body#ventana-juego {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+    border: 4px solid #442c02;
+    background-color: #442c02;
+}
+
+body#ventana-juego > header {
+    flex-shrink: 0;
+    height: 55px;
+    background-color: #d48e18;
+    border-bottom: 4px solid #442c02;
+}
+
+body#ventana-juego > header nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    height: 100%;
+}
+
+body#ventana-juego > header nav a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 3px solid #442c02;
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+body#ventana-juego > header nav a:last-child {
+    border-right: none;
+}
+
+body#ventana-juego > header nav a:hover {
+    background-color: #b8770e;
+}
+
+body#ventana-juego > main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+}
+
+body#ventana-juego .escena {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+    background-image: url("../img/Comenzar.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body#ventana-juego .opciones {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    height: 150px;
+    padding: 18px 30px;
+    border-top: 4px solid #442c02;
+    background-color: #d48e18;
+}
+
+body#ventana-juego .opciones button {
+    width: 28%;
+    max-width: 320px;
+    height: 100%;
+    border: none;
+    border-radius: 16px;
+    background-color: #442c02;
+    color: #d48e18;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 26px;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+body#ventana-juego .opciones button:hover {
+    background-color: #5a3b04;
+    transform: scale(1.02);
+}
+
+body#ventana-juego .personaje {
+    position: absolute;
+    top: 60px;
+    right: 3%;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    height: 92%;
+    pointer-events: none;
+}
+
+body#ventana-juego .personaje img {
+    width: auto;
+    height: 100%;
+    image-rendering: pixelated;
+    pointer-events: auto;
+}
+
+body#ventana-juego .usuario {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+    padding: 4px 18px;
+    border: 4px solid #442c02;
+    border-radius: 14px;
+    background-color: #d48e18;
+    color: #442c02;
+    font-family: "Jersey 10", sans-serif;
+    font-size: 32px;
+}
+
+body#ventana-juego .dialogos {
+    position: absolute;
+    bottom: 160px;
+    left: 20px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 60%;
+    max-width: 820px;
+}
+
+body#ventana-juego .dialogo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 9px 16px;
+    background-color: rgba(15, 25, 30, 0.72);
+    color: #fff;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+body#ventana-juego .dialogo:hover {
+    background-color: rgba(15, 25, 30, 0.9);
+}
+
+body#ventana-juego .dialogo span {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 20px;
+    font-size: 0;
+    line-height: 1;
+}
+
+body#ventana-juego .dialogo span::before {
+    content: "-";
+    font-size: 16px;
+}
+
+body#ventana-juego .dialogo:hover span::before {
+    content: "▶";
+    font-size: 16px;
+}
+
+body#ventana-juego .dialogo p {
+    margin: 0;
+}
+
+body#ventana-juego .descripcion {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 5;
+    width: 100%;
+    min-height: 150px;
+    padding: 18px 25px;
+    background-color: rgba(15, 35, 45, 0.6);
+    backdrop-filter: blur(3px);
+    color: #fff;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 22px;
+    line-height: 1.45;
+    text-align: left;
+}
+
+@media (max-width: 1024px) {
+    body#ventana-juego > header {
+        height: 50px;
+    }
+
+    body#ventana-juego .opciones {
+        height: 120px;
+        padding: 14px 20px;
+    }
+
+    body#ventana-juego .opciones button {
+        width: 30%;
+        font-size: 20px;
+    }
+
+    body#ventana-juego .personaje {
+        top: 55px;
+        height: 85%;
+    }
+
+    body#ventana-juego > header nav a {
+        font-size: 16px;
+    }
+
+    body#ventana-juego .usuario {
+        top: 15px;
+        left: 15px;
+        font-size: 26px;
+    }
+
+    body#ventana-juego .dialogos {
+        bottom: 130px;
+        width: 80%;
+    }
+
+    body#ventana-juego .dialogo {
+        font-size: 16px;
+    }
+
+    body#ventana-juego .descripcion {
+        min-height: 120px;
+        padding: 14px 20px;
+        font-size: 18px;
+    }
+}
+
+/* ============================================
+   VISTA DE RELACIONES
+   ============================================ */
+
+body.vista-relaciones {
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+    margin: 0;
+    background-color: #d48c15;
+    color: #4a2c00;
+    font-family: "DotGothic16", sans-serif;
+}
+
+body.vista-relaciones > header {
+    width: 100%;
+    height: 100px;
+    margin: 0;
+    text-align: center;
+}
+
+body.vista-relaciones > header h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    font-family: "Jersey 10", serif;
+    font-size: 3rem;
+}
+
+body.vista-relaciones > main {
+    width: 100%;
+    min-height: calc(100vh - 100px);
+    height: auto;
+    padding: 10px 24px 24px;
+}
+
+body.vista-relaciones #personajes {
+    display: grid;
+    width: 100%;
+    min-height: calc(100vh - 134px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(220px, 1fr));
+    justify-items: center;
+    align-items: center;
+    row-gap: 20px;
+    column-gap: 20px;
+}
+
+body.vista-relaciones #personajes img {
+    display: block;
+    width: clamp(120px, 13vw, 180px);
+    height: clamp(120px, 13vw, 180px);
+    margin: 0 0 10px;
+    object-fit: contain;
+    background-color: #3d2800;
+    border-radius: 12px;
+}
+
+body.vista-relaciones .personaje a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #4a2c00;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+body.vista-relaciones .personaje a:hover {
+    color: white;
+    transition: color 1s;
+}
+
+body.vista-relaciones #rajoy {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+body.vista-relaciones #barajas {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+body.vista-relaciones #metrika {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+body.vista-relaciones #ester {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+body.vista-relaciones #volver {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    width: min(200px, 90%);
+    height: 60px;
+    border: 2px solid white;
+    border-radius: 12px;
+}
+
+body.vista-relaciones #volver a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    color: #4a2c00;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+body.vista-relaciones #volver a:hover {
+    background-color: aliceblue;
+    transition: background-color 2s;
+}
+
+@media (max-width: 1024px) {
+    body.vista-relaciones > header {
+        height: 80px;
+    }
+
+    body.vista-relaciones > header h1 {
+        font-size: 2.2rem;
+    }
+
+    body.vista-relaciones > main {
+        min-height: calc(100vh - 80px);
+        padding: 10px;
+    }
+
+    body.vista-relaciones #personajes {
+        min-height: calc(100vh - 100px);
+        grid-template-rows: repeat(2, minmax(180px, 1fr));
+        column-gap: 10px;
+    }
+
+    body.vista-relaciones .personaje a {
+        font-size: 1.2rem;
+    }
+
+    body.vista-relaciones #volver {
+        width: min(140px, 90%);
+        height: 50px;
+    }
+
+    body.vista-relaciones #volver a {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 600px) {
+    body.vista-relaciones #personajes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        min-height: 0;
+        padding-bottom: 20px;
+    }
+
+    body.vista-relaciones #rajoy,
+    body.vista-relaciones #barajas,
+    body.vista-relaciones #metrika,
+    body.vista-relaciones #ester,
+    body.vista-relaciones #volver {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    body.vista-relaciones #volver {
+        width: 150px;
+    }
+}
+
+/* =========================================================
+   FICHA DE PERSONAJE
+   Para esta vista, el body debe tener class="vista-personaje".
+   ========================================================= */
+
+body.vista-personaje header {
+    height: 100px;
+    text-align: center;
+    margin: 0;
+}
+
+body.vista-personaje main {
+    height: auto;
+    padding: 10px;
+}
+
+body.vista-personaje section {
+    width: 100%;
+    height: auto;
+}
+
+body.vista-personaje img {
+    width: 170px;
+    height: 275px;
+    padding: 30px;
+    object-fit: contain;/*hace que la imagen se ajuste dentro de su caja sin deformarse ni recortarse*/
+    background-color: #3d2800;
+    border-radius: 12px;
+    display: block;
+    margin: 0 0 10px;
+}
+
+body.vista-personaje header h1 {
+    font-size: 4.5rem;
+    font-family: "Jersey 10", serif;
+    text-decoration: underline;
+    margin: 0;
+    height: 100%;
+    /* para centrar el titulo tanto horizontal como verticalmente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body.vista-personaje #volver {
+    width: 150px;
+    height: 46px;
+    margin-top: 40px;
+    border: 2px solid white;
+    border-radius: 12px;
+}
+
+body.vista-personaje #volver a {
+    text-decoration: none;
+    color: #4a2c00;
+    font-weight: bold;
+    font-size: 1.3rem;
+    /* para centrar el texto dentro del boton */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+body.vista-personaje #volver a:hover {
+    background-color: aliceblue;
+    transition-duration: 2s;
+}
+
+body.vista-personaje main h2 {
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+body.vista-personaje aside h2 {
+    padding-left: 20px;
+}
+
+body.vista-personaje aside ul {
+    margin: 10px 0 0;
+    padding-left: 20px;
+}
+
+body.vista-personaje aside li {
+    font-size: 1.7rem;
+    margin-bottom: 5px;
+}
+
+body.vista-personaje #ficha {
+    /* grid de 3 columnas: gustos | imagen | relacion */
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    justify-items: center;
+    align-items: start;
+    row-gap: 15px;
+}
+
+/* los coloco en su sitio sin cambiar el orden del HTML */
+body.vista-personaje #gustos {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+body.vista-personaje #retrato {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+body.vista-personaje #titulo-relacion {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+body.vista-personaje #relacion {
+    grid-column: 3;
+    grid-row: 2;
+    width: 100%;
+    /* grid de 3 columnas: la barra en medio y el porcentaje a la derecha */
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    justify-items: center;
+    align-items: center;
+}
+
+body.vista-personaje #barra {
+    grid-column: 2;
+    width: 44px;
+    height: 345px;
+    padding: 9px;
+    background-color: white;
+    border-radius: 16px;
+    /* flexbox para que el relleno se quede abajo */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+body.vista-personaje #nivel {
+    height: 50%;
+    background-color: #cc4c78;
+    border-radius: 12px;
+}
+
+body.vista-personaje #porcentaje {
+    grid-column: 3;
+    margin: 0;
+    font-size: 3.2rem;
+}
+
+/* tablet */
+@media (max-width: 1024px) {
+
+  body.vista-personaje header h1 {
+    font-size: 3.2rem;
+  }
+
+  body.vista-personaje img {
+    width: 140px;
+    height: 222px;
+    padding: 20px;
+  }
+
+  body.vista-personaje main h2 {
+    font-size: 1.4rem;
+  }
+
+  body.vista-personaje aside li {
+    font-size: 1.3rem;
+  }
+
+  body.vista-personaje #barra {
+    width: 36px;
+    height: 276px;
+    padding: 7px;
+  }
+
+  body.vista-personaje #porcentaje {
+    font-size: 2.4rem;
+  }
+
+  body.vista-personaje #volver {
+    width: 130px;
+    height: 42px;
+  }
+
+  body.vista-personaje #volver a {
+    font-size: 1.1rem;
+  }
+
+}
+
+/* =====================================================
+   SEVEN DAYS - GESTIÓN DE MISIONES
+   Menú, añadir, modificar, borrar y asignar diálogos
+===================================================== */
+
+body.misiones-page {
+    width: 100%;
+    height: 100vh;
+    min-height: 0;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #d48c15;
+    background-image: url("../img/login.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+}
+
+body.misiones-page main {
+    width: min(520px, 100%);
+    max-height: 100%;
+    min-height: 0;
+    padding: 22px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    overflow: hidden;
+    background-color: #d48e18;
+    border: 5px solid #442c02;
+    border-radius: 15px;
+    box-shadow: 5px 5px 0 rgba(68, 44, 2, 0.28);
+}
+
+body.misiones-page h1 {
+    margin: 0 0 8px;
+    color: #442c02;
+    font-family: "Jersey 10", sans-serif;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1;
+    text-align: center;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+body.misiones-page h2 {
+    margin-bottom: 12px;
+    color: #442c02;
+    font-family: "Jersey 10", sans-serif;
+    font-size: 30px;
+    text-align: center;
+}
+
+body.misiones-page main section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+body.misiones-page main section a {
+    display: block;
+    width: min(380px, 100%);
+}
+
+body.misiones-page form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+body.misiones-page form label {
+    width: 100%;
+    margin-top: 2px;
+    color: #442c02;
+    font-family: "Jersey 10", sans-serif;
+    font-size: 22px;
+    text-align: center;
+}
+
+body.misiones-page form input[type="text"],
+body.misiones-page form select {
+    width: min(400px, 100%);
+    min-height: 38px;
+    padding: 6px 9px;
+    border: 3px solid #442c02;
+    border-radius: 6px;
+    background-color: #fffaf0;
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 13px;
+}
+
+body.misiones-page form input:focus,
+body.misiones-page form select:focus {
+    outline: 2px solid #684607;
+    outline-offset: 1px;
+}
+
+body.misiones-page button {
+    width: 100%;
+    min-height: 42px;
+    padding: 7px 12px;
+    border: 3px solid #442c02;
+    border-radius: 8px;
+    background-color: #d48e18;
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+body.misiones-page form button {
+    width: min(280px, 100%);
+    margin-top: 5px;
+}
+
+body.misiones-page button:hover {
+    background-color: #442c02;
+    color: #d48e18;
+}
+
+body.misiones-page a {
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 13px;
+    text-align: center;
+    text-decoration: none;
+}
+
+body.misiones-page main > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    margin-top: 3px;
+    padding: 6px 12px;
+    border: 2px solid #442c02;
+    border-radius: 7px;
+    background-color: #f0b64d;
+}
+
+body.misiones-page main > a:hover {
+    background-color: #442c02;
+    color: #f0b64d;
+}
+
+body.misiones-page form br {
+    display: none;
+}
+
+@media (max-height: 600px) {
+    body.misiones-page {
+        padding: 6px;
+    }
+
+    body.misiones-page main {
+        padding: 12px 20px;
+        gap: 5px;
+    }
+
+    body.misiones-page h1 {
+        font-size: 30px;
+        margin-bottom: 3px;
+    }
+
+    body.misiones-page form {
+        gap: 4px;
+    }
+
+    body.misiones-page form label {
+        font-size: 18px;
+    }
+
+    body.misiones-page form input[type="text"],
+    body.misiones-page form select {
+        min-height: 32px;
+        padding: 4px 7px;
+    }
+
+    body.misiones-page button {
+        min-height: 34px;
+    }
+
+    body.misiones-page main > a {
+        min-height: 28px;
+        margin-top: 0;
+        padding: 4px 9px;
+    }
+}
+
+@media (max-width: 600px) {
+    body.misiones-page {
+        padding: 10px;
+    }
+
+    body.misiones-page main {
+        width: 100%;
+        padding: 18px 14px;
+        border-width: 4px;
+        gap: 8px;
+    }
+
+    body.misiones-page h1 {
+        font-size: 34px;
+    }
+
+    body.misiones-page form label {
+        font-size: 19px;
+    }
+
+    body.misiones-page button {
+        min-height: 38px;
+        font-size: 12px;
+    }
+
+    body.misiones-page form input[type="text"],
+    body.misiones-page form select {
+        font-size: 12px;
+    }
+}

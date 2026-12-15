@@ -1,9 +1,10 @@
+import ControladorUsuario from "../controladores/ControladorUsuario.js";
 export default class VistaUsuario {
 
     constructor(controlador, form) {
 
-        this.controlador = controlador;
-        this.form = form;
+        this.controlador = new controlador;
+        this.form = document.getElementById("form");
 
         // Validar mientras escribimos
         this.form.addEventListener("input", (evento) => {
