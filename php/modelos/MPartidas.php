@@ -55,7 +55,28 @@
                 return false;
             }
         }
+        public function borrarPartida($idPartida, $idUsuario){
+            $sql="DELETE FROM partida WHERE idPartida=? AND idUsuario=?";
 
+            try{
+                $consulta = $this->conexion->prepare($sql);
+                $consulta->bind_param("ii", $idPartida, $idUsuario);
+                $consulta->execute();
+                $borradas = $consulta->affected_rows;
+                $consulta->close();
+
+                if($borradas == 0){
+                    $this->error="No se ha encontrado la partida.";
+                    return false;
+                }
+
+                return true;
+
+            }catch(mysqli_sql_exception $e){
+                $this->error="Error al borrar la partida: " . $e->getMessage();
+                return false;
+            }
+        }
         public function iniciarSesion($usuario, $contrasena) {
             $sql = "SELECT * FROM Usuarios WHERE jugador = ?";
 
@@ -119,7 +140,6 @@
             $consulta->bind_param("s", $usuario);
             $consulta->execute();
             $consulta->close();
-            
             return;
         }
 }

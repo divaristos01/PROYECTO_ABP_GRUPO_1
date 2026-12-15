@@ -45,7 +45,20 @@
                 return $error;
             }
         }
+                public function borrarPartida(){
+            $this->vista = "vistas/mensaje.php";
 
+            if(!isset($_SESSION["idUsuario"])){
+                return "Debes iniciar sesión.";
+            }
+            if(!isset($_POST["idPartida"])){
+                return "No se ha indicado la partida.";
+            }
+            if(!$this->modelo->borrarPartida($_POST["idPartida"], $_SESSION["idUsuario"])){
+                return $this->modelo->error;
+            }
+            return "LA PARTIDA SE HA ELIMINADO CORRECTAMENTE";
+        }
         public function cerrarSesion(){
             session_destroy();
             $this->vista = "vistas/login.html";
