@@ -65,5 +65,10 @@
             $this->vista = "vistas/login.html";
         }
 
+        public function borrarCuenta(){
+            session_destroy();
+            $this->modelo->eliminarUsuario($usuario);
+            $this->vista ="vistas/login.html";
+        }
     }
 ?>

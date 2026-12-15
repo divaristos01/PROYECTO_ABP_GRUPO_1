@@ -113,5 +113,9 @@
                 return false;
             }
         }
-    }
+        public function eliminarUsuario($usuario){
+            $consulta = "DELETE FROM asignatura WHERE usuario = " . $usuario;
+            $consulta->execute();
+            }
+        }
 ?>
