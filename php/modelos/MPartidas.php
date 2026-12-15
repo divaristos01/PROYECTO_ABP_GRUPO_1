@@ -114,8 +114,15 @@
             }
         }
         public function eliminarUsuario($usuario){
-            $consulta = "DELETE FROM asignatura WHERE usuario = " . $usuario;
+            if(iniciarSesion($usuario,$contrasena) == true){
+            $sql = "DELETE FROM Usuarios WHERE usuario = ?";
+            $consulta = $this->conexion->prepare($sql);
+            $consulta->bind_param("s", $usuario);
             $consulta->execute();
+            $consulta->close();
+            return true;
             }
+            return false;
         }
+    }
 ?>
