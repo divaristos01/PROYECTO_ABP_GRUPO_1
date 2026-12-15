@@ -1,7 +1,11 @@
 /*DIEGO*/
+*{
+    box-sizing: border-box;
+}
 
 html{
-    width: 1400px;
+    width: 100%;
+    min-height: 100%;
     margin: 0 auto;
     font-size: 16px;
     font-family: "DotGothic16", serif;
@@ -9,7 +13,7 @@ html{
 
 body{
     width: 100%;
-    height: auto;
+    min-height: 100vh;
     background-color: #d48c15;
     color: #4a2c00;
     margin: 0;

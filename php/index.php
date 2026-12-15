@@ -1,30 +1,23 @@
 <?php
+
     session_start();
-    if(!isset($_POST['usuario'])){
-        if(!isset($_SESSION['usuario'])){
-            session_abort();
-            echo "No has iniciado sesion aún";
-            header("Location: ./vistas/login.html");
-            exit;
-        }
-    }
-    if(isset($_GET["controlador"])){
-        $controlador=$_GET["controlador"];
-    }else{
-        $controlador="CPersonajes";
-    }
+    $controlador = $_GET["controlador"] ?? "CPartidas";
+    $metodo      = $_GET["metodo"] ?? "mostrarLogin";
 
-    //método por defecto
-    if(isset($_GET["metodo"])){
-        $metodo=$_GET["metodo"];
-    }else{
-        $metodo="mostrarInfoPersonaje";
+    $publicos = ["mostrarLogin", "mostrarRegistro", "mostrarBorrarCuenta",
+                 "iniciarSesion", "iniciarSesionAdmin", "registrar", "borrarCuenta"];
+
+    $esPublico = ($controlador === "CPartidas") && in_array($metodo, $publicos, true);
+
+    if(!isset($_SESSION['usuario']) && !$esPublico){
+        $controlador = "CPartidas";
+        $metodo = "mostrarLogin";
     }
 
-    require_once "controladores/" . $controlador . ".php";
+    require_once __DIR__ . "/controladores/" . $controlador . ".php";
 
-    $CControlador=new $controlador;
-    $datos=$CControlador->$metodo();
+    $CControlador = new $controlador;
+    $datos = $CControlador->$metodo();
 
-    include $CControlador->vista;
+    include __DIR__ . "/" . $CControlador->vista;
 ?>

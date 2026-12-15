@@ -5,10 +5,9 @@
         public $vista;
         public $modelo;
 
-        public function __construct()
-        {
-            $this->vista = "";
+        public function __construct() {
             $this->modelo = new Partidas();
+            $this->vista = "";
         }
 
         public function visualizarCargarPartidas(){
@@ -32,9 +31,39 @@
             }
         }
 
+        public function iniciarSesionAdmin(){
+            $usuario = $_POST['usuario'];
+            $contrasena = $_POST['contrasena'];
+            if ($this->modelo->iniciarSesion($usuario, $contrasena)) {
+                // Inicio de sesión exitoso
+                $_SESSION['usuario'] = $usuario;
+                $this->vista = "vistas/menuAdministrador.html";
+            } else {
+                // Inicio de sesión fallido
+                $error = "Usuario o contraseña incorrectos.";
+                $this->vista = "vistas/loginAdmin.html";
+                return $error;
+            }
+        }
+
         public function cerrarSesion(){
             session_destroy();
             $this->vista = "vistas/login.html";
         }
+
+        public function registrar() {
+            $usuario = $_POST['usuario'];
+            $contrasena = $_POST['contrasena'];
+            $this->modelo->registrarUsuario($usuario, $contrasena);
+            $this->vista = "vistas/registro.html";
+        }
+		
+		public function mostrarRegistro() {
+            $this->vista = "vistas/registro.html";
+        }
+        public function mostrarLogin() {
+            $this->vista = "vistas/login.html";
+        }
+
     }
 ?>

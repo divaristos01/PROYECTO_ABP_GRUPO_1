@@ -95,8 +95,10 @@ main {
 
 .personaje img {
   height: 100%;
+  pointer-events: auto;
   width: auto;
   image-rendering: pixelated;
+  pointer-events: auto;
 }
 
 /* ================= NAV SUPERIOR ================= */
