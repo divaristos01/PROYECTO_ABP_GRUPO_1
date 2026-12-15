@@ -114,7 +114,7 @@
             }
         }
         public function eliminarUsuario($usuario) {
-            $sql = "DELETE FROM Usuarios WHERE usuario = ?";
+            $sql = "DELETE FROM Usuarios WHERE jugador = ?";
             $consulta = $this->conexion->prepare($sql);
             $consulta->bind_param("s", $usuario);
             $consulta->execute();
