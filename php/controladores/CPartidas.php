@@ -64,22 +64,19 @@
         public function mostrarLogin() {
             $this->vista = "vistas/login.html";
         }
-        public function borrarCuenta(){
-            $usuario = $_POST['usuario'];
-            $contrasena = $_POST['contrasena'];
-            if ($this->modelo->iniciarSesion($usuario, $contrasena)) {
-                // Inicio de sesión exitoso
-                $_SESSION['usuario'] = $usuario;
-                $this->vista = "vistas/menu.html";
-            } else {
-                // Inicio de sesión fallido
-                $error = "Usuario o contraseña incorrectos.";
-                $this->vista = "vistas/login.html";
-                return $error;
-            }
-            session_destroy();
+        public function borrarCuenta() {
+        $this->vista = "vistas/deleteAccount.html";
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['usuario'], $_POST['contrasena'])) {
+        $usuario = $_POST['usuario'];
+        $contrasena = $_POST['contrasena'];
+
+        if ($this->modelo->iniciarSesion($usuario, $contrasena)) {
             $this->modelo->eliminarUsuario($usuario);
-            $this->vista ="vistas/login.html";
+            return "Cuenta eliminada correctamente.";
+        } else {
+            return "Usuario o contraseña incorrectos.";
         }
+    }
+}       
     }
 ?>

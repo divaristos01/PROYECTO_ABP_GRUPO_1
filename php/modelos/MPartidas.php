@@ -113,16 +113,14 @@
                 return false;
             }
         }
-        public function eliminarUsuario($usuario){
-            if(iniciarSesion($usuario,$contrasena) == true){
+        public function eliminarUsuario($usuario) {
             $sql = "DELETE FROM Usuarios WHERE usuario = ?";
             $consulta = $this->conexion->prepare($sql);
             $consulta->bind_param("s", $usuario);
             $consulta->execute();
             $consulta->close();
-            return true;
-            }
-            return false;
+            
+            return;
         }
-    }
+}
 ?>
