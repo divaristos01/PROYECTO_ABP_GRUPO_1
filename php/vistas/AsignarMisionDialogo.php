@@ -10,8 +10,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Asignar diálogo a misión - Seven Days</title>
+    <link rel="stylesheet" href="../css/estilos.css">
 </head>
-<body>
+<body class="misiones-page">
 
     <main>
 
@@ -61,7 +62,7 @@
 
         <br>
 
-        <a href="./vistas/MenuMisiones.html">
+        <a href="./index.php?controlador=CMisiones&metodo=mostrarMenuMisiones">
             Volver al menú de misiones
         </a>
 

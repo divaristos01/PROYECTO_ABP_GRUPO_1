@@ -1,32 +1,22 @@
 <?php
     session_start();
-    if(!isset($_POST['usuario'])){
-        if(!isset($_SESSION['usuario'])){
-            session_abort();
-            require_once "controladores/CPartidas.php";
-            $CControlador = new CPartidas();
-            $CControlador->mostrarLogin();
-            require_once $CControlador->vista;
-            exit;
-        }
-    }
-    if(isset($_GET["controlador"])){
-        $controlador=$_GET["controlador"];
-    }else{
-        $controlador="CPartidas";
+    $controlador = $_GET["controlador"] ?? "CPartidas";
+    $metodo      = $_GET["metodo"] ?? "mostrarLogin";
+
+    $publicos = ["mostrarLogin", "mostrarRegistro", "mostrarBorrarCuenta",
+                 "iniciarSesion", "iniciarSesionAdmin", "registrar", "borrarCuenta"];
+
+    $esPublico = ($controlador === "CPartidas") && in_array($metodo, $publicos, true);
+
+    if(!isset($_SESSION['usuario']) && !$esPublico){
+        $controlador = "CPartidas";
+        $metodo = "mostrarLogin";
     }
 
-    //método por defecto
-    if(isset($_GET["metodo"])){
-        $metodo=$_GET["metodo"];
-    }else{
-        $metodo="mostrarLogin";
-    }
+    require_once __DIR__ . "/controladores/" . $controlador . ".php";
 
-    require_once "controladores/" . $controlador . ".php";
+    $CControlador = new $controlador;
+    $datos = $CControlador->$metodo();
 
-    $CControlador=new $controlador;
-    $datos=$CControlador->$metodo();
-
-    include $CControlador->vista;
+    include __DIR__ . "/" . $CControlador->vista;
 ?>
