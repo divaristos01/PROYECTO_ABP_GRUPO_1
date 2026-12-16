@@ -16,6 +16,12 @@
             return $datos;
         }
 
+        public function visualizarBorrarPartidas(){
+            $datos = $this->modelo->visualizarCargarPartidas();
+            $this->vista = "vistas/borrarPartida.php";
+            return $datos;
+        }
+
         public function iniciarSesion(){
             $usuario = $_POST['usuario'];
             $contrasena = $_POST['contrasena'];
@@ -45,7 +51,7 @@
                 return $error;
             }
         }
-                public function borrarPartida(){
+        public function borrarPartida(){
             $this->vista = "vistas/mensaje.php";
 
             if(!isset($_SESSION["idUsuario"])){
