@@ -57,7 +57,7 @@
         }
 
         public function iniciarSesion($usuario, $contrasena) {
-            $sql = "SELECT * FROM Usuarios WHERE jugador = ?";
+            $sql = "SELECT * FROM Usuarios WHERE jugador = ? and esAdmin=0";
 
             try{
                 $consulta = $this->conexion->prepare($sql);
