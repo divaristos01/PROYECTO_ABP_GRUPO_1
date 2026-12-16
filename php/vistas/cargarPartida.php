@@ -45,7 +45,7 @@
                             break;
                     }
 
-                    echo "<a href='../index.php?controlador=CPartidas&metodo=cargarPartida&idPartida=" .
+                    echo "<a href='index.php?controlador=CPartidas&metodo=mostrarJuego&idPartida=" .
                         $fila["idPartida"] . "'>"
                         . " DÍA " .
                         $fila["diaSemana"] . " - " .

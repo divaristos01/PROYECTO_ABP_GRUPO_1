@@ -6,18 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seven Days</title>
     <link rel="stylesheet" href="../../css/estilos.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="../../css/estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&display=swap" rel="stylesheet">
 </head>
 
 <body id="ventana-juego">
 
     <header>
         <nav>
-            <a href="">Mapa</a>
-            <a href="">Misiones</a>
-            <a href="">Mañana</a>
+            <a href="./index.php?controlador=CPartidas&metodo=visualizarMapa">Mapa</a>
+            <a href="./index.php?controlador=CPartidas&metodo=visualizarMisiones">Misiones</a>
+            <a href="#" id="btnDia">Mañana</a>
             <a href="../index.php?controlador=CPartidas&metodo=visualizarCargarPartidas">Partida</a>
         </nav>
     </header>
@@ -26,7 +26,10 @@
 
         <section class="escena" id="escena">
 
-            <div class="usuario"></div>
+            <div class="tiempo">
+                <span id="reloj"></span>
+                <button id="btnTramo">Pasar tramo</button>
+            </div>
 
             <div class="personaje"></div>
 

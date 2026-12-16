@@ -31,21 +31,6 @@
             }
         }
 
-        public function iniciarSesionAdmin(){
-            $usuario = $_POST['usuario'];
-            $contrasena = $_POST['contrasena'];
-            if ($this->modelo->iniciarSesion($usuario, $contrasena)) {
-                // Inicio de sesión exitoso
-                $_SESSION['usuario'] = $usuario;
-                $this->vista = "vistas/menuAdministrador.html";
-            } else {
-                // Inicio de sesión fallido
-                $error = "Usuario o contraseña incorrectos.";
-                $this->vista = "vistas/loginAdmin.html";
-                return $error;
-            }
-        }
-
         public function cerrarSesion(){
             session_destroy();
             $this->vista = "vistas/login.html";
@@ -69,6 +54,12 @@
         }
         public function mostrarBorrarCuenta() {
             $this->vista = "vistas/deleteAccount.html";
+        }
+        public function mostrarMapa() {
+            $this->vista = "vistas/mapa.html";
+        }
+        public function mostrarVentanaJuego() {
+            $this->vista = "vistas/ventanaJuego.html";
         }
 
     }

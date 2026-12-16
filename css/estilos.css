@@ -171,6 +171,43 @@ form small {
     font-weight: bold;
 }
 
+/* Mensajes de validación (los pinta VistaUsuario) */
+#form small {
+    display: none;
+    box-sizing: border-box;
+    width: 260px;
+    max-width: 100%;
+    margin: -6px 0 8px;
+    padding: 6px 8px;
+    border-left: 4px solid #6b1400;
+    border-radius: 4px;
+    background-color: #fff0e0;
+    line-height: 1.3;
+    text-align: left;
+}
+
+#form small.active {
+    display: block;
+}
+
+#form small span {
+    display: block;
+}
+
+#form small span::before {
+    content: "✖ ";
+}
+
+#form input.error {
+    border-color: #b3261e;
+    background-color: #fff3f1;
+}
+
+#form input.ok[type="text"],
+#form input.ok[type="password"] {
+    border-color: #2e7d32;
+}
+
 /* Botones de login, registro y acciones */
 .entrar,
 form button,
@@ -975,6 +1012,276 @@ body#ventana-juego .descripcion {
     body#ventana-juego .descripcion {
         min-height: 120px;
         padding: 14px 20px;
+        font-size: 18px;
+    }
+}
+
+/* ---------- Reloj y botón de tramo (los usa VistaEscena.js) ---------- */
+
+body#ventana-juego .tiempo {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+body#ventana-juego .tiempo #reloj {
+    padding: 4px 18px;
+    border: 4px solid #442c02;
+    border-radius: 14px;
+    background-color: #d48e18;
+    color: #442c02;
+    font-family: "Jersey 10", sans-serif;
+    font-size: 32px;
+}
+
+body#ventana-juego .tiempo button {
+    padding: 8px 16px;
+    border: 3px solid #442c02;
+    border-radius: 10px;
+    background-color: #d48e18;
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+body#ventana-juego .tiempo button:hover:not(:disabled) {
+    background-color: #b8770e;
+    transform: scale(1.02);
+}
+
+body#ventana-juego .tiempo button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+@media (max-width: 1024px) {
+    body#ventana-juego .tiempo {
+        top: 15px;
+        right: 15px;
+    }
+
+    body#ventana-juego .tiempo #reloj {
+        font-size: 26px;
+    }
+
+    body#ventana-juego .tiempo button {
+        font-size: 15px;
+    }
+}
+
+/* ---------- Vista MAPA (mapa.html): cambiar de lugar ----------
+   El nav/header reutiliza los estilos de body#ventana-juego. */
+
+body.vista-mapa .mapa {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #d48e18;
+}
+
+body.vista-mapa .mapa-usuario {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 4px 18px;
+    border: 3px solid #442c02;
+    border-radius: 14px;
+    color: #442c02;
+    font-family: "Jersey 10", sans-serif;
+    font-size: 28px;
+}
+
+body.vista-mapa .mapa-imagen {
+    position: relative;
+    height: 96%;
+    aspect-ratio: 720 / 668;
+    max-width: 62%;
+}
+
+body.vista-mapa .mapa-imagen > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+}
+
+body.vista-mapa .mapa-lugares {
+    position: absolute;
+    inset: 0;
+}
+
+body.vista-mapa .mapa-ayuda {
+    position: absolute;
+    left: 3%;
+    top: 50%;
+    width: 20%;
+    margin: 0;
+    transform: translateY(-50%);
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 20px;
+    line-height: 1.35;
+    text-align: center;
+}
+
+body.vista-mapa .mapa-volver {
+    position: absolute;
+    right: 18px;
+    bottom: 14px;
+    padding: 6px 40px;
+    border: 3px solid #fff4d6;
+    border-radius: 16px;
+    background: transparent;
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+body.vista-mapa .mapa-volver:hover {
+    background-color: #b8770e;
+}
+
+/* Botón de cada lugar: pines arriba, marca y nombre debajo */
+body.vista-mapa .mapa-lugar {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    border: none;
+    background: none;
+    transform: translate(-50%, -100%);
+    cursor: pointer;
+    font-family: "DotGothic16", sans-serif;
+}
+
+body.vista-mapa .mapa-pines {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2px;
+}
+
+body.vista-mapa .mapa-pin {
+    position: relative;
+    display: block;
+    width: 34px;
+    height: 34px;
+    margin: 0 -3px;
+    border: 3px solid #442c02;
+    border-radius: 50%;
+    background-color: #fff4d6;
+    overflow: visible;
+}
+
+body.vista-mapa .mapa-pin::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -9px;
+    width: 0;
+    height: 0;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 9px solid #442c02;
+}
+
+body.vista-mapa .mapa-pin img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+}
+
+body.vista-mapa .mapa-marca {
+    display: block;
+    width: 16px;
+    height: 16px;
+    margin-top: 10px;
+    border: 3px solid #442c02;
+    border-radius: 50%;
+    background-color: #fff4d6;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+body.vista-mapa .mapa-nombre {
+    margin-top: 2px;
+    padding: 1px 8px;
+    border-radius: 8px;
+    background-color: rgba(255, 244, 214, 0.85);
+    color: #442c02;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+body.vista-mapa .mapa-lugar:hover .mapa-marca,
+body.vista-mapa .mapa-lugar:focus-visible .mapa-marca {
+    transform: scale(1.35);
+    background-color: #d48e18;
+}
+
+body.vista-mapa .mapa-lugar:hover .mapa-nombre,
+body.vista-mapa .mapa-lugar:focus-visible .mapa-nombre {
+    background-color: #fff;
+}
+
+body.vista-mapa .mapa-lugar:focus-visible {
+    outline: 3px dashed #442c02;
+    outline-offset: 4px;
+}
+
+/* Lugar donde está el jugador ahora mismo */
+body.vista-mapa .mapa-lugar.actual .mapa-marca {
+    background-color: #e63b2e;
+}
+
+body.vista-mapa .mapa-lugar.actual .mapa-nombre {
+    background-color: #442c02;
+    color: #fff4d6;
+}
+
+@media (max-width: 1024px) {
+    body.vista-mapa .mapa-imagen {
+        max-width: 72%;
+    }
+
+    body.vista-mapa .mapa-ayuda {
+        width: 18%;
+        font-size: 14px;
+    }
+
+    body.vista-mapa .mapa-usuario {
+        font-size: 22px;
+    }
+
+    body.vista-mapa .mapa-pin {
+        width: 26px;
+        height: 26px;
+    }
+
+    body.vista-mapa .mapa-nombre {
+        font-size: 11px;
+    }
+
+    body.vista-mapa .mapa-volver {
+        padding: 4px 26px;
         font-size: 18px;
     }
 }

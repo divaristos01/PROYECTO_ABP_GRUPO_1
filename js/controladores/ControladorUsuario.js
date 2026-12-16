@@ -9,10 +9,9 @@ export default class ControladorUsuario {
     validar(form) {
 
         let datos = {
-            usuario: form.getElementById("usuario")?.value || "",
-            contrasena: form.getElementById("contrasena")?.value || "",
-            repetir: form.getElementById("repetir")?.value || "",
-            confirmar: form.getElementById("confirmar")?.checked || false
+            usuario: document.getElementById("usuario")?.value || "",
+            contrasena: document.getElementById("contrasena")?.value || "",
+            confirmar: document.getElementById("confirmar")?.checked || false
         };
 
         let accion = form.getAttribute("action");
@@ -38,18 +37,12 @@ export default class ControladorUsuario {
         }
 
         // Registro
-        if (accion === "registro.php") {
+        if (accion.includes("metodo=registrar")) {
 
             if (datos.contrasena.length < 6) {
                 errores.contrasena = "Mínimo 6 caracteres.";
             } else if (!/[A-Z]/.test(datos.contrasena)) {
                 errores.contrasena = "Debe contener una mayúscula.";
-            }
-
-            if (datos.repetir === "") {
-                errores.repetir = "Repite la contraseña.";
-            } else if (datos.repetir !== datos.contrasena) {
-                errores.repetir = "Las contraseñas no coinciden.";
             }
         }
 

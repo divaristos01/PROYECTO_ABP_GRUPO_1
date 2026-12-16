@@ -1,30 +1,55 @@
-import ServicioDatos from "../servicios/ServicioDatos.js";
-
 const CLAVE = "sevendays_datos";
 
-export default class ModeloEscena {
-    servicio;
+// Control del tiempo: 7 días, cada uno con 3 tramos (Partida.diaSemana y Partida.tramos)
+let NOMBRES_TRAMOS=["Mañana", "Tarde", "Noche"];
+let ULTIMO_DIA=7;
+let ULTIMO_TRAMO=3;
+
+export class ModeloEscena {
     datos;
 
     constructor() {
-        this.servicio = new ServicioDatos();
         this.datos = null;
     }
 
-    async cargarDatos() {
-        const guardado = sessionStorage.getItem(CLAVE);
+    async sacarDatos() {
+        // Si ya los teníamos guardados en la sesión, no volvemos a pedirlos
+        let guardado = sessionStorage.getItem(CLAVE);
         if (guardado) {
             try {
                 this.datos = JSON.parse(guardado);
                 this.datos.Decisiones ??= [];
-                return;
+                return this.datos;
             } catch (e) {
                 sessionStorage.removeItem(CLAVE);
             }
         }
-        this.datos = await this.servicio.cargarDatos();
-        this.datos.Decisiones = [];
-        this.guardar();
+
+        let url = "../index.php?controlador=CEscena&metodo=obtenerDatos";
+        try {
+            let respuesta = await fetch(url);
+            if (!respuesta.ok) {
+                throw new Error(`Error HTTP: ${respuesta.status}`);
+            }
+            let datos = await respuesta.json();
+
+            // La rutina sigue saliendo del JSON
+            let respuestaRutina = await fetch("../../js/datos/rutina.json");
+            if (!respuestaRutina.ok) {
+                throw new Error(`Error HTTP: ${respuestaRutina.status}`);
+            }
+            datos.Rutina = await respuestaRutina.json();
+
+            datos.Decisiones = [];
+            this.datos = datos;
+            this.guardar();
+            console.log('Modelo: Datos recibidos.');
+
+            return datos;
+
+        } catch (error) {
+            console.error("ERROR AL OBTENER DATOS", error);
+        }
     }
 
     guardar() {
@@ -44,6 +69,43 @@ export default class ModeloEscena {
         this.guardar();
     }
 
+    // Día y tramo en el que está la partida
+    obtenerMomento(idPartida) {
+        const partida = this.obtenerPartida(idPartida);
+        return {
+            diaSemana: partida.diaSemana,
+            tramo: partida.tramos,
+            nombreTramo: NOMBRES_TRAMOS[partida.tramos - 1],
+            terminada: partida.terminada === true
+        };
+    }
+
+    // Pasa al siguiente tramo; tras la noche empieza la mañana del día siguiente
+    avanzarTramo(idPartida) {
+        const partida = this.obtenerPartida(idPartida);
+        if (partida.terminada) return this.obtenerMomento(idPartida);
+
+        if (partida.tramos < ULTIMO_TRAMO) {
+            this.actualizarPartida(idPartida, { tramos: partida.tramos + 1 });
+        } else {
+            this.avanzarDia(idPartida);
+        }
+        return this.obtenerMomento(idPartida);
+    }
+
+    // Salta a la mañana del día siguiente; después del día 7 la partida termina
+    avanzarDia(idPartida) {
+        const partida = this.obtenerPartida(idPartida);
+        if (partida.terminada) return this.obtenerMomento(idPartida);
+
+        if (partida.diaSemana < ULTIMO_DIA) {
+            this.actualizarPartida(idPartida, { diaSemana: partida.diaSemana + 1, tramos: 1 });
+        } else {
+            this.actualizarPartida(idPartida, { terminada: true });
+        }
+        return this.obtenerMomento(idPartida);
+    }
+
     obtenerLugarActual(idPartida) {
         const partida = this.obtenerPartida(idPartida);
         return this.datos.Lugar.find(l => l.idLugar == partida.ubicacion);
@@ -55,10 +117,10 @@ export default class ModeloEscena {
     }
 
         obtenerPersonajesEnLugar(idPartida) {
-        const partida = this.obtenerPartida(idPartida);
-        
-        return this.datos.Personaje.filter(personaje => {
-            const estado = this.datos.personajePartidaLugar.find(
+        let partida = this.obtenerPartida(idPartida);
+
+        let presentes = this.datos.Personaje.filter(personaje => {
+            let estado = this.datos.personajePartidaLugar.find(
                 p => p.idPartida == idPartida && p.idPersonaje == personaje.idPersonaje
             );
             
@@ -66,16 +128,25 @@ export default class ModeloEscena {
             if (!estado || estado.vivo == 0 || estado.vivo === false) return false;
             
             // 2. Obtener el lugar según su rutina para el día y tramo actuales
-            const lugarRutina = this.obtenerLugarPersonaje(
+            let lugarRutina = this.obtenerLugarPersonaje(
                 personaje.idPersonaje, partida.diaSemana, partida.tramos
             );
             
             // 3. Si no tiene rutina, usamos su lugar guardado como respaldo
-            const lugarFinal = lugarRutina !== null ? lugarRutina : estado.idLugar;
-            
+            let lugarFinal = lugarRutina !== null ? lugarRutina : estado.idLugar;
+
             // 4. Solo aparece si está en el mismo lugar que el jugador
             return lugarFinal == partida.ubicacion;
         });
+
+        // 5. Solo cabe un personaje en pantalla: mostramos el que tiene
+        //    diálogo en la misión actual; si ninguno tiene, el primero
+        let conDialogo = presentes.find(
+            p => this.obtenerDialogoSiguiente(idPartida, p.idPersonaje)
+        );
+        let elegido = conDialogo ?? presentes[0];
+
+        return elegido ? [elegido] : [];
     }
 
     obtenerDialogoSiguiente(idPartida, idPersonaje) {
@@ -118,7 +189,7 @@ export default class ModeloEscena {
             idPartida, idPersonaje, num_dialogo: numDialogo, idOpciones
         });
 
-        // 2. Si la opción elegida tiene una misión nueva, ¡cambiamos de rama!
+        // 2. Si la opción elegida tiene una misión nueva, cambiamos de rama
         if (idOpciones) {
             const opcionElegida = this.datos.Opciones.find(
                 o => o.idPersonaje == idPersonaje && 

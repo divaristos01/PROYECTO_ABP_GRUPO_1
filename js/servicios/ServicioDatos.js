@@ -1,7 +1,7 @@
 export default class ServicioDatos {
     async cargarDatos() {
         const [tablas, rutina] = await Promise.all([
-            this.leerJSON("../../js/datos/datos_prueba.json"),
+            this.leerJSON("../index.php?controlador=CEscena&metodo=obtenerDatos"),
             this.leerJSON("../../js/datos/rutina.json")
         ]);
         return { ...tablas, Rutina: rutina };
