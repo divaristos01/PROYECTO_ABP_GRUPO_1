@@ -19,41 +19,22 @@
                 foreach ($datos as $fila) {
 
                     switch ($fila["tramos"]) {
-                        case 1:
-                            $tramo = "Mañana";
-                            break;
-                        case 2:
-                            $tramo = "Tarde";
-                            break;
-                        case 3:
-                            $tramo = "Noche";
-                            break;
+                        case 1: $tramo = "Mañana"; break;
+                        case 2: $tramo = "Tarde"; break;
+                        case 3: $tramo = "Noche"; break;
                     }
 
                     switch ($fila["ubicacion"]) {
-                        case 1:
-                            $ubicacion = "Orilla";
-                            break;
-                        case 2:
-                            $ubicacion = "Bosque";
-                            break;
-                        case 3:
-                            $ubicacion = "Mar";
-                            break;
-                        case 4:
-                            $ubicacion = "Campamento";
-                            break;
+                        case 1: $ubicacion = "Orilla"; break;
+                        case 2: $ubicacion = "Bosque"; break;
+                        case 3: $ubicacion = "Mar"; break;
+                        case 4: $ubicacion = "Campamento"; break;
                     }
-
-                    echo "<a href='../index.php?controlador=CPartidas&metodo=borrarPartida&idPartida=" .
-                        $fila["idPartida"] . "'>" 
-                        ." DÍA " .
-                        $fila["diaSemana"] . " - " .
-                        $tramo . " - " .
-                        $ubicacion .
-                        "</a><br>";
-                }
-            ?>
+                echo "<form method='post' action='./index.php?controlador=CPartidas&metodo=borrarPartida'>";
+                echo "<input type='hidden' name='idPartida' value='" . $fila["idPartida"] . "'>";
+                echo "<button type='submit'>DÍA " . $fila["diaSemana"] . " - " . $tramo . " - " . $ubicacion . "</button>";
+                echo "</form><br>";
+            }?>
 
             <a href="./vistas/menu.html">Volver</a>
 

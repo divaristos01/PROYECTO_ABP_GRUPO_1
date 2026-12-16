@@ -1582,3 +1582,32 @@ body.misiones-page form br {
         font-size: 12px;
     }
 }
+#partidas form {
+    display: block;
+}
+
+#partidas form button,
+#partidas form input[type="submit"] {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 46px;
+    margin: 0 0 26px 0;
+    padding-left: 3px;
+    border: none;
+    border-radius: 12px;
+    background-color: #170f00;
+    color: #e8dcc4;
+    font-family: inherit;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+}
+
+#partidas form button:hover,
+#partidas form input[type="submit"]:hover {
+    background-color: #d48c15;
+    color: #4a2c00;
+    transition-duration: 1s;
+}

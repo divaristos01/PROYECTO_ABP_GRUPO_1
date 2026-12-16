@@ -56,19 +56,23 @@
             }
         }
         public function borrarPartida(){
-            $this->vista = "vistas/mensaje.php";
 
-            if(!isset($_SESSION["idUsuario"])){
+            if(!isset($_SESSION["usuario"])){
                 return "Debes iniciar sesión.";
             }
             if(!isset($_POST["idPartida"])){
                 return "No se ha indicado la partida.";
             }
-            if(!$this->modelo->borrarPartida($_POST["idPartida"], $_SESSION["idUsuario"])){
+            if(!$this->modelo->borrarPartida($_POST["idPartida"], $_SESSION["usuario"])){
                 return $this->modelo->error;
             }
-            return "LA PARTIDA SE HA ELIMINADO CORRECTAMENTE";
+            return $this->visualizarBorrarPartidas();
         }
+
+        public function mostrarMenu(){
+            $this->vista = "vistas/menu.html";
+        }
+        
         public function cerrarSesion(){
             session_destroy();
             $this->vista = "vistas/login.html";

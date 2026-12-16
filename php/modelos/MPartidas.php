@@ -63,12 +63,15 @@
                 return false;
             }
         }
-        public function borrarPartida($idPartida, $idUsuario){
-            $sql="DELETE FROM partida WHERE idPartida=? AND idUsuario=?";
+        
+        public function borrarPartida($idPartida, $jugador){
+            $sql="DELETE FROM Partida
+                  WHERE idPartida=?
+                  AND idUsuario=(SELECT idUsuario FROM Usuarios WHERE jugador=?)";
 
             try{
                 $consulta = $this->conexion->prepare($sql);
-                $consulta->bind_param("ii", $idPartida, $idUsuario);
+                $consulta->bind_param("is", $idPartida, $jugador);
                 $consulta->execute();
                 $borradas = $consulta->affected_rows;
                 $consulta->close();
@@ -85,6 +88,7 @@
                 return false;
             }
         }
+
         public function iniciarSesion($usuario, $contrasena) {
             $sql = "SELECT * FROM Usuarios WHERE jugador = ?";
 
