@@ -5,6 +5,14 @@
     class Partidas extends Conexion{
         public $error="";
 
+        public function visualizarGuardarPartidas(){
+
+        }
+
+        public function guardarPartidas(){
+
+        }
+
         public function visualizarCargarPartidas(){
             $sql = "SELECT p.*
                     FROM Partida p
@@ -134,6 +142,7 @@
                 return false;
             }
         }
+        
         public function eliminarUsuario($usuario) {
             $sql = "DELETE FROM Usuarios WHERE jugador = ?";
             $consulta = $this->conexion->prepare($sql);

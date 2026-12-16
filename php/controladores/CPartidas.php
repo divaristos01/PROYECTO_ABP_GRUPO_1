@@ -10,6 +10,10 @@
             $this->vista = "";
         }
 
+        public function guardarPartida(){
+
+        }
+
         public function visualizarCargarPartidas(){
             $datos = $this->modelo->visualizarCargarPartidas();
             $this->vista = "vistas/cargarPartida.php";
