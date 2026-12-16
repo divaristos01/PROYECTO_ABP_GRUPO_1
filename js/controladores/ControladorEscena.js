@@ -10,6 +10,18 @@ export default class ControladorEscena {
         return this.modelo.cargarDatos();
     }
 
+    obtenerMomento() {
+        return this.modelo.obtenerMomento(this.idPartida);
+    }
+
+    pasarTramo() {
+        return this.modelo.avanzarTramo(this.idPartida);
+    }
+
+    pasarDia() {
+        return this.modelo.avanzarDia(this.idPartida);
+    }
+
     obtenerEscenaActual() {
         return {
             lugar: this.modelo.obtenerLugarActual(this.idPartida),
@@ -23,5 +35,10 @@ export default class ControladorEscena {
 
     registrarDecision(idPersonaje, numDialogo, idOpciones) {
         this.modelo.registrarDecision(this.idPartida, idPersonaje, numDialogo, idOpciones);
+
+        // Elegir una opción gasta un tramo
+        if (idOpciones) {
+            this.pasarTramo();
+        }
     }
 }

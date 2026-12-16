@@ -2,6 +2,11 @@ import ServicioDatos from "../servicios/ServicioDatos.js";
 
 const CLAVE = "sevendays_datos";
 
+// Control del tiempo: 7 días, cada uno con 3 tramos (Partida.diaSemana y Partida.tramos)
+let NOMBRES_TRAMOS=["Mañana", "Tarde", "Noche"];
+let ULTIMO_DIA=7;
+let ULTIMO_TRAMO=3;
+
 export default class ModeloEscena {
     servicio;
     datos;
@@ -42,6 +47,43 @@ export default class ModeloEscena {
     actualizarPartida(idPartida, cambios) {
         Object.assign(this.obtenerPartida(idPartida), cambios);
         this.guardar();
+    }
+
+    // Día y tramo en el que está la partida
+    obtenerMomento(idPartida) {
+        const partida = this.obtenerPartida(idPartida);
+        return {
+            diaSemana: partida.diaSemana,
+            tramo: partida.tramos,
+            nombreTramo: NOMBRES_TRAMOS[partida.tramos - 1],
+            terminada: partida.terminada === true
+        };
+    }
+
+    // Pasa al siguiente tramo; tras la noche empieza la mañana del día siguiente
+    avanzarTramo(idPartida) {
+        const partida = this.obtenerPartida(idPartida);
+        if (partida.terminada) return this.obtenerMomento(idPartida);
+
+        if (partida.tramos < ULTIMO_TRAMO) {
+            this.actualizarPartida(idPartida, { tramos: partida.tramos + 1 });
+        } else {
+            this.avanzarDia(idPartida);
+        }
+        return this.obtenerMomento(idPartida);
+    }
+
+    // Salta a la mañana del día siguiente; después del día 7 la partida termina
+    avanzarDia(idPartida) {
+        const partida = this.obtenerPartida(idPartida);
+        if (partida.terminada) return this.obtenerMomento(idPartida);
+
+        if (partida.diaSemana < ULTIMO_DIA) {
+            this.actualizarPartida(idPartida, { diaSemana: partida.diaSemana + 1, tramos: 1 });
+        } else {
+            this.actualizarPartida(idPartida, { terminada: true });
+        }
+        return this.obtenerMomento(idPartida);
     }
 
     obtenerLugarActual(idPartida) {

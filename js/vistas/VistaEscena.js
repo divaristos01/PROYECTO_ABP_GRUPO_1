@@ -24,7 +24,16 @@ export default class VistaEscena {
             return;
         }
 
-        this.visualizarEscenas();
+        this.visualizarTiempo();
+
+        // botones de tiempo: pasar al siguiente tramo / saltar a mañana
+        document.getElementById("btnTramo")
+            .addEventListener("click", () => this.avanzarTiempo("tramo"));
+        document.getElementById("btnDia")
+            .addEventListener("click", evento => {
+                evento.preventDefault();
+                this.avanzarTiempo("dia");
+            });
 
         // clic en un personaje: empieza su diálogo
         document.querySelector(".personaje").addEventListener("click", evento => {
@@ -42,6 +51,41 @@ export default class VistaEscena {
         document.getElementById("respuesta").addEventListener("click", () => {
             if (this.dialogoActual && this.dialogoActual.sinOpciones) this.tomarDecisiones(null);
         });
+    }
+
+    // Pinta el reloj ("Día 3 - Tarde") y, si la partida sigue, la escena
+    visualizarTiempo() {
+        const momento = this.controlador.obtenerMomento();
+        const reloj = document.getElementById("reloj");
+
+        if (momento.terminada) {
+            reloj.textContent = "Fin de la semana";
+            this.visualizarFin();
+            return;
+        }
+
+        reloj.textContent = `Día ${momento.diaSemana} - ${momento.nombreTramo}`;
+        this.visualizarEscenas();
+    }
+
+    // Avanza el tiempo y vuelve a pintar (los personajes cambian según su rutina)
+    avanzarTiempo(tipo) {
+        if (tipo === "dia") {
+            this.controlador.pasarDia();
+        } else {
+            this.controlador.pasarTramo();
+        }
+        this.visualizarTiempo();
+    }
+
+    // Pantalla de fin de partida: sin personajes ni diálogos y con el tiempo bloqueado
+    visualizarFin() {
+        document.querySelector(".personaje").replaceChildren();
+        this.dialogoActual = null;
+        this.mostrarOpciones([]);
+        this.mostrarMensaje("Han pasado los siete días en la isla...");
+        document.getElementById("btnTramo").disabled = true;
+        document.getElementById("btnDia").style.pointerEvents = "none";
     }
 
     // Pinta los personajes que están en el lugar actual (el fondo lo pone tu CSS)
@@ -85,12 +129,18 @@ export default class VistaEscena {
         this.mostrarOpciones(dialogo.opciones);
     }
 
-    // Registra la opción elegida y pasa al siguiente diálogo del mismo personaje
+    // Registra la opción elegida. Si eligió una opción pasa un tramo y se repinta
+    // la escena; si solo continúa el mensaje, sigue el diálogo del mismo personaje
     tomarDecisiones(numOpcion) {
         if (!this.dialogoActual) return;
         const { idPersonaje, num_dialogo } = this.dialogoActual;
         this.controlador.registrarDecision(idPersonaje, num_dialogo, numOpcion);
-        this.visualizarDialogos(idPersonaje);
+
+        if (numOpcion) {
+            this.visualizarTiempo();
+        } else {
+            this.visualizarDialogos(idPersonaje);
+        }
     }
 
     // Cuadro de texto inferior (.descripcion); se oculta si no hay texto
