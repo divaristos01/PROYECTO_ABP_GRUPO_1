@@ -18,6 +18,10 @@
             $this->vista = "vistas/MenuMisiones.html";
         }
 
+        public function mostrarAnadirMision(){
+            $this->vista = "vistas/AnadirMision.html";
+        }
+
         public function mostrarModificarMision(){
             $this->vista = "vistas/ModificarMision.php";
             return $this->modelo->obtenerDatos();
@@ -66,6 +70,9 @@
             $idMision = $_POST['idMision'];
             $this->modelo->borrarMision($idMision);
             $this->mostrarBorrarMision();
+        }
+        public function mostrarMenuMisiones(){
+            $this->vista = "vistas/MenuMisiones.html";
         }
 
 

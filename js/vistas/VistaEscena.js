@@ -1,29 +1,19 @@
-import ControladorEscena from "../controladores/ControladorEscena.js";
-
-// Ruta de las imágenes, relativa a la página (que se sirve desde php/index.php).
-// Los sprites son los de datos_prueba.json (rajoy.png, metrika.png...)
+// Ruta de las imágenes, relativa a la página (php/vistas/ventanaJuego.html)
 const RUTA_IMG = "../../img/";
 
-export default class VistaEscena {
+export class VistaEscena {
     controlador;
     escena;
     dialogoActual;
 
-    constructor() {
-        this.controlador = new ControladorEscena(1); // 1 = idPartida, de momento fija
+    constructor(controlador) {
+        this.controlador = controlador;
         this.escena = document.getElementById("escena");
         this.dialogoActual = null;
     }
 
-    // Punto de entrada (el que ya llama app.js)
-    async obtenerEscena() {
-        try {
-            await this.controlador.cargarDatos();
-        } catch (e) {
-            console.error("Error cargando los datos:", e);
-            return;
-        }
-
+    // La llama el controlador cuando ya tiene los datos
+    visualizarDatos() {
         this.visualizarTiempo();
 
         // botones de tiempo: pasar al siguiente tramo / saltar a mañana

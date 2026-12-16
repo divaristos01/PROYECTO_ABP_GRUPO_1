@@ -3,18 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/cargarPartida.css">
-    <title>Cargar Partida</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+<title>Cargar Partida</title>
 </head>
-<body>
+<body id="cargar-partida">
     <main>
 
-        <section>
+        <section id="usuario">
             <p>Usuario: <?php echo $_SESSION['usuario']; ?></p>
         </section>
 
-        <section>
+        <section id="partidas">
             <h2>Cargar Partida</h2>
             <?php
                 foreach ($datos as $fila) {
@@ -46,9 +45,9 @@
                             break;
                     }
 
-                    echo "<a href='../index.php?controlador=CPartidas&metodo=cargarPartida&idPartida=" .
-                        $fila["idPartida"] . "'>" 
-                        ." DÍA " .
+                    echo "<a href='vistas/ventanaJuego.html?idPartida=" .
+                        $fila["idPartida"] . "'>"
+                        . " DÍA " .
                         $fila["diaSemana"] . " - " .
                         $tramo . " - " .
                         $ubicacion .
@@ -56,11 +55,10 @@
                 }
             ?>
 
-            <a href="./vistas/menu.html">Volver</a>
+            <a href="./index.php?controlador=CPartidas&metodo=mostrarMenu">Volver</a>
 
         </section>
 
     </main>
-
 </body>
 </html>

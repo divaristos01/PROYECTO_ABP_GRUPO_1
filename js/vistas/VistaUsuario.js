@@ -21,43 +21,14 @@ export default class VistaUsuario {
             }
         });
 
-        // Interceptar el envío del formulario
-        this.form.addEventListener("submit", async (evento) => {
+        // Validar antes de enviar: si hay errores, no se envía;
+        // si no los hay, el formulario se envía normal a PHP
+        this.form.addEventListener("submit", (evento) => {
+            let errores = this.controlador.validar(this.form);
 
-            evento.preventDefault();
-
-            const respuesta = await this.controlador.procesar(this.form);
-
-            if (!respuesta.valido) {
-                this.mostrarErrores(respuesta.errores);
-                return;
-            }
-
-            this.limpiarErrores();
-
-            const resultado = respuesta.resultado;
-
-            if (resultado.exito) {
-
-                if (
-                    this.form.getAttribute("action") === "registro.php" ||
-                    this.form.getAttribute("action") === "borrar_cuenta.php"
-                ) {
-                    alert(resultado.mensaje || "Operación realizada correctamente.");
-                    window.location.href = "login.html";
-
-                } else if (resultado.redireccion) {
-
-                    window.location.href = resultado.redireccion;
-
-                } else {
-
-                    alert(resultado.mensaje || "Inicio de sesión correcto.");
-                }
-
-            } else {
-
-                alert(resultado.mensaje || resultado.msg || "Ha ocurrido un error.");
+            if (Object.keys(errores).length > 0) {
+                evento.preventDefault();
+                this.mostrarErrores(errores);
             }
         });
     }

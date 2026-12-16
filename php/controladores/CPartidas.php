@@ -64,6 +64,12 @@
         public function mostrarLogin() {
             $this->vista = "vistas/login.html";
         }
+        public function mostrarMenu() {
+            $this->vista = "vistas/menu.html";
+        }
+        public function mostrarBorrarCuenta() {
+            $this->vista = "vistas/deleteAccount.html";
+        }
 
     }
 ?>

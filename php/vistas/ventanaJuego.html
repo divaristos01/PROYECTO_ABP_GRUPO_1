@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,7 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&display=swap" rel="stylesheet">
 </head>
-<body>
+
+<body id="ventana-juego">
 
     <header>
         <nav>
@@ -24,8 +26,6 @@
 
         <section class="escena" id="escena">
 
-            <div class="usuario"></div>
-
             <div class="tiempo">
                 <span id="reloj"></span>
                 <button id="btnTramo">Pasar tramo</button>
@@ -34,21 +34,46 @@
             <div class="personaje"></div>
 
             <div class="dialogos">
-        <div class="dialogo" id="opcion1" style="display:none"><span></span><p></p></div>
-        <div class="dialogo" id="opcion2" style="display:none"><span></span><p></p></div>
-        <div class="dialogo" id="opcion3" style="display:none"><span></span><p></p></div>
+
+                <div class="dialogo" id="opcion1" style="display:none">
+                    <span></span>
+                    <p></p>
+                </div>
+
+                <div class="dialogo" id="opcion2" style="display:none">
+                    <span></span>
+                    <p></p>
+                </div>
+
+                <div class="dialogo" id="opcion3" style="display:none">
+                    <span></span>
+                    <p></p>
+                </div>
+
             </div>
-        <div class="descripcion" id="respuesta" style="display:none"></div>
+
+            <div class="descripcion" id="respuesta" style="display:none"></div>
 
         </section>
 
         <section class="opciones">
-            <button onclick="location.href='inventario.html'">Inventario</button>
-            <button onclick="location.href='relaciones.html'">Relaciones</button>
-            <button onclick="location.href='configuracion.html'">Configuración</button>
+
+            <button onclick="location.href='inventario.html'">
+                Inventario
+            </button>
+
+            <button onclick="location.href='relaciones.html'">
+                Relaciones
+            </button>
+
+            <button onclick="location.href='configuracion.html'">
+                Configuración
+            </button>
+
         </section>
 
         <script type="module" src="../../js/app.js"></script>
+
     </main>
 
 </body>
