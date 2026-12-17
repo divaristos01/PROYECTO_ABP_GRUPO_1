@@ -9,7 +9,6 @@
             $usuario=$_SESSION['usuario'];
 
             $datos=[
-                "success"               => true,
                 "Lugar"                 => $objEscena->obtenerLugares(),
                 "Personaje"             => $objEscena->obtenerPersonajes(),
                 "Dialogos"              => $objEscena->obtenerDialogos(),

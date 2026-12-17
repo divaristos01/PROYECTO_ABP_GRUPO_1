@@ -1,0 +1,11 @@
+[
+  { "idMision": 20, "texto": "Los cuatro subís al barco de la patrulla. Siete días en la isla y nadie se ha quedado atrás." },
+  { "idMision": 21, "texto": "La balsa se aleja con los que confiaron en Ester. Desde la orilla, los demás la ven desaparecer." },
+  { "idMision": 22, "texto": "El barco se pierde en el horizonte. La isla vuelve a quedarse en silencio, y vosotros con ella." },
+  { "idMision": 23, "texto": "Rajoy y Ester se marchan con la única señal. Los que quedáis en la playa aprendéis lo que vale una promesa." },
+  { "idMision": 24, "texto": "Nadie creyó en los cocos de Barajas. Ahora todos le deben el rescate, y él no va a dejar que lo olvidéis." },
+  { "idMision": 25, "texto": "El barco se lleva a unos pocos. Los demás esperáis en la arena el segundo barco que os han prometido." },
+  { "idMision": 26, "texto": "No subes a la balsa. La isla ya no es una prisión: es vuestro hogar." },
+  { "idMision": 27, "texto": "La balsa se hunde, pero la patrulla os encuentra. Volvéis a casa empapados y sin ganas de hablar del tema." },
+  { "idMision": 28, "texto": "La radio crepita y llega la respuesta. El rescate está en camino, y Rajoy ya está preparando su discurso." }
+]

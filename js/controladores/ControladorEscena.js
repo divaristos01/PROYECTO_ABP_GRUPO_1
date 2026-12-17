@@ -3,18 +3,25 @@ export class ControladorEscena {
         this.modelo = modelo;
         this.vista = vista; // Inicialmente puede ser null o venir del app.js
 
-        // Obtenemos el id de la partida de la URL (ventanaJuego.html?idPartida=1)
+        // Obtenemos de la URL si es una partida nueva (ventanaJuego.html?nueva=1)
+        // o el id de la partida a cargar (ventanaJuego.html?idPartida=1)
         let urlParams = new URLSearchParams(window.location.search);
-        this.idPartida = urlParams.get('idPartida') ?? 1;
+        this.nueva = urlParams.get('nueva') == 1;
+        this.idPartida = this.nueva ? 0 : (urlParams.get('idPartida') ?? 1);
     }
 
     async obtenerDatos() {
         try {
             console.log(`Controlador: Solicitando datos para la Partida ${this.idPartida}`);
 
-            let datos = await this.modelo.sacarDatos();
-            if (datos && datos.success) { // Verificamos success del PHP
+            let datos = await this.modelo.sacarDatos(this.nueva);
+            if (datos) {
                 console.log('Controlador: Datos recibidos correctamente', datos);
+
+                if (this.nueva) {
+                    // Si se recarga la página, que siga en esta partida y no cree otra
+                    history.replaceState(null, "", "?idPartida=0");
+                }
 
                 if (this.vista) {
                     this.vista.visualizarDatos();
@@ -22,7 +29,7 @@ export class ControladorEscena {
                     console.error("Controlador: La vista no está asignada todavía.");
                 }
             } else {
-                console.error("Controlador: PHP devolvió success: false o datos vacíos");
+                console.error("Controlador: no se han recibido datos");
             }
         } catch (error) {
             console.error("Controlador Error:", error);
@@ -48,6 +55,10 @@ export class ControladorEscena {
         };
     }
 
+    obtenerFinal() {
+        return this.modelo.obtenerFinal(this.idPartida);
+    }
+
     obtenerDialogo(idPersonaje) {
         return this.modelo.obtenerDialogoSiguiente(this.idPartida, idPersonaje);
     }
@@ -55,9 +66,18 @@ export class ControladorEscena {
     registrarDecision(idPersonaje, numDialogo, idOpciones) {
         this.modelo.registrarDecision(this.idPartida, idPersonaje, numDialogo, idOpciones);
 
-        // Elegir una opción gasta un tramo
+        // Elegir una opción gasta el resto del día: se pasa a la mañana siguiente.
+        // El último día (7) no se avanza, para que dé tiempo a ver el final.
         if (idOpciones) {
-            this.pasarTramo();
+            let momento = this.obtenerMomento();
+            if (momento.diaSemana < 7) {
+                this.pasarDia();
+            }
+        }
+
+        // Si ya se ha leído el final de la historia, la partida termina
+        if (this.modelo.historiaTerminada(this.idPartida)) {
+            this.modelo.actualizarPartida(this.idPartida, { terminada: true });
         }
     }
 }

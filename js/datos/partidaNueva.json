@@ -1,0 +1,12 @@
+{
+  "tramos": 1,
+  "diaSemana": 1,
+  "ubicacion": 1,
+  "ramaHistoria": 1,
+  "personajes": [
+    { "idPersonaje": 1, "idLugar": 1, "vivo": 1, "relacion": 0 },
+    { "idPersonaje": 2, "idLugar": 1, "vivo": 1, "relacion": 0 },
+    { "idPersonaje": 3, "idLugar": 1, "vivo": 1, "relacion": 0 },
+    { "idPersonaje": 4, "idLugar": 1, "vivo": 1, "relacion": 0 }
+  ]
+}

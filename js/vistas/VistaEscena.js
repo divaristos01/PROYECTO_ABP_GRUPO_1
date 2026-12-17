@@ -25,10 +25,17 @@ export class VistaEscena {
                 this.avanzarTiempo("dia");
             });
 
-        // clic en un personaje: empieza su diálogo
+        // clic en un personaje: empieza su diálogo, o si ya está hablando
+        // y su frase no tiene opciones, pasa al siguiente
         document.querySelector(".personaje").addEventListener("click", evento => {
-            const sprite = evento.target.closest("[data-id-personaje]");
-            if (sprite) this.visualizarDialogos(sprite.dataset.idPersonaje);
+            let sprite = evento.target.closest("[data-id-personaje]");
+            if (!sprite) return;
+
+            if (this.dialogoActual && this.dialogoActual.sinOpciones) {
+                this.tomarDecisiones(null);
+            } else {
+                this.visualizarDialogos(sprite.dataset.idPersonaje);
+            }
         });
 
         // clic en una opción: toma la decisión
@@ -73,7 +80,11 @@ export class VistaEscena {
         document.querySelector(".personaje").replaceChildren();
         this.dialogoActual = null;
         this.mostrarOpciones([]);
-        this.mostrarMensaje("Han pasado los siete días en la isla...");
+
+        // Nombre y texto de cierre según el final al que se ha llegado
+        let final = this.controlador.obtenerFinal();
+        document.getElementById("reloj").textContent = final.nombre;
+        this.mostrarMensaje(final.texto);
         document.getElementById("btnTramo").disabled = true;
         document.getElementById("btnDia").style.pointerEvents = "none";
     }
@@ -115,22 +126,23 @@ export class VistaEscena {
             num_dialogo: dialogo.num_dialogo,
             sinOpciones: dialogo.opciones.length === 0
         };
-        this.mostrarMensaje(dialogo.mensaje);
+        let texto = dialogo.mensaje;
+        if (dialogo.opciones.length === 0) {
+            texto += "  ▶ (clic para continuar)";
+        }
+        this.mostrarMensaje(texto);
         this.mostrarOpciones(dialogo.opciones);
     }
 
-    // Registra la opción elegida. Si eligió una opción pasa un tramo y se repinta
-    // la escena; si solo continúa el mensaje, sigue el diálogo del mismo personaje
+    // Registra la opción elegida (o el mensaje leído, si no tenía opciones)
+    // y vuelve a pintar la escena con el siguiente personaje
     tomarDecisiones(numOpcion) {
         if (!this.dialogoActual) return;
         const { idPersonaje, num_dialogo } = this.dialogoActual;
         this.controlador.registrarDecision(idPersonaje, num_dialogo, numOpcion);
 
-        if (numOpcion) {
-            this.visualizarTiempo();
-        } else {
-            this.visualizarDialogos(idPersonaje);
-        }
+        // Pinta la escena (o la pantalla de fin si la historia ha terminado)
+        this.visualizarTiempo();
     }
 
     // Cuadro de texto inferior (.descripcion); se oculta si no hay texto

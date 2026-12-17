@@ -12,7 +12,12 @@ export class ModeloEscena {
         this.datos = null;
     }
 
-    async sacarDatos() {
+    async sacarDatos(nueva) {
+        // Partida nueva: empezamos de cero, sin lo guardado en la sesión
+        if (nueva) {
+            sessionStorage.removeItem(CLAVE);
+        }
+
         // Si ya los teníamos guardados en la sesión, no volvemos a pedirlos
         let guardado = sessionStorage.getItem(CLAVE);
         if (guardado) {
@@ -39,6 +44,35 @@ export class ModeloEscena {
                 throw new Error(`Error HTTP: ${respuestaRutina.status}`);
             }
             datos.Rutina = await respuestaRutina.json();
+
+            // Los textos de cierre de cada final también salen de un JSON
+            let respuestaFinales = await fetch("../../js/datos/finales.json");
+            if (!respuestaFinales.ok) {
+                throw new Error(`Error HTTP: ${respuestaFinales.status}`);
+            }
+            datos.Finales = await respuestaFinales.json();
+
+            // Partida nueva: se crea solo en memoria con los valores por defecto
+            // (idPartida 0 = todavía no está guardada en la base de datos)
+            if (nueva) {
+                let respuestaNueva = await fetch("../../js/datos/partidaNueva.json");
+                if (!respuestaNueva.ok) {
+                    throw new Error(`Error HTTP: ${respuestaNueva.status}`);
+                }
+                let inicial = await respuestaNueva.json();
+
+                datos.Partida.push({
+                    idPartida: 0,
+                    tramos: inicial.tramos,
+                    diaSemana: inicial.diaSemana,
+                    ubicacion: inicial.ubicacion,
+                    ramaHistoria: inicial.ramaHistoria
+                });
+
+                inicial.personajes.forEach(p => {
+                    datos.personajePartidaLugar.push({ idPartida: 0, ...p });
+                });
+            }
 
             datos.Decisiones = [];
             this.datos = datos;
@@ -139,12 +173,19 @@ export class ModeloEscena {
             return lugarFinal == partida.ubicacion;
         });
 
-        // 5. Solo cabe un personaje en pantalla: mostramos el que tiene
-        //    diálogo en la misión actual; si ninguno tiene, el primero
-        let conDialogo = presentes.find(
+        // 5. Solo cabe un personaje en pantalla. Orden de prioridad:
+        //    1º el que tiene un diálogo de ambiente (sin opciones): así, después
+        //       de cada decisión, primero salen las reacciones de los demás
+        //    2º el que tiene la decisión de la misión (diálogo con opciones)
+        //    3º si ninguno tiene nada que decir, el primero
+        let conAmbiente = presentes.find(p => {
+            let dialogo = this.obtenerDialogoSiguiente(idPartida, p.idPersonaje);
+            return dialogo && dialogo.opciones.length === 0;
+        });
+        let conDecision = presentes.find(
             p => this.obtenerDialogoSiguiente(idPartida, p.idPersonaje)
         );
-        let elegido = conDialogo ?? presentes[0];
+        let elegido = conAmbiente ?? conDecision ?? presentes[0];
 
         return elegido ? [elegido] : [];
     }
@@ -181,6 +222,38 @@ export class ModeloEscena {
             .sort((a, b) => a.idOpciones - b.idOpciones);
 
         return { ...dialogo, opciones };
+    }
+
+    // La historia termina cuando la misión actual no tiene ninguna decisión
+    // (es un final) y ya se han leído todas sus frases
+    historiaTerminada(idPartida) {
+        let partida = this.obtenerPartida(idPartida);
+
+        let dialogosMision = this.datos.MisionesDialogos
+            .filter(md => md.idMision == partida.ramaHistoria);
+
+        let tieneDecision = dialogosMision.some(md =>
+            this.datos.Opciones.some(o =>
+                o.idPersonaje == md.idPersonaje && o.num_dialogo == md.num_dialogo
+            )
+        );
+
+        let quedanPorLeer = dialogosMision.some(md =>
+            this.obtenerDialogoSiguiente(idPartida, md.idPersonaje)
+        );
+
+        return !tieneDecision && !quedanPorLeer;
+    }
+
+    // Nombre y texto de cierre del final al que ha llegado la partida
+    obtenerFinal(idPartida) {
+        let partida = this.obtenerPartida(idPartida);
+        let mision = this.datos.Misiones.find(m => m.idMision == partida.ramaHistoria);
+        let final = (this.datos.Finales ?? []).find(f => f.idMision == partida.ramaHistoria);
+        return {
+            nombre: mision && final ? mision.nombre : "Fin de la semana",
+            texto: final ? final.texto : "Han pasado los siete días en la isla..."
+        };
     }
 
     registrarDecision(idPartida, idPersonaje, numDialogo, idOpciones) {
