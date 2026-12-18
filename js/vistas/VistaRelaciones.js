@@ -27,14 +27,10 @@ export class VistaRelaciones {
             enlace.href += "&idPartida=" + idPartida;
         });
 
+        // ficha → lista de relaciones, y lista de relaciones → juego
+        // (el href de cada vista ya apunta a su index.php, aquí solo se añade la partida)
         let volver = document.getElementById("enlace-volver");
-        if (this.controlador.idPersonaje) {
-            // ficha → lista de relaciones
-            volver.href += "&idPartida=" + idPartida;
-        } else {
-            // lista de relaciones → juego
-            volver.href = "vistas/ventanaJuego.html?idPartida=" + idPartida;
-        }
+        volver.href += "&idPartida=" + idPartida;
     }
 
     // Lista de relaciones: una barrita y un porcentaje debajo de cada personaje

@@ -102,5 +102,43 @@
             $this->vista = "vistas/deleteAccount.html";
         }
 
+        // ---------------------------------------------------------------
+        //  Pantallas de la partida en curso. Todas se piden por index.php:
+        //  index.php?controlador=CPartidas&metodo=mostrarVentanaJuego&idPartida=N
+        //  (partida nueva: ...&nueva=1, el JS la inicializa y le pone el id 0)
+        // ---------------------------------------------------------------
+
+        // Lee el idPartida de la URL. Devuelve un entero >= 0 o null si no es válido.
+        private function leerIdPartida() {
+            if ((int)($_GET['nueva'] ?? 0) === 1) {
+                return 0;
+            }
+            $id = filter_input(INPUT_GET, 'idPartida', FILTER_VALIDATE_INT);
+            return ($id !== false && $id !== null && $id >= 0) ? $id : null;
+        }
+
+        // Prepara una vista que necesita el id de la partida.
+        // Si el id no es válido, se vuelve a la lista de partidas.
+        private function vistaDePartida($vista) {
+            $id = $this->leerIdPartida();
+            if ($id === null) {
+                return $this->visualizarCargarPartidas();
+            }
+            $this->vista = $vista;
+            return ['idPartida' => $id];
+        }
+
+        public function mostrarVentanaJuego() {
+            return $this->vistaDePartida("vistas/ventanaJuego.php");
+        }
+
+        public function mostrarInventario() {
+            return $this->vistaDePartida("vistas/inventario.php");
+        }
+
+        public function mostrarMapa() {
+            return $this->vistaDePartida("vistas/mapa.php");
+        }
+
     }
 ?>

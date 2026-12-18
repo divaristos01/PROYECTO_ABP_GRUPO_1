@@ -169,21 +169,43 @@ form small {
     font-family: "DotGothic16", sans-serif;
     font-size: 12px;
     font-weight: bold;
-    display: none;
 }
 
-/* Mensajes de error: VistaUsuario.js les pone la clase active cuando hay error */
-form small.active {
+/* Mensajes de validación (los pinta VistaUsuario) */
+#form small {
+    display: none;
+    box-sizing: border-box;
+    width: 260px;
+    max-width: 100%;
+    margin: -6px 0 8px;
+    padding: 6px 8px;
+    border-left: 4px solid #6b1400;
+    border-radius: 4px;
+    background-color: #fff0e0;
+    line-height: 1.3;
+    text-align: left;
+}
+
+#form small.active {
     display: block;
 }
 
-/* Campo con error / campo correcto (clases que pone VistaUsuario.js) */
-#form input.error {
-    border-color: #6b1400;
+#form small span {
+    display: block;
 }
 
-#form input.ok {
-    border-color: #2e6b00;
+#form small span::before {
+    content: "✖ ";
+}
+
+#form input.error {
+    border-color: #b3261e;
+    background-color: #fff3f1;
+}
+
+#form input.ok[type="text"],
+#form input.ok[type="password"] {
+    border-color: #2e7d32;
 }
 
 /* Botones de login, registro y acciones */
@@ -771,7 +793,9 @@ body#ventana-juego > header {
 
 body#ventana-juego > header nav {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    /* tantas columnas iguales como enlaces haya (mapa: 4, juego: 5 con Guardar) */
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
     width: 100%;
     height: 100%;
 }
@@ -862,6 +886,31 @@ body#ventana-juego .personaje img {
     height: 100%;
     image-rendering: pixelated;
     pointer-events: auto;
+    cursor: pointer;
+    position: relative;
+    z-index: 3;
+}
+
+body#ventana-juego .personaje img:focus-visible {
+    outline: 4px solid #f5c451;
+    outline-offset: -4px;
+}
+
+/* Cuando están todos los personajes en el mismo lugar se muestran los cuatro juntos */
+body#ventana-juego .personaje.grupo {
+    left: 3%;
+    right: 3%;
+    justify-content: space-evenly;
+    height: 70%;
+}
+
+body#ventana-juego .personaje.grupo img {
+    flex: 0 1 24%;
+    min-width: 0;
+    width: 24%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
 }
 
 body#ventana-juego .usuario {
@@ -875,7 +924,7 @@ body#ventana-juego .usuario {
     background-color: #d48e18;
     color: #442c02;
     font-family: "Jersey 10", sans-serif;
-    font-size: 32px;
+    font-size: 28px;
 }
 
 body#ventana-juego .dialogos {
@@ -990,6 +1039,353 @@ body#ventana-juego .descripcion {
     body#ventana-juego .descripcion {
         min-height: 120px;
         padding: 14px 20px;
+        font-size: 18px;
+    }
+}
+
+/* ---------- Reloj y botón de tramo (los usa VistaEscena.js) ---------- */
+
+body#ventana-juego .tiempo {
+    position: absolute;
+    top: 85px;
+    left: 20px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+body#ventana-juego .tiempo #reloj {
+    padding: 4px 18px;
+    border: 4px solid #442c02;
+    border-radius: 14px;
+    background-color: #d48e18;
+    color: #442c02;
+    font-family: "Jersey 10", sans-serif;
+    font-size: 32px;
+}
+
+body#ventana-juego .tiempo button {
+    padding: 8px 16px;
+    border: 3px solid #442c02;
+    border-radius: 10px;
+    background-color: #d48e18;
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+body#ventana-juego .tiempo button:hover:not(:disabled) {
+    background-color: #b8770e;
+    transform: scale(1.02);
+}
+
+body#ventana-juego .tiempo button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* ---------- Botones para hablar con cada personaje del lugar ---------- */
+
+body#ventana-juego .hablar {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    right: 20px;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    pointer-events: none;
+}
+
+body#ventana-juego .hablar button {
+    padding: 8px 16px;
+    border: 3px solid #442c02;
+    border-radius: 10px;
+    background-color: #d48e18;
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+body#ventana-juego .hablar button:hover {
+    background-color: #b8770e;
+    transform: scale(1.02);
+}
+
+body#ventana-juego .hablar button.activo {
+    background-color: #442c02;
+    color: #d48e18;
+}
+
+@media (max-width: 1024px) {
+    body#ventana-juego .hablar {
+        top: 14px;
+        left: 15px;
+        right: 15px;
+    }
+
+    body#ventana-juego .hablar button {
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+
+    body#ventana-juego .tiempo {
+        top: 75px;
+        left: 15px;
+    }
+
+    body#ventana-juego .tiempo #reloj {
+        font-size: 22px;
+    }
+
+    body#ventana-juego .tiempo button {
+        font-size: 15px;
+    }
+}
+
+/* ---------- Vista MAPA (vistas/mapa.php): cambiar de lugar ----------
+   El nav/header reutiliza los estilos de body#ventana-juego. */
+
+body.vista-mapa .mapa {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #d48e18;
+}
+
+body.vista-mapa .mapa-usuario {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 4px 18px;
+    border: 3px solid #442c02;
+    border-radius: 14px;
+    color: #442c02;
+    font-family: "Jersey 10", sans-serif;
+    font-size: 28px;
+}
+
+body.vista-mapa .mapa-imagen {
+    position: relative;
+    height: 96%;
+    aspect-ratio: 1293 / 1216;
+    max-width: 62%;
+}
+
+body.vista-mapa .mapa-imagen > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+}
+
+body.vista-mapa .mapa-lugares {
+    position: absolute;
+    inset: 0;
+}
+
+body.vista-mapa .mapa-ayuda {
+    position: absolute;
+    left: 3%;
+    top: 50%;
+    width: 20%;
+    margin: 0;
+    transform: translateY(-50%);
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 20px;
+    line-height: 1.35;
+    text-align: center;
+}
+
+body.vista-mapa .mapa-volver {
+    position: absolute;
+    right: 18px;
+    bottom: 14px;
+    padding: 6px 40px;
+    border: 3px solid #fff4d6;
+    border-radius: 16px;
+    background: transparent;
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+body.vista-mapa .mapa-volver:hover {
+    background-color: #b8770e;
+}
+
+/* Botón de cada lugar: pines arriba, marca y nombre debajo.
+   Sin transform ni z-index a propósito: crearían una capa propia por lugar y el
+   nombre de uno taparía los globos de otro. Con ancho 0 y align-items: center
+   el contenido queda centrado sobre el punto del mapa. */
+body.vista-mapa .mapa-lugar {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: "DotGothic16", sans-serif;
+    text-decoration: none;
+}
+
+/* Los globos van siempre por encima de las marcas y los nombres de TODOS los lugares */
+body.vista-mapa .mapa-pines {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2px;
+}
+
+body.vista-mapa .mapa-pin {
+    position: relative;
+    display: block;
+    width: 34px;
+    height: 34px;
+    margin: 0 -3px;
+    border: 3px solid #442c02;
+    border-radius: 50%;
+    background-color: #fff4d6;
+    overflow: visible;
+    z-index: 12;
+}
+
+body.vista-mapa .mapa-pin::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -9px;
+    width: 0;
+    height: 0;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 9px solid #442c02;
+}
+
+body.vista-mapa .mapa-pin img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+}
+
+body.vista-mapa .mapa-pin.sin-imagen {
+    width: auto;
+    min-width: 34px;
+    padding: 2px 8px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #442c02;
+    white-space: nowrap;
+}
+
+body.vista-mapa .mapa-marca {
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    display: block;
+    width: 16px;
+    height: 16px;
+    margin-top: 10px;
+    border: 3px solid #442c02;
+    border-radius: 50%;
+    background-color: #fff4d6;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+body.vista-mapa .mapa-nombre {
+    position: relative;
+    z-index: 1;
+    margin-top: 2px;
+    padding: 1px 8px;
+    border-radius: 8px;
+    background-color: rgba(255, 244, 214, 0.85);
+    color: #442c02;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+body.vista-mapa .mapa-lugar:hover .mapa-marca,
+body.vista-mapa .mapa-lugar:focus-visible .mapa-marca {
+    transform: scale(1.35);
+    background-color: #d48e18;
+}
+
+body.vista-mapa .mapa-lugar:hover .mapa-nombre,
+body.vista-mapa .mapa-lugar:focus-visible .mapa-nombre {
+    background-color: #fff;
+}
+
+body.vista-mapa .mapa-lugar:focus-visible {
+    outline: none;
+}
+
+body.vista-mapa .mapa-lugar:focus-visible .mapa-nombre {
+    outline: 3px dashed #442c02;
+    outline-offset: 4px;
+}
+
+/* Lugar donde está el jugador ahora mismo */
+body.vista-mapa .mapa-lugar.actual .mapa-marca {
+    background-color: #e63b2e;
+}
+
+body.vista-mapa .mapa-lugar.actual .mapa-nombre {
+    background-color: #442c02;
+    color: #fff4d6;
+}
+
+@media (max-width: 1024px) {
+    body.vista-mapa .mapa-imagen {
+        max-width: 72%;
+    }
+
+    body.vista-mapa .mapa-ayuda {
+        width: 18%;
+        font-size: 14px;
+    }
+
+    body.vista-mapa .mapa-usuario {
+        font-size: 22px;
+    }
+
+    body.vista-mapa .mapa-pin {
+        width: 26px;
+        height: 26px;
+    }
+
+    body.vista-mapa .mapa-nombre {
+        font-size: 11px;
+    }
+
+    body.vista-mapa .mapa-volver {
+        padding: 4px 26px;
         font-size: 18px;
     }
 }
@@ -1598,6 +1994,7 @@ body.misiones-page form br {
     }
 }
 
+
 /* =========================================================
    RELACIÓN DINÁMICA (lista de relaciones y ficha)
    La rellena js/vistas/VistaRelaciones.js con animación
@@ -1678,4 +2075,364 @@ body.vista-personaje #nivel.baja {
     background-color: #d48c15;
     color: #4a2c00;
     transition-duration: 1s;
+}
+
+
+/* ================= AVISOS DE RELACIÓN (♥ Metrika +10) ================= */
+#avisos-relacion {
+  position: absolute;
+  top: 85px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.aviso-relacion {
+  min-width: 210px;
+  background-color: #d48e18;
+  color: #442c02;
+  border: 4px solid #442c02;
+  border-radius: 14px;
+  padding: 6px 14px 10px;
+  font-family: "Jersey 10", sans-serif;
+  font-size: 26px;
+  opacity: 0;
+  /* entra desde la derecha, se queda y se desvanece */
+  animation: aviso-entrar 0.45s ease-out forwards,
+             aviso-salir 0.5s ease-in 5.5s forwards;
+}
+
+.aviso-relacion p {
+  margin: 0 0 4px;
+}
+
+.aviso-relacion.sube p {
+  animation: latido 0.6s ease-in-out 0.5s 2;
+}
+
+.aviso-relacion.baja {
+  background-color: #8a8a8a;
+}
+
+.aviso-relacion.baja p {
+  animation: temblor 0.4s ease-in-out 0.5s 2;
+}
+
+.barra-relacion {
+  width: 100%;
+  height: 12px;
+  background-color: #442c02;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.nivel-relacion {
+  height: 100%;
+  background-color: #e0405a;
+  transition: width 0.9s ease-in-out;
+}
+
+.aviso-relacion.baja .nivel-relacion {
+  background-color: #5a6b7a;
+}
+
+@keyframes aviso-entrar {
+  from { opacity: 0; transform: translateX(120%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes aviso-salir {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.15); }
+}
+
+@keyframes temblor {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-5px); }
+  75%      { transform: translateX(5px); }
+}
+
+@media (max-width: 768px) {
+  #avisos-relacion {
+    top: 70px;
+    right: 10px;
+  }
+
+  .aviso-relacion {
+    min-width: 160px;
+    font-size: 20px;
+  }
+}
+
+
+/* Ajuste de sprites: mostrar juntos todos los personajes presentes en el lugar. */
+body#ventana-juego .personaje.grupo {
+    top: auto;
+    bottom: 0;
+    left: 2%;
+    right: 2%;
+    width: 96%;
+    height: 76%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-evenly;
+    gap: 1%;
+    pointer-events: none;
+}
+
+body#ventana-juego .personaje.grupo img {
+    display: block;
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    max-width: 24%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    pointer-events: auto;
+}
+
+@media (max-width: 700px) {
+    body#ventana-juego .personaje.grupo {
+        height: 58%;
+        left: 1%;
+        right: 1%;
+        width: 98%;
+    }
+    body#ventana-juego .personaje.grupo img {
+        max-width: 25%;
+    }
+}
+
+/* =========================================================
+   INVENTARIO (vistas/inventario.php)
+   Recuperado de css/inventario.css, que se perdió al juntar los CSS.
+   El body debe tener class="vista-inventario".
+   ========================================================= */
+
+body.vista-inventario {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background-color: #d48e18;
+    color: #442c02;
+    font-family: "DotGothic16", sans-serif;
+    overflow: hidden;
+}
+
+body.vista-inventario h1,
+body.vista-inventario h2,
+body.vista-inventario p {
+    margin: 0;
+}
+
+/* ================= PANTALLA ================= */
+
+body.vista-inventario .inventario {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 48px;
+    width: 100%;
+    height: 100vh;
+    padding: clamp(24px, 5vh, 46px) 5% clamp(96px, 15vh, 130px);
+}
+
+/* ================= INVENTARIO ================= */
+
+body.vista-inventario .zona-inventario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(16px, 3.5vh, 30px);
+    width: min(600px, 56vw);
+}
+
+body.vista-inventario .titulo {
+    font-size: clamp(30px, 4.4vh, 42px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+body.vista-inventario .grilla {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(6px, 1.1vh, 10px);
+    width: 100%;
+}
+
+body.vista-inventario .hueco {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1.58;
+    background-color: #442c02;
+    border: 2px solid #c9860f;
+}
+
+body.vista-inventario .hueco.ocupado:hover,
+body.vista-inventario .hueco:focus-within {
+    border-color: #f6e7c1;
+}
+
+body.vista-inventario .objeto {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+body.vista-inventario .objeto img {
+    max-width: 62%;
+    max-height: 74%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+body.vista-inventario .cantidad {
+    position: absolute;
+    right: 7px;
+    bottom: 2px;
+    font-family: "Jersey 10", sans-serif;
+    font-size: clamp(16px, 2.2vh, 22px);
+    color: #f6e7c1;
+    text-shadow: 2px 2px 0 #2b1b01;
+}
+
+/* ================= PERSONAJE ================= */
+
+body.vista-inventario .zona-personaje {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(10px, 2vh, 18px);
+    width: min(280px, 26vw);
+}
+
+body.vista-inventario .nombre-personaje {
+    font-family: "Jersey 10", sans-serif;
+    font-size: clamp(38px, 7vh, 62px);
+    font-weight: 400;
+    letter-spacing: 2px;
+    line-height: 1;
+    text-align: center;
+    text-decoration: underline;
+    text-decoration-thickness: 5px;
+    text-underline-offset: 7px;
+}
+
+body.vista-inventario .retrato {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 0.63;
+    padding: 22px;
+    background-color: #442c02;
+    border-radius: 16px;
+}
+
+body.vista-inventario .retrato img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* ================= DETALLE DEL OBJETO ================= */
+
+body.vista-inventario .detalle-item {
+    position: absolute;
+    left: 5%;
+    bottom: clamp(24px, 5vh, 46px);
+    max-width: 50%;
+    font-size: clamp(15px, 2vh, 19px);
+    color: #442c02;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+body.vista-inventario .detalle-item.visible {
+    opacity: 1;
+}
+
+/* ================= BOTÓN VOLVER ================= */
+
+body.vista-inventario .volver {
+    position: absolute;
+    right: 5%;
+    bottom: clamp(22px, 4vh, 38px);
+    padding: 12px 44px;
+    background-color: #442c02;
+    color: #f6e7c1;
+    border: 2px solid #f6e7c1;
+    border-radius: 10px;
+    font-family: "DotGothic16", sans-serif;
+    font-size: clamp(18px, 2.4vh, 22px);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+body.vista-inventario .volver:hover {
+    background-color: #5a3b04;
+}
+
+body.vista-inventario .volver:active {
+    transform: scale(0.97);
+}
+
+/* ================= PANTALLAS PEQUEÑAS ================= */
+
+@media (max-width: 820px) {
+    body.vista-inventario {
+        overflow: auto;
+    }
+
+    body.vista-inventario .inventario {
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        height: auto;
+        min-height: 100vh;
+        padding-bottom: 130px;
+    }
+
+    body.vista-inventario .zona-inventario {
+        width: min(600px, 92vw);
+    }
+
+    body.vista-inventario .zona-personaje {
+        width: min(220px, 60vw);
+    }
+
+    body.vista-inventario .detalle-item {
+        position: static;
+        max-width: 92vw;
+        text-align: center;
+    }
+}
+
+/* Ficha de personaje: mismo fondo que el resto (se perdió también al juntar los CSS) */
+body.vista-personaje {
+    background-color: #d48e18;
+    color: #442c02;
 }

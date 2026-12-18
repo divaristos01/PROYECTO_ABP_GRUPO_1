@@ -1,10 +1,14 @@
+// Ruta de la ventana de juego. Todo pasa por php/index.php
+const RUTA_JUEGO = "index.php?controlador=CPartidas&metodo=mostrarVentanaJuego";
+
 export class ControladorEscena {
     constructor(modelo, vista) {
         this.modelo = modelo;
         this.vista = vista; // Inicialmente puede ser null o venir del app.js
 
-        // Obtenemos de la URL si es una partida nueva (ventanaJuego.html?nueva=1)
-        // o el id de la partida a cargar (ventanaJuego.html?idPartida=1)
+        // Obtenemos de la URL si es una partida nueva
+        // (index.php?controlador=CPartidas&metodo=mostrarVentanaJuego&nueva=1)
+        // o el id de la partida a cargar (...&metodo=mostrarVentanaJuego&idPartida=1)
         let urlParams = new URLSearchParams(window.location.search);
         this.nueva = urlParams.get('nueva') == 1;
         // cargar=1: viene de la lista de partidas, hay que leerla de la base de datos
@@ -16,7 +20,7 @@ export class ControladorEscena {
         try {
             this.idPartida = await this.modelo.guardarPartida(this.idPartida);
             this.nueva = false;
-            history.replaceState(null, "", `?idPartida=${this.idPartida}`);
+            history.replaceState(null, "", `${RUTA_JUEGO}&idPartida=${this.idPartida}`);
             return true;
         } catch (error) {
             console.error("No se pudo guardar la partida:", error);
@@ -34,10 +38,10 @@ export class ControladorEscena {
 
                 if (this.nueva) {
                     // Si se recarga la página, que siga en esta partida y no cree otra
-                    history.replaceState(null, "", "?idPartida=0");
+                    history.replaceState(null, "", `${RUTA_JUEGO}&idPartida=0`);
                 } else if (this.cargar) {
                     // Si se recarga la página, que no se pierda lo jugado desde que se cargó
-                    history.replaceState(null, "", `?idPartida=${this.idPartida}`);
+                    history.replaceState(null, "", `${RUTA_JUEGO}&idPartida=${this.idPartida}`);
                 }
 
                 if (this.vista) {
@@ -81,23 +85,29 @@ export class ControladorEscena {
     }
 
     registrarDecision(idPersonaje, numDialogo, idOpciones) {
-        let cambios = this.modelo.registrarDecision(this.idPartida, idPersonaje, numDialogo, idOpciones);
+        const decisionesAntes = this.modelo.datos.Decisiones?.length ?? 0;
+        let cambios = this.modelo.registrarDecision(
+            this.idPartida, idPersonaje, numDialogo, idOpciones
+        );
+        const registrada = (this.modelo.datos.Decisiones?.length ?? 0) > decisionesAntes;
 
-        // Elegir una opción gasta el resto del día: se pasa a la mañana siguiente.
-        // El último día (7) no se avanza, para que dé tiempo a ver el final.
-        if (idOpciones) {
-            let momento = this.obtenerMomento();
-            if (momento.diaSemana < 7) {
-                this.pasarDia();
+        // Una opción válida consume UN TRAMO, nunca un día completo.
+        // avanzarTramo() ya se encarga de pasar de noche a la mañana siguiente
+        // cuando corresponda, y también actualiza las ubicaciones según rutina.json.
+        // La noche del día 7 no se avanza: si no, la partida terminaría antes de
+        // poder leer el diálogo del final.
+        if (registrada && idOpciones !== null && idOpciones !== undefined) {
+            const { diaSemana, tramo } = this.obtenerMomento();
+            if (diaSemana < 7 || tramo < 3) {
+                this.pasarTramo();
             }
         }
 
-        // Si ya se ha leído el final de la historia, la partida termina
-        if (this.modelo.historiaTerminada(this.idPartida)) {
+        // Comprobar el final después de registrar la decisión y avanzar el tramo.
+        if (registrada && this.modelo.historiaTerminada(this.idPartida)) {
             this.modelo.actualizarPartida(this.idPartida, { terminada: true });
         }
 
-        // Cambios de relación de esta opción, para que la vista los enseñe
         return cambios;
     }
 }

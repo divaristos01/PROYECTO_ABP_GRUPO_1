@@ -14,13 +14,16 @@ export class ModeloEscena {
 
     // Envía la partida al servidor para guardarla en la base de datos
     async guardarPartida(idPartida) {
+        // Antes de guardar, las ubicaciones persistidas deben coincidir con
+        // el día y tramo actuales del horario de cada personaje.
+        this.sincronizarUbicacionesPersonajes(idPartida);
         const cuerpo = {
             partida: this.obtenerPartida(idPartida),
             personajes: this.datos.personajePartidaLugar.filter(p => p.idPartida == idPartida),
             objetos: (this.datos.PartidaObjeto ?? []).filter(o => o.idPartida == idPartida)
         };
 
-        const respuesta = await fetch("../index.php?controlador=CPartidas&metodo=guardarPartida", {
+        const respuesta = await fetch("./index.php?controlador=CPartidas&metodo=guardarPartida", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(cuerpo)
@@ -50,13 +53,24 @@ export class ModeloEscena {
             try {
                 this.datos = JSON.parse(guardado);
                 this.datos.Decisiones ??= [];
+                this.datos.Relaciones ??= [];
+                this.datos.PartidaObjeto ??= [];
+                // Compatibilidad con sesiones antiguas que se guardaron antes
+                // de cargar rutina.json.
+                if (!Array.isArray(this.datos.Rutina)) {
+                    const respuestaRutina = await fetch("../js/datos/rutina.json");
+                    if (!respuestaRutina.ok) throw new Error(`Error HTTP rutina: ${respuestaRutina.status}`);
+                    this.datos.Rutina = await respuestaRutina.json();
+                }
+                const partidaSesion = this.datos.Partida?.find(p => p.idPartida == (nueva ? 0 : (new URLSearchParams(window.location.search).get('idPartida') ?? 1)));
+                if (partidaSesion) this.sincronizarUbicacionesPersonajes(partidaSesion.idPartida);
                 return this.datos;
             } catch (e) {
                 sessionStorage.removeItem(CLAVE);
             }
         }
 
-        let url = "../index.php?controlador=CEscena&metodo=obtenerDatos";
+        let url = "./index.php?controlador=CEscena&metodo=obtenerDatos";
         try {
             let respuesta = await fetch(url);
             if (!respuesta.ok) {
@@ -65,21 +79,21 @@ export class ModeloEscena {
             let datos = await respuesta.json();
 
             // La rutina sigue saliendo del JSON
-            let respuestaRutina = await fetch("../../js/datos/rutina.json");
+            let respuestaRutina = await fetch("../js/datos/rutina.json");
             if (!respuestaRutina.ok) {
                 throw new Error(`Error HTTP: ${respuestaRutina.status}`);
             }
             datos.Rutina = await respuestaRutina.json();
 
             // Los textos de cierre de cada final también salen de un JSON
-            let respuestaFinales = await fetch("../../js/datos/finales.json");
+            let respuestaFinales = await fetch("../js/datos/finales.json");
             if (!respuestaFinales.ok) {
                 throw new Error(`Error HTTP: ${respuestaFinales.status}`);
             }
             datos.Finales = await respuestaFinales.json();
 
             // Cuánto sube o baja la relación con cada personaje según la opción elegida
-            let respuestaRelaciones = await fetch("../../js/datos/relaciones.json");
+            let respuestaRelaciones = await fetch("../js/datos/relaciones.json");
             if (!respuestaRelaciones.ok) {
                 throw new Error(`Error HTTP: ${respuestaRelaciones.status}`);
             }
@@ -88,7 +102,7 @@ export class ModeloEscena {
             // Partida nueva: se crea solo en memoria con los valores por defecto
             // (idPartida 0 = todavía no está guardada en la base de datos)
             if (nueva) {
-                let respuestaNueva = await fetch("../../js/datos/partidaNueva.json");
+                let respuestaNueva = await fetch("../js/datos/partidaNueva.json");
                 if (!respuestaNueva.ok) {
                     throw new Error(`Error HTTP: ${respuestaNueva.status}`);
                 }
@@ -109,6 +123,10 @@ export class ModeloEscena {
 
             datos.Decisiones = [];
             this.datos = datos;
+            // Aplicar inmediatamente el horario del día/tramo en curso. Así
+            // no se quedan las ubicaciones iniciales de partidaNueva.json.
+            const idActual = nueva ? 0 : (new URLSearchParams(window.location.search).get('idPartida') ?? 1);
+            this.sincronizarUbicacionesPersonajes(idActual);
             this.guardar();
             console.log('Modelo: Datos recibidos.');
 
@@ -132,7 +150,13 @@ export class ModeloEscena {
     }
 
     actualizarPartida(idPartida, cambios) {
-        Object.assign(this.obtenerPartida(idPartida), cambios);
+        const partida = this.obtenerPartida(idPartida);
+        if (!partida) return;
+        Object.assign(partida, cambios);
+        // Cada cambio de día/tramo recalcula las ubicaciones de TODOS.
+        if (Object.hasOwn(cambios, "diaSemana") || Object.hasOwn(cambios, "tramos")) {
+            this.sincronizarUbicacionesPersonajes(idPartida, false);
+        }
         this.guardar();
     }
 
@@ -178,15 +202,53 @@ export class ModeloEscena {
         return this.datos.Lugar.find(l => l.idLugar == partida.ubicacion);
     }
 
-    obtenerLugarPersonaje(idPersonaje, diaSemana, tramo) {
-        const rutina = this.datos.Rutina.find(r => r.idPersonaje == idPersonaje);
-        return rutina?.dias[diaSemana - 1]?.[tramo - 1] ?? null;
+    // Cambia el lugar donde está el jugador y lo guarda en sessionStorage.
+    // VistaEscena pinta el fondo con la imagen de partida.ubicacion al volver a la escena.
+    cambiarUbicacion(idPartida, idLugar) {
+        const partida = this.obtenerPartida(idPartida);
+        const existe = this.datos.Lugar.some(l => l.idLugar == idLugar);
+        if (!partida || !existe) return false;
+
+        partida.ubicacion = Number(idLugar);
+        this.guardar();
+        return true;
     }
 
-        obtenerPersonajesEnLugar(idPartida) {
-        let partida = this.obtenerPartida(idPartida);
+    obtenerLugarPersonaje(idPersonaje, diaSemana, tramo) {
+        const rutina = (this.datos.Rutina ?? []).find(r => r.idPersonaje == idPersonaje);
+        const lugar = rutina?.dias?.[Number(diaSemana) - 1]?.[Number(tramo) - 1];
+        return lugar === undefined || lugar === null || lugar === "" ? null : Number(lugar);
+    }
 
-        let presentes = this.datos.Personaje.filter(personaje => {
+    // Copia a personajePartidaLugar la ubicación que marca rutina.json para
+    // el día y tramo actuales. Esto es importante: no basta con calcularla
+    // al pintar, porque al guardar se enviaba el idLugar inicial a la BD.
+    sincronizarUbicacionesPersonajes(idPartida, guardar = true) {
+        const partida = this.obtenerPartida(idPartida);
+        if (!partida || !Array.isArray(this.datos?.personajePartidaLugar)) return;
+
+        for (const estado of this.datos.personajePartidaLugar) {
+            if (estado.idPartida != idPartida) continue;
+            const lugarHorario = this.obtenerLugarPersonaje(
+                estado.idPersonaje, partida.diaSemana, partida.tramos
+            );
+            if (lugarHorario === null) continue;
+            const existeLugar = (this.datos.Lugar ?? []).some(l => Number(l.idLugar) === lugarHorario);
+            if (existeLugar) estado.idLugar = lugarHorario;
+        }
+        if (guardar) this.guardar();
+    }
+
+    // Personajes vivos que, según su rutina del día y tramo actuales, están en idLugar.
+    // Lo usa la escena (lugar del jugador) y el mapa (todos los lugares).
+    personajesEnLugar(idPartida, idLugar) {
+        let partida = this.obtenerPartida(idPartida);
+        if (!partida) return [];
+        // Mantiene sincronizado también el dato persistente consultado por mapa,
+        // escena y guardado, no solamente una ubicación calculada temporalmente.
+        this.sincronizarUbicacionesPersonajes(idPartida, false);
+
+        return this.datos.Personaje.filter(personaje => {
             let estado = this.datos.personajePartidaLugar.find(
                 p => p.idPartida == idPartida && p.idPersonaje == personaje.idPersonaje
             );
@@ -202,25 +264,19 @@ export class ModeloEscena {
             // 3. Si no tiene rutina, usamos su lugar guardado como respaldo
             let lugarFinal = lugarRutina !== null ? lugarRutina : estado.idLugar;
 
-            // 4. Solo aparece si está en el mismo lugar que el jugador
-            return lugarFinal == partida.ubicacion;
+            // 4. Solo aparece si está en el lugar pedido
+            return lugarFinal == idLugar;
         });
+    }
 
-        // 5. Solo cabe un personaje en pantalla. Orden de prioridad:
-        //    1º el que tiene un diálogo de ambiente (sin opciones): así, después
-        //       de cada decisión, primero salen las reacciones de los demás
-        //    2º el que tiene la decisión de la misión (diálogo con opciones)
-        //    3º si ninguno tiene nada que decir, el primero
-        let conAmbiente = presentes.find(p => {
-            let dialogo = this.obtenerDialogoSiguiente(idPartida, p.idPersonaje);
-            return dialogo && dialogo.opciones.length === 0;
-        });
-        let conDecision = presentes.find(
-            p => this.obtenerDialogoSiguiente(idPartida, p.idPersonaje)
-        );
-        let elegido = conAmbiente ?? conDecision ?? presentes[0];
+    obtenerPersonajesEnLugar(idPartida) {
+        const partida = this.obtenerPartida(idPartida);
+        if (!partida) return [];
 
-        return elegido ? [elegido] : [];
+        // Devuelve TODOS los personajes vivos que coinciden con el lugar actual.
+        // Antes se elegía solo uno cuando había 2 o 3 personajes, por eso
+        // desaparecían sprites aunque estuvieran juntos en la misma escena.
+        return this.personajesEnLugar(idPartida, partida.ubicacion);
     }
 
     obtenerDialogoSiguiente(idPartida, idPersonaje) {
@@ -290,33 +346,53 @@ export class ModeloEscena {
     }
 
     registrarDecision(idPartida, idPersonaje, numDialogo, idOpciones) {
-        // 1. Guardamos que este diálogo ya se ha visto
-        this.datos.Decisiones.push({
-            idPartida, idPersonaje, num_dialogo: numDialogo, idOpciones
-        });
+        const partida = this.obtenerPartida(idPartida);
+        if (!partida) return [];
 
-        // 2. Si la opción elegida tiene una misión nueva, cambiamos de rama
-        if (idOpciones) {
-            const opcionElegida = this.datos.Opciones.find(
-                o => o.idPersonaje == idPersonaje && 
-                     o.num_dialogo == numDialogo && 
-                     o.idOpciones == idOpciones
+        this.datos.Decisiones ??= [];
+
+        // Si hay una opción, comprobamos que pertenece exactamente a este diálogo.
+        // Así un clic repetido o una opción antigua no rompe la rama de historia.
+        let opcionElegida = null;
+        if (idOpciones !== null && idOpciones !== undefined) {
+            opcionElegida = this.datos.Opciones.find(o =>
+                o.idPersonaje == idPersonaje &&
+                o.num_dialogo == numDialogo &&
+                o.idOpciones == idOpciones
             );
-            
-            if (opcionElegida && opcionElegida.cambiarMision) {
-                this.actualizarPartida(idPartida, { ramaHistoria: opcionElegida.cambiarMision });
+            if (!opcionElegida) {
+                console.error("Opción no encontrada", { idPersonaje, numDialogo, idOpciones });
+                return [];
             }
         }
 
-        // 3. Cambiamos la relación con los personajes que afecta esta opción
+        // Evitar registrar dos veces el mismo diálogo.
+        const yaRegistrada = this.datos.Decisiones.some(d =>
+            d.idPartida == idPartida &&
+            d.idPersonaje == idPersonaje &&
+            d.num_dialogo == numDialogo
+        );
+        if (yaRegistrada) return [];
+
+        this.datos.Decisiones.push({
+            idPartida, idPersonaje, num_dialogo: numDialogo,
+            idOpciones: idOpciones ?? null
+        });
+
+        // La opción puede cambiar la misión/rama de la historia.
+        if (opcionElegida?.cambiarMision) {
+            this.actualizarPartida(idPartida, {
+                ramaHistoria: Number(opcionElegida.cambiarMision)
+            });
+        }
+
+        // Aplicar cambios de relación de la opción elegida.
         let cambios = [];
-        if (idOpciones) {
+        if (opcionElegida) {
             cambios = this.cambiarRelaciones(idPartida, idPersonaje, numDialogo, idOpciones);
         }
 
-        // 4. Guardamos todo en la sesión
         this.guardar();
-
         return cambios;
     }
 

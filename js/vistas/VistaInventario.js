@@ -13,8 +13,9 @@ export default class VistaInventario {
         this.placeholderItem = "";
         this.placeholderPersonaje = "";
 
+        // La URL de vuelta (con el idPartida) la deja preparada inventario.php
         this.botonVolver.addEventListener("click", () => {
-            window.location.href = "ventanaJuego.html";
+            window.location.href = this.botonVolver.dataset.volver;
         });
     }
 

@@ -10,13 +10,21 @@
     <main>
 
         <section id="usuario">
-            <p>Usuario: <?php echo $_SESSION['usuario']; ?></p>
+            <p>Usuario: <?php echo htmlspecialchars($_SESSION['usuario']); ?></p>
         </section>
 
         <section id="partidas">
             <h2>Cargar Partida</h2>
             <?php
+                if (empty($datos)) {
+                    echo "<p>No tienes partidas guardadas.</p>";
+                    $datos = [];
+                }
+
                 foreach ($datos as $fila) {
+
+                    $tramo = "";
+                    $ubicacion = "";
 
                     switch ($fila["tramos"]) {
                         case 1:
@@ -32,23 +40,31 @@
 
                     switch ($fila["ubicacion"]) {
                         case 1:
-                            $ubicacion = "Orilla";
+                            $ubicacion = "Playa";
                             break;
                         case 2:
-                            $ubicacion = "Bosque";
+                            $ubicacion = "Restos del avión";
                             break;
                         case 3:
-                            $ubicacion = "Mar";
+                            $ubicacion = "Selva";
                             break;
                         case 4:
-                            $ubicacion = "Campamento";
+                            $ubicacion = "Manantial";
+                            break;
+                        case 5:
+                            $ubicacion = "Cueva";
+                            break;
+                        case 6:
+                            $ubicacion = "Acantilado";
                             break;
                     }
 
-                    echo "<a href='vistas/ventanaJuego.html?idPartida=" .
-                        $fila["idPartida"] . "&cargar=1'>"
+                    // El enlace pasa por index.php: el controlador CPartidas recoge el
+                    // idPartida y lo lleva a la vista ventanaJuego.
+                    echo "<a href='index.php?controlador=CPartidas&metodo=mostrarVentanaJuego&idPartida=" .
+                        (int)$fila["idPartida"] . "&cargar=1'>"
                         . " DÍA " .
-                        $fila["diaSemana"] . " - " .
+                        (int)$fila["diaSemana"] . " - " .
                         $tramo . " - " .
                         $ubicacion .
                         "</a><br>";

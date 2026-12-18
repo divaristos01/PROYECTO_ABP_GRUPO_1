@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seven Days</title>
-    <link rel="stylesheet" href="../../css/juego.css">
+    <link rel="stylesheet" href="../css/estilos.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&display=swap" rel="stylesheet">
@@ -15,11 +15,10 @@
 
     <header>
         <nav>
-            <a href="">Mapa</a>
-            <a href="">Misiones</a>
+            <a href="./index.php?controlador=CPartidas&metodo=mostrarMapa">Mapa</a>
+            <a href="./index.php?controlador=CMisiones&metodo=mostrarMenuMisiones">Misiones</a>
             <a href="#" id="btnDia">Mañana</a>
-            <a href="#" id="btnGuardar">Guardar</a>
-            <a href="../index.php?controlador=CPartidas&metodo=visualizarCargarPartidas">Partida</a>
+            <a href="./index.php?controlador=CPartidas&metodo=visualizarCargarPartidas">Partida</a>
         </nav>
     </header>
 
@@ -63,7 +62,7 @@
                 Inventario
             </button>
 
-            <button onclick="location.href='../index.php?controlador=CPersonajes&metodo=mostrarRelaciones&' + location.search.slice(1)">
+            <button onclick="location.href='relaciones.html'">
                 Relaciones
             </button>
 

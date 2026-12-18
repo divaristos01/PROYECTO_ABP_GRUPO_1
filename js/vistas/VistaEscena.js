@@ -1,5 +1,5 @@
-// Ruta de las imágenes, relativa a la página (php/vistas/ventanaJuego.html)
-const RUTA_IMG = "../../img/";
+// Ruta de las imágenes, relativa a la página (php/index.php, que incluye vistas/ventanaJuego.php)
+const RUTA_IMG = "../img/";
 
 export class VistaEscena {
     controlador;
@@ -25,17 +25,21 @@ export class VistaEscena {
                 this.avanzarTiempo("dia");
             });
 
-        // clic en un personaje: empieza su diálogo, o si ya está hablando
-        // y su frase no tiene opciones, pasa al siguiente
-        document.querySelector(".personaje").addEventListener("click", evento => {
-            let sprite = evento.target.closest("[data-id-personaje]");
-            if (!sprite) return;
+        // Cualquier personaje visible puede iniciar su propio diálogo.
+        // Si se pulsa a otro mientras uno habla, se cambia de interlocutor.
+        const contenedorPersonajes = document.querySelector(".personaje");
+        contenedorPersonajes.addEventListener("click", evento => {
+            const sprite = evento.target.closest("img[data-id-personaje]");
+            if (!sprite || !contenedorPersonajes.contains(sprite)) return;
+            evento.preventDefault();
+            evento.stopPropagation();
+            this.hablarCon(sprite.dataset.idPersonaje);
+        });
 
-            if (this.dialogoActual && this.dialogoActual.sinOpciones) {
-                this.tomarDecisiones(null);
-            } else {
-                this.visualizarDialogos(sprite.dataset.idPersonaje);
-            }
+        // Botones "Hablar con": uno por cada personaje que está en el lugar
+        document.getElementById("hablar").addEventListener("click", evento => {
+            const boton = evento.target.closest("button[data-id-personaje]");
+            if (boton) this.hablarCon(boton.dataset.idPersonaje);
         });
 
         // clic en una opción: toma la decisión
@@ -78,6 +82,7 @@ export class VistaEscena {
     // Pantalla de fin de partida: sin personajes ni diálogos y con el tiempo bloqueado
     visualizarFin() {
         document.querySelector(".personaje").replaceChildren();
+        this.mostrarBotonesHablar([]);
         this.dialogoActual = null;
         this.mostrarOpciones([]);
 
@@ -93,30 +98,77 @@ export class VistaEscena {
     visualizarEscenas() {
         const { lugar, personajes } = this.controlador.obtenerEscenaActual();
 
-        // NUEVA LÍNEA: Cambia el fondo según la imagen del lugar
-        this.escena.style.backgroundImage = `url("../../img/${lugar.imagen}")`;
+        // Cambia el fondo según la imagen del lugar. Si esa imagen todavía no existe
+        // en img/, se ve la segunda (la de por defecto) en vez de un fondo vacío
+        this.escena.style.backgroundImage =
+            `url("${RUTA_IMG}${lugar.imagen}"), url("${RUTA_IMG}Comenzar.png")`;
 
         const sprites = personajes.map(p => {
             const img = document.createElement("img");
             img.src = RUTA_IMG + p.sprite;
             img.alt = p.nombre;
             img.dataset.idPersonaje = p.idPersonaje;
+            img.tabIndex = 0;
+            img.setAttribute("role", "button");
+            img.setAttribute("aria-label", `Hablar con ${p.nombre}`);
+            img.addEventListener("keydown", evento => {
+                if (evento.key === "Enter" || evento.key === " ") {
+                    evento.preventDefault();
+                    this.hablarCon(img.dataset.idPersonaje);
+                }
+            });
             return img;
         });
-        document.querySelector(".personaje").replaceChildren(...sprites);
+        const contenedor = document.querySelector(".personaje");
+        contenedor.replaceChildren(...sprites);
+        // varios personajes a la vez: se hacen más pequeños para que quepan
+        contenedor.classList.toggle("grupo", sprites.length > 1);
+        this.mostrarBotonesHablar(personajes);
 
         this.dialogoActual = null;
         this.mostrarMensaje("");
         this.mostrarOpciones([]);
     }
 
+    // Un botón por personaje. Solo hacen falta si hay más de uno en el lugar:
+    // el cuadro de diálogo tapa a algunos y sin esto no se podría cambiar a ellos
+    mostrarBotonesHablar(personajes) {
+        const contenedor = document.getElementById("hablar");
+        const botones = personajes.length > 1 ? personajes.map(p => {
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.textContent = p.nombre;
+            boton.dataset.idPersonaje = p.idPersonaje;
+            return boton;
+        }) : [];
+        contenedor.replaceChildren(...botones);
+        contenedor.style.display = botones.length ? "" : "none";
+    }
+
+    // Empieza el diálogo del personaje o, si ya está hablando y su frase
+    // no tiene opciones, pasa a la siguiente
+    hablarCon(idPersonaje) {
+        const actual = this.dialogoActual;
+        if (actual && actual.sinOpciones && actual.idPersonaje == idPersonaje) {
+            this.tomarDecisiones(null);
+        } else {
+            this.visualizarDialogos(idPersonaje);
+        }
+    }
+
     // Pinta el siguiente diálogo del personaje con sus opciones
     visualizarDialogos(idPersonaje) {
         const dialogo = this.controlador.obtenerDialogo(idPersonaje);
 
+        // Marca el botón del personaje con el que se está hablando
+        document.querySelectorAll("#hablar button").forEach(boton => {
+            boton.classList.toggle("activo", boton.dataset.idPersonaje == idPersonaje);
+        });
+
         if (!dialogo) {
             this.dialogoActual = null;
-            this.mostrarMensaje(""); // Deja el cuadro vacío
+            const sprite = document.querySelector(`.personaje img[data-id-personaje="${idPersonaje}"]`);
+            this.mostrarMensaje(`${sprite.alt} no tiene nada más que decirte por ahora.`);
             this.mostrarOpciones([]);
             return;
         }
@@ -138,11 +190,18 @@ export class VistaEscena {
     // y vuelve a pintar la escena con el siguiente personaje
     tomarDecisiones(numOpcion) {
         if (!this.dialogoActual) return;
-        const { idPersonaje, num_dialogo } = this.dialogoActual;
-        let cambios = this.controlador.registrarDecision(idPersonaje, num_dialogo, numOpcion);
+
+        // Bloquear inmediatamente el diálogo actual para evitar que un doble clic
+        // registre dos veces la opción (especialmente al pulsar las opciones de Metrika).
+        const { idPersonaje, num_dialogo, sinOpciones } = this.dialogoActual;
+        if (sinOpciones && numOpcion !== null) return;
+        if (!sinOpciones && (numOpcion === null || numOpcion === undefined)) return;
+
+        this.dialogoActual = null;
+        const cambios = this.controlador.registrarDecision(idPersonaje, num_dialogo, numOpcion);
         this.mostrarCambiosRelacion(cambios);
 
-        // Pinta la escena (o la pantalla de fin si la historia ha terminado)
+        // Repintar después de que el modelo haya guardado la decisión y la rama.
         this.visualizarTiempo();
     }
 

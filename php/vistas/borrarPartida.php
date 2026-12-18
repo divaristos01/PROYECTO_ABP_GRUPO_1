@@ -25,10 +25,12 @@
                     }
 
                     switch ($fila["ubicacion"]) {
-                        case 1: $ubicacion = "Orilla"; break;
-                        case 2: $ubicacion = "Bosque"; break;
-                        case 3: $ubicacion = "Mar"; break;
-                        case 4: $ubicacion = "Campamento"; break;
+                        case 1: $ubicacion = "Playa"; break;
+                        case 2: $ubicacion = "Restos del avión"; break;
+                        case 3: $ubicacion = "Selva"; break;
+                        case 4: $ubicacion = "Manantial"; break;
+                        case 5: $ubicacion = "Cueva"; break;
+                        case 6: $ubicacion = "Acantilado"; break;
                     }
                 echo "<form method='post' action='./index.php?controlador=CPartidas&metodo=borrarPartida' onsubmit='return confirm(\"¿Seguro que quieres borrar esta partida?\")'>";
                 echo "<input type='hidden' name='idPartida' value='" . $fila["idPartida"] . "'>";
