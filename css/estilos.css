@@ -793,7 +793,9 @@ body#ventana-juego > header {
 
 body#ventana-juego > header nav {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    /* tantas columnas iguales como enlaces haya (mapa: 4, juego: 5 con Guardar) */
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
     width: 100%;
     height: 100%;
 }
@@ -884,6 +886,31 @@ body#ventana-juego .personaje img {
     height: 100%;
     image-rendering: pixelated;
     pointer-events: auto;
+    cursor: pointer;
+    position: relative;
+    z-index: 3;
+}
+
+body#ventana-juego .personaje img:focus-visible {
+    outline: 4px solid #f5c451;
+    outline-offset: -4px;
+}
+
+/* Cuando están todos los personajes en el mismo lugar se muestran los cuatro juntos */
+body#ventana-juego .personaje.grupo {
+    left: 3%;
+    right: 3%;
+    justify-content: space-evenly;
+    height: 70%;
+}
+
+body#ventana-juego .personaje.grupo img {
+    flex: 0 1 24%;
+    min-width: 0;
+    width: 24%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
 }
 
 body#ventana-juego .usuario {
@@ -897,7 +924,7 @@ body#ventana-juego .usuario {
     background-color: #d48e18;
     color: #442c02;
     font-family: "Jersey 10", sans-serif;
-    font-size: 32px;
+    font-size: 28px;
 }
 
 body#ventana-juego .dialogos {
@@ -1020,12 +1047,12 @@ body#ventana-juego .descripcion {
 
 body#ventana-juego .tiempo {
     position: absolute;
-    top: 20px;
-    right: 20px;
+    top: 85px;
+    left: 20px;
     z-index: 10;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: flex-start;
     gap: 8px;
 }
 
@@ -1063,12 +1090,12 @@ body#ventana-juego .tiempo button:disabled {
 
 @media (max-width: 1024px) {
     body#ventana-juego .tiempo {
-        top: 15px;
-        right: 15px;
+        top: 75px;
+        left: 15px;
     }
 
     body#ventana-juego .tiempo #reloj {
-        font-size: 26px;
+        font-size: 22px;
     }
 
     body#ventana-juego .tiempo button {
@@ -1076,7 +1103,7 @@ body#ventana-juego .tiempo button:disabled {
     }
 }
 
-/* ---------- Vista MAPA (mapa.html): cambiar de lugar ----------
+/* ---------- Vista MAPA (vistas/mapa.php): cambiar de lugar ----------
    El nav/header reutiliza los estilos de body#ventana-juego. */
 
 body.vista-mapa .mapa {
@@ -1104,7 +1131,7 @@ body.vista-mapa .mapa-usuario {
 body.vista-mapa .mapa-imagen {
     position: relative;
     height: 96%;
-    aspect-ratio: 720 / 668;
+    aspect-ratio: 1293 / 1216;
     max-width: 62%;
 }
 
@@ -1166,6 +1193,8 @@ body.vista-mapa .mapa-lugar {
     transform: translate(-50%, -100%);
     cursor: pointer;
     font-family: "DotGothic16", sans-serif;
+    text-decoration: none;
+    z-index: 12;
 }
 
 body.vista-mapa .mapa-pines {
@@ -1184,6 +1213,7 @@ body.vista-mapa .mapa-pin {
     border-radius: 50%;
     background-color: #fff4d6;
     overflow: visible;
+    z-index: 12;
 }
 
 body.vista-mapa .mapa-pin::after {
@@ -1206,6 +1236,17 @@ body.vista-mapa .mapa-pin img {
     border-radius: 50%;
     object-fit: cover;
     object-position: top;
+}
+
+body.vista-mapa .mapa-pin.sin-imagen {
+    width: auto;
+    min-width: 34px;
+    padding: 2px 8px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #442c02;
+    white-space: nowrap;
 }
 
 body.vista-mapa .mapa-marca {
@@ -1887,5 +1928,223 @@ body.misiones-page form br {
     body.misiones-page form input[type="text"],
     body.misiones-page form select {
         font-size: 12px;
+    }
+}
+
+
+/* =========================================================
+   RELACIÓN DINÁMICA (lista de relaciones y ficha)
+   La rellena js/vistas/VistaRelaciones.js con animación
+   ========================================================= */
+
+body.vista-relaciones .personaje {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+body.vista-relaciones .barra-lista {
+    width: clamp(120px, 13vw, 180px);
+    height: 16px;
+    margin-top: 8px;
+    padding: 3px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+body.vista-relaciones .nivel-lista {
+    width: 0%;
+    height: 100%;
+    background-color: #cc4c78;
+    border-radius: 7px;
+    transition: width 1s ease-out;
+}
+
+body.vista-relaciones .porcentaje-lista {
+    margin: 4px 0 0;
+    font-family: "Jersey 10", serif;
+    font-size: 1.8rem;
+}
+
+/* la barra de la ficha sube desde 0 con animación */
+body.vista-personaje #nivel {
+    transition: height 1s ease-out;
+}
+
+/* colores según la relación: buena (>= 70) y mala (< 30) */
+body.vista-relaciones .nivel-lista.alta,
+body.vista-personaje #nivel.alta {
+    background-color: #e0405a;
+    box-shadow: 0 0 10px #e0405a;
+}
+
+body.vista-relaciones .nivel-lista.baja,
+body.vista-personaje #nivel.baja {
+    background-color: #5a6b7a;
+}
+
+/* Botones de la pantalla de borrar partida */
+#partidas form {
+    display: block;
+}
+
+#partidas form button,
+#partidas form input[type="submit"] {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 46px;
+    margin: 0 0 26px 0;
+    padding-left: 3px;
+    border: none;
+    border-radius: 12px;
+    background-color: #170f00;
+    color: #e8dcc4;
+    font-family: inherit;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+}
+
+#partidas form button:hover,
+#partidas form input[type="submit"]:hover {
+    background-color: #d48c15;
+    color: #4a2c00;
+    transition-duration: 1s;
+}
+
+
+/* ================= AVISOS DE RELACIÓN (♥ Metrika +10) ================= */
+#avisos-relacion {
+  position: absolute;
+  top: 85px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.aviso-relacion {
+  min-width: 210px;
+  background-color: #d48e18;
+  color: #442c02;
+  border: 4px solid #442c02;
+  border-radius: 14px;
+  padding: 6px 14px 10px;
+  font-family: "Jersey 10", sans-serif;
+  font-size: 26px;
+  opacity: 0;
+  /* entra desde la derecha, se queda y se desvanece */
+  animation: aviso-entrar 0.45s ease-out forwards,
+             aviso-salir 0.5s ease-in 5.5s forwards;
+}
+
+.aviso-relacion p {
+  margin: 0 0 4px;
+}
+
+.aviso-relacion.sube p {
+  animation: latido 0.6s ease-in-out 0.5s 2;
+}
+
+.aviso-relacion.baja {
+  background-color: #8a8a8a;
+}
+
+.aviso-relacion.baja p {
+  animation: temblor 0.4s ease-in-out 0.5s 2;
+}
+
+.barra-relacion {
+  width: 100%;
+  height: 12px;
+  background-color: #442c02;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.nivel-relacion {
+  height: 100%;
+  background-color: #e0405a;
+  transition: width 0.9s ease-in-out;
+}
+
+.aviso-relacion.baja .nivel-relacion {
+  background-color: #5a6b7a;
+}
+
+@keyframes aviso-entrar {
+  from { opacity: 0; transform: translateX(120%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes aviso-salir {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.15); }
+}
+
+@keyframes temblor {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-5px); }
+  75%      { transform: translateX(5px); }
+}
+
+@media (max-width: 768px) {
+  #avisos-relacion {
+    top: 70px;
+    right: 10px;
+  }
+
+  .aviso-relacion {
+    min-width: 160px;
+    font-size: 20px;
+  }
+}
+
+
+/* Ajuste de sprites: mostrar juntos todos los personajes presentes en el lugar. */
+body#ventana-juego .personaje.grupo {
+    top: auto;
+    bottom: 0;
+    left: 2%;
+    right: 2%;
+    width: 96%;
+    height: 76%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-evenly;
+    gap: 1%;
+    pointer-events: none;
+}
+
+body#ventana-juego .personaje.grupo img {
+    display: block;
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    max-width: 24%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    pointer-events: auto;
+}
+
+@media (max-width: 700px) {
+    body#ventana-juego .personaje.grupo {
+        height: 58%;
+        left: 1%;
+        right: 1%;
+        width: 98%;
+    }
+    body#ventana-juego .personaje.grupo img {
+        max-width: 25%;
     }
 }

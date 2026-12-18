@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RELACIONES</title>
-    <link rel="stylesheet" href="../../css/estilos.css">
+    <link rel="stylesheet" href="../css/estilos.css">
 </head>
 <body class="vista-relaciones">
     <header>
@@ -14,37 +14,47 @@
     <main>
         <section id="personajes">
             <article class="personaje" id="rajoy">
-                <a href="Rajoy.html">
-                    <img src="../../img/rajoy.png" alt="Rajoy">
+                <a href="index.php?controlador=CPersonajes&metodo=mostrarFicha&idPersonaje=1">
+                    <img src="../img/rajoy.png" alt="Rajoy">
                     Rajoy
                 </a>
+                <div class="barra-lista" data-id-personaje="1"><div class="nivel-lista"></div></div>
+                <p class="porcentaje-lista" data-id-personaje="1"></p>
             </article>
 
             <article class="personaje" id="barajas">
-                <a href="Barajas.html">
-                    <img src="../../img/barajas.png" alt="Barajas">
+                <a href="index.php?controlador=CPersonajes&metodo=mostrarFicha&idPersonaje=3">
+                    <img src="../img/barajas.png" alt="Barajas">
                     Barajas
                 </a>
+                <div class="barra-lista" data-id-personaje="3"><div class="nivel-lista"></div></div>
+                <p class="porcentaje-lista" data-id-personaje="3"></p>
             </article>
 
             <article class="personaje" id="metrika">
-                <a href="Metrika.html">
-                    <img src="../../img/metrika.png" alt="Metrika">
+                <a href="index.php?controlador=CPersonajes&metodo=mostrarFicha&idPersonaje=2">
+                    <img src="../img/metrika.png" alt="Metrika">
                     Metrika
                 </a>
+                <div class="barra-lista" data-id-personaje="2"><div class="nivel-lista"></div></div>
+                <p class="porcentaje-lista" data-id-personaje="2"></p>
             </article>
 
             <article class="personaje" id="ester">
-                <a href="Ester.html">
-                    <img src="../../img/ester_exposito.png" alt="Ester Expósito">
+                <a href="index.php?controlador=CPersonajes&metodo=mostrarFicha&idPersonaje=4">
+                    <img src="../img/ester_exposito.png" alt="Ester Expósito">
                     Ester Expósito
                 </a>
+                <div class="barra-lista" data-id-personaje="4"><div class="nivel-lista"></div></div>
+                <p class="porcentaje-lista" data-id-personaje="4"></p>
             </article>
 
             <div id="volver">
-                <a href="index.html">Volver</a>
+                <a id="enlace-volver" href="index.php?controlador=CPartidas&metodo=mostrarVentanaJuego">Volver</a>
             </div>
         </section>
     </main>
+
+    <script type="module" src="../js/app.js"></script>
 </body>
 </html>

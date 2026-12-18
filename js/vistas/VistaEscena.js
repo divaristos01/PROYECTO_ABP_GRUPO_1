@@ -1,5 +1,5 @@
-// Ruta de las imágenes, relativa a la página (php/vistas/ventanaJuego.html)
-const RUTA_IMG = "../../img/";
+// Ruta de las imágenes, relativa a la página (php/index.php, que incluye vistas/ventanaJuego.php)
+const RUTA_IMG = "../img/";
 
 export class VistaEscena {
     controlador;
@@ -25,10 +25,16 @@ export class VistaEscena {
                 this.avanzarTiempo("dia");
             });
 
-        // clic en un personaje: empieza su diálogo
-        document.querySelector(".personaje").addEventListener("click", evento => {
-            const sprite = evento.target.closest("[data-id-personaje]");
-            if (sprite) this.visualizarDialogos(sprite.dataset.idPersonaje);
+        // Cualquier personaje visible puede iniciar su propio diálogo.
+        // No consumimos automáticamente el diálogo anterior al pulsar otro:
+        // así se puede cambiar de interlocutor sin avanzar el tiempo por error.
+        const contenedorPersonajes = document.querySelector(".personaje");
+        contenedorPersonajes.addEventListener("click", evento => {
+            const sprite = evento.target.closest("img[data-id-personaje]");
+            if (!sprite || !contenedorPersonajes.contains(sprite)) return;
+            evento.preventDefault();
+            evento.stopPropagation();
+            this.visualizarDialogos(sprite.dataset.idPersonaje);
         });
 
         // clic en una opción: toma la decisión
@@ -73,7 +79,11 @@ export class VistaEscena {
         document.querySelector(".personaje").replaceChildren();
         this.dialogoActual = null;
         this.mostrarOpciones([]);
-        this.mostrarMensaje("Han pasado los siete días en la isla...");
+
+        // Nombre y texto de cierre según el final al que se ha llegado
+        let final = this.controlador.obtenerFinal();
+        document.getElementById("reloj").textContent = final.nombre;
+        this.mostrarMensaje(final.texto);
         document.getElementById("btnTramo").disabled = true;
         document.getElementById("btnDia").style.pointerEvents = "none";
     }
@@ -83,16 +93,28 @@ export class VistaEscena {
         const { lugar, personajes } = this.controlador.obtenerEscenaActual();
 
         // NUEVA LÍNEA: Cambia el fondo según la imagen del lugar
-        this.escena.style.backgroundImage = `url("../../img/${lugar.imagen}")`;
+        this.escena.style.backgroundImage = `url("${RUTA_IMG}${lugar.imagen}")`;
 
         const sprites = personajes.map(p => {
             const img = document.createElement("img");
             img.src = RUTA_IMG + p.sprite;
             img.alt = p.nombre;
             img.dataset.idPersonaje = p.idPersonaje;
+            img.tabIndex = 0;
+            img.setAttribute("role", "button");
+            img.setAttribute("aria-label", `Hablar con ${p.nombre}`);
+            img.addEventListener("keydown", evento => {
+                if (evento.key === "Enter" || evento.key === " ") {
+                    evento.preventDefault();
+                    this.visualizarDialogos(img.dataset.idPersonaje);
+                }
+            });
             return img;
         });
-        document.querySelector(".personaje").replaceChildren(...sprites);
+        const contenedor = document.querySelector(".personaje");
+        contenedor.replaceChildren(...sprites);
+        // varios personajes a la vez: se hacen más pequeños para que quepan
+        contenedor.classList.toggle("grupo", sprites.length > 1);
 
         this.dialogoActual = null;
         this.mostrarMensaje("");
@@ -115,22 +137,69 @@ export class VistaEscena {
             num_dialogo: dialogo.num_dialogo,
             sinOpciones: dialogo.opciones.length === 0
         };
-        this.mostrarMensaje(dialogo.mensaje);
+        let texto = dialogo.mensaje;
+        if (dialogo.opciones.length === 0) {
+            texto += "  ▶ (clic para continuar)";
+        }
+        this.mostrarMensaje(texto);
         this.mostrarOpciones(dialogo.opciones);
     }
 
-    // Registra la opción elegida. Si eligió una opción pasa un tramo y se repinta
-    // la escena; si solo continúa el mensaje, sigue el diálogo del mismo personaje
+    // Registra la opción elegida (o el mensaje leído, si no tenía opciones)
+    // y vuelve a pintar la escena con el siguiente personaje
     tomarDecisiones(numOpcion) {
         if (!this.dialogoActual) return;
-        const { idPersonaje, num_dialogo } = this.dialogoActual;
-        this.controlador.registrarDecision(idPersonaje, num_dialogo, numOpcion);
 
-        if (numOpcion) {
-            this.visualizarTiempo();
-        } else {
-            this.visualizarDialogos(idPersonaje);
+        // Bloquear inmediatamente el diálogo actual para evitar que un doble clic
+        // registre dos veces la opción (especialmente al pulsar las opciones de Metrika).
+        const { idPersonaje, num_dialogo, sinOpciones } = this.dialogoActual;
+        if (sinOpciones && numOpcion !== null) return;
+        if (!sinOpciones && (numOpcion === null || numOpcion === undefined)) return;
+
+        this.dialogoActual = null;
+        const cambios = this.controlador.registrarDecision(idPersonaje, num_dialogo, numOpcion);
+        this.mostrarCambiosRelacion(cambios);
+
+        // Repintar después de que el modelo haya guardado la decisión y la rama.
+        this.visualizarTiempo();
+    }
+
+    // Avisos animados arriba a la derecha: "♥ Metrika +10" con una barra que
+    // se llena (o se vacía) hasta la relación nueva. Desaparecen solos
+    mostrarCambiosRelacion(cambios) {
+        if (!cambios || cambios.length === 0) return;
+
+        let contenedor = document.getElementById("avisos-relacion");
+        if (!contenedor) {
+            contenedor = document.createElement("div");
+            contenedor.id = "avisos-relacion";
+            this.escena.appendChild(contenedor);
         }
+
+        cambios.forEach((cambio, i) => {
+            let sube = cambio.valor > 0;
+
+            let aviso = document.createElement("div");
+            aviso.className = "aviso-relacion " + (sube ? "sube" : "baja");
+            aviso.style.animationDelay = (i * 0.15) + "s";
+
+            let texto = document.createElement("p");
+            texto.textContent = `${sube ? "♥" : "💔"} ${cambio.nombre} ${sube ? "+" : ""}${cambio.valor}`;
+
+            let barra = document.createElement("div");
+            barra.className = "barra-relacion";
+            let nivel = document.createElement("div");
+            nivel.className = "nivel-relacion";
+            // empieza en el valor anterior y se anima hasta el nuevo
+            nivel.style.width = Math.min(100, Math.max(0, cambio.relacion - cambio.valor)) + "%";
+            barra.appendChild(nivel);
+
+            aviso.append(texto, barra);
+            contenedor.appendChild(aviso);
+
+            setTimeout(() => { nivel.style.width = cambio.relacion + "%"; }, 400 + i * 150);
+            setTimeout(() => aviso.remove(), 6100 + i * 150);
+        });
     }
 
     // Cuadro de texto inferior (.descripcion); se oculta si no hay texto

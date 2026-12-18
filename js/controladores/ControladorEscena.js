@@ -1,20 +1,48 @@
+// Ruta de la ventana de juego. Todo pasa por php/index.php
+const RUTA_JUEGO = "index.php?controlador=CPartidas&metodo=mostrarVentanaJuego";
+
 export class ControladorEscena {
     constructor(modelo, vista) {
         this.modelo = modelo;
         this.vista = vista; // Inicialmente puede ser null o venir del app.js
 
-        // Obtenemos el id de la partida de la URL (ventanaJuego.html?idPartida=1)
+        // Obtenemos de la URL si es una partida nueva
+        // (index.php?controlador=CPartidas&metodo=mostrarVentanaJuego&nueva=1)
+        // o el id de la partida a cargar (...&metodo=mostrarVentanaJuego&idPartida=1)
         let urlParams = new URLSearchParams(window.location.search);
-        this.idPartida = urlParams.get('idPartida') ?? 1;
+        this.nueva = urlParams.get('nueva') == 1;
+        // cargar=1: viene de la lista de partidas, hay que leerla de la base de datos
+        this.cargar = urlParams.get('cargar') == 1;
+        this.idPartida = this.nueva ? 0 : (urlParams.get('idPartida') ?? 1);
+    }
+
+    async guardarPartida() {
+        try {
+            this.idPartida = await this.modelo.guardarPartida(this.idPartida);
+            this.nueva = false;
+            history.replaceState(null, "", `${RUTA_JUEGO}&idPartida=${this.idPartida}`);
+            return true;
+        } catch (error) {
+            console.error("No se pudo guardar la partida:", error);
+            return false;
+        }
     }
 
     async obtenerDatos() {
         try {
             console.log(`Controlador: Solicitando datos para la Partida ${this.idPartida}`);
 
-            let datos = await this.modelo.sacarDatos();
-            if (datos && datos.success) { // Verificamos success del PHP
+            let datos = await this.modelo.sacarDatos(this.nueva || this.cargar, this.nueva);
+            if (datos) {
                 console.log('Controlador: Datos recibidos correctamente', datos);
+
+                if (this.nueva) {
+                    // Si se recarga la página, que siga en esta partida y no cree otra
+                    history.replaceState(null, "", `${RUTA_JUEGO}&idPartida=0`);
+                } else if (this.cargar) {
+                    // Si se recarga la página, que no se pierda lo jugado desde que se cargó
+                    history.replaceState(null, "", `${RUTA_JUEGO}&idPartida=${this.idPartida}`);
+                }
 
                 if (this.vista) {
                     this.vista.visualizarDatos();
@@ -22,7 +50,7 @@ export class ControladorEscena {
                     console.error("Controlador: La vista no está asignada todavía.");
                 }
             } else {
-                console.error("Controlador: PHP devolvió success: false o datos vacíos");
+                console.error("Controlador: no se han recibido datos");
             }
         } catch (error) {
             console.error("Controlador Error:", error);
@@ -48,16 +76,33 @@ export class ControladorEscena {
         };
     }
 
+    obtenerFinal() {
+        return this.modelo.obtenerFinal(this.idPartida);
+    }
+
     obtenerDialogo(idPersonaje) {
         return this.modelo.obtenerDialogoSiguiente(this.idPartida, idPersonaje);
     }
 
     registrarDecision(idPersonaje, numDialogo, idOpciones) {
-        this.modelo.registrarDecision(this.idPartida, idPersonaje, numDialogo, idOpciones);
+        const decisionesAntes = this.modelo.datos.Decisiones?.length ?? 0;
+        let cambios = this.modelo.registrarDecision(
+            this.idPartida, idPersonaje, numDialogo, idOpciones
+        );
+        const registrada = (this.modelo.datos.Decisiones?.length ?? 0) > decisionesAntes;
 
-        // Elegir una opción gasta un tramo
-        if (idOpciones) {
+        // Una opción válida consume UN TRAMO, nunca un día completo.
+        // avanzarTramo() ya se encarga de pasar de noche a la mañana siguiente
+        // cuando corresponda, y también actualiza las ubicaciones según rutina.json.
+        if (registrada && idOpciones !== null && idOpciones !== undefined) {
             this.pasarTramo();
         }
+
+        // Comprobar el final después de registrar la decisión y avanzar el tramo.
+        if (registrada && this.modelo.historiaTerminada(this.idPartida)) {
+            this.modelo.actualizarPartida(this.idPartida, { terminada: true });
+        }
+
+        return cambios;
     }
 }

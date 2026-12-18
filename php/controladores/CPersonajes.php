@@ -17,6 +17,14 @@
             return $objMPer->error;
         }
 
+        public function mostrarRelaciones(){
+            $this->vista="vistas/relaciones.html";
+        }
+
+        public function mostrarFicha(){
+            $this->vista="vistas/fichaPersonaje.html";
+        }
+
         public function modificarPers(){
             $objMPer=new Personajes;
 
@@ -29,19 +37,6 @@
                 return $objMPer->error;
             }
             return "EL PERSONAJE SE HA MODIFICADO CORRECTAMENTE";
-        }
-
-        public function mostrarModificacionPersonaje(){
-            $objMPer=new Personajes;
-
-            $datos=$objMPer->mostrarInfo($_GET["idPers"]);
-
-            if($objMPer->mostrarInfo($_GET["idPers"])){
-                $this->vista="vistas/vistaModPers.php";
-                return $datos;
-            }
-            $this->vista="vistas/mensaje.php";
-            return $objMPer->error;
         }
     }
 

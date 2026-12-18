@@ -50,20 +50,5 @@
             $datos=$objDialogo->obtenerRespuesta();
             return $datos;
         }
-
-        public function mostrarAltaDialogo(){
-            $this->vista="vistas/vistaAlta.html";
-        }
-
-        public function mostrarModificacionDialogo(){
-            $objDialogo=new Dialogos();
-            $datos=$objDialogo->mostrarInfoDialogos($_GET["numD"], $_GET["idPers"]);
-            if($datos==true){
-                $this->vista="vistas/vistaModDia.php";
-                return $datos;
-            }
-            $this->vista="vistas/mensaje.php";
-            return $objDialogo->error;
-        }
     }
 ?>
