@@ -12,9 +12,35 @@ export class ModeloEscena {
         this.datos = null;
     }
 
-    async sacarDatos(nueva) {
-        // Partida nueva: empezamos de cero, sin lo guardado en la sesión
-        if (nueva) {
+    // Envía la partida al servidor para guardarla en la base de datos
+    async guardarPartida(idPartida) {
+        const cuerpo = {
+            partida: this.obtenerPartida(idPartida),
+            personajes: this.datos.personajePartidaLugar.filter(p => p.idPartida == idPartida),
+            objetos: (this.datos.PartidaObjeto ?? []).filter(o => o.idPartida == idPartida)
+        };
+
+        const respuesta = await fetch("../index.php?controlador=CPartidas&metodo=guardarPartida", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(cuerpo)
+        });
+        const resultado = await respuesta.json();
+        if (!resultado.ok) throw new Error(resultado.error);
+
+        // Si era nueva (0), ponemos el id que ha generado la base de datos
+        for (const lista of [this.datos.Partida, this.datos.personajePartidaLugar,
+                             this.datos.PartidaObjeto ?? [], this.datos.Decisiones]) {
+            lista.filter(f => f.idPartida == idPartida)
+                 .forEach(f => f.idPartida = resultado.idPartida);
+        }
+        this.guardar();
+        return resultado.idPartida;
+    }
+
+    async sacarDatos(limpiarSesion, nueva) {
+        // Partida nueva o cargada de la lista: no usamos lo guardado en la sesión
+        if (limpiarSesion) {
             sessionStorage.removeItem(CLAVE);
         }
 
@@ -51,6 +77,13 @@ export class ModeloEscena {
                 throw new Error(`Error HTTP: ${respuestaFinales.status}`);
             }
             datos.Finales = await respuestaFinales.json();
+
+            // Cuánto sube o baja la relación con cada personaje según la opción elegida
+            let respuestaRelaciones = await fetch("../../js/datos/relaciones.json");
+            if (!respuestaRelaciones.ok) {
+                throw new Error(`Error HTTP: ${respuestaRelaciones.status}`);
+            }
+            datos.Relaciones = await respuestaRelaciones.json();
 
             // Partida nueva: se crea solo en memoria con los valores por defecto
             // (idPartida 0 = todavía no está guardada en la base de datos)
@@ -275,7 +308,47 @@ export class ModeloEscena {
             }
         }
 
-        // 3. Guardamos todo en la sesión
+        // 3. Cambiamos la relación con los personajes que afecta esta opción
+        let cambios = [];
+        if (idOpciones) {
+            cambios = this.cambiarRelaciones(idPartida, idPersonaje, numDialogo, idOpciones);
+        }
+
+        // 4. Guardamos todo en la sesión
         this.guardar();
+
+        return cambios;
+    }
+
+    // Suma a la relación de cada personaje lo que indica relaciones.json para
+    // la opción elegida, sin bajar de 0 ni pasar de 100.
+    // Devuelve los cambios hechos para que la vista pueda enseñarlos
+    cambiarRelaciones(idPartida, idPersonaje, numDialogo, idOpciones) {
+        let relacion = (this.datos.Relaciones ?? []).find(
+            r => r.idPersonaje == idPersonaje &&
+                 r.num_dialogo == numDialogo &&
+                 r.idOpciones == idOpciones
+        );
+        if (!relacion) return [];
+
+        let hechos = [];
+        relacion.cambios.forEach(cambio => {
+            let estado = this.datos.personajePartidaLugar.find(
+                p => p.idPartida == idPartida && p.idPersonaje == cambio.idPersonaje
+            );
+            if (!estado) return;
+
+            let nuevo = Math.min(100, Math.max(0, Number(estado.relacion) + cambio.valor));
+            estado.relacion = nuevo;
+
+            let personaje = this.datos.Personaje.find(p => p.idPersonaje == cambio.idPersonaje);
+            hechos.push({
+                idPersonaje: cambio.idPersonaje,
+                nombre: personaje ? personaje.nombre : "",
+                valor: cambio.valor,
+                relacion: nuevo
+            });
+        });
+        return hechos;
     }
 }

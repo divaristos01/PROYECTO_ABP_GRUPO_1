@@ -1,0 +1,6 @@
+[
+  { "idPersonaje": 1, "gustos": ["Coco", "Bengala", "Caña de pescar"] },
+  { "idPersonaje": 2, "gustos": ["Palo", "Brújula", "Joyas"] },
+  { "idPersonaje": 3, "gustos": ["Hacha", "Cigarros", "Cerveza"] },
+  { "idPersonaje": 4, "gustos": ["Flor", "Espejo de bolsillo", "Catalejo"] }
+]

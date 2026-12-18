@@ -16,6 +16,20 @@
             return $datos;
         }
 
+        public function visualizarBorrarPartidas(){
+            $datos = $this->modelo->visualizarCargarPartidas();
+            $this->vista = "vistas/borrarPartida.php";
+            return $datos;
+        }
+
+        public function borrarPartida(){
+            // Solo se borra si la partida es del usuario que ha iniciado sesión
+            if(isset($_POST["idPartida"])){
+                $this->modelo->borrarPartida($_POST["idPartida"], $_SESSION["usuario"]);
+            }
+            return $this->visualizarBorrarPartidas(); // vuelve a la lista actualizada
+        }
+
         public function iniciarSesion(){
             $usuario = $_POST['usuario'];
             $contrasena = $_POST['contrasena'];
@@ -49,6 +63,23 @@
         public function cerrarSesion(){
             session_destroy();
             $this->vista = "vistas/login.html";
+        }
+
+        public function guardarPartida(){
+            header('Content-Type: application/json');
+            $datos = json_decode(file_get_contents('php://input'), true);
+
+            if(!isset($_SESSION['usuario'])){
+                echo json_encode(["ok" => false, "error" => "Debes iniciar sesión."]);
+            }elseif(!isset($datos['partida'], $datos['personajes'], $datos['objetos'])){
+                echo json_encode(["ok" => false, "error" => "Datos incompletos."]);
+            }else{
+                $id = $this->modelo->guardarPartida($datos, $_SESSION['usuario']);
+                echo json_encode($id
+                    ? ["ok" => true, "idPartida" => $id]
+                    : ["ok" => false, "error" => $this->modelo->error]);
+            }
+            exit; // para que index.php no añada HTML al JSON
         }
 
         public function registrar() {

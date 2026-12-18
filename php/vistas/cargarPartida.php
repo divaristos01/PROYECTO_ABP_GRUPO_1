@@ -46,7 +46,7 @@
                     }
 
                     echo "<a href='vistas/ventanaJuego.html?idPartida=" .
-                        $fila["idPartida"] . "'>"
+                        $fila["idPartida"] . "&cargar=1'>"
                         . " DÍA " .
                         $fila["diaSemana"] . " - " .
                         $tramo . " - " .

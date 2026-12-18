@@ -17,6 +17,14 @@
             return $objMPer->error;
         }
 
+        public function mostrarRelaciones(){
+            $this->vista="vistas/relaciones.html";
+        }
+
+        public function mostrarFicha(){
+            $this->vista="vistas/fichaPersonaje.html";
+        }
+
         public function modificarPers(){
             $objMPer=new Personajes;
 

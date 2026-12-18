@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personaje</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="vista-personaje">
+    <header>
+        <h1 id="nombre"></h1>
+    </header>
+    <main>
+        <section id="ficha">
+            <aside id="gustos">
+                <h2>Le gusta:</h2>
+                <ul id="lista-gustos"></ul>
+            </aside>
+
+            <article id="retrato">
+                <img id="imagen" src="" alt="">
+            </article>
+
+            <h2 id="titulo-relacion">Relación</h2>
+
+            <div id="relacion">
+                <div id="barra">
+                    <div id="nivel"></div>
+                </div>
+                <p id="porcentaje">0%</p>
+            </div>
+        </section>
+
+        <div id="volver">
+            <a id="enlace-volver" href="index.php?controlador=CPersonajes&metodo=mostrarRelaciones">Volver</a>
+        </div>
+    </main>
+
+    <script type="module" src="../js/app.js"></script>
+</body>
+</html>

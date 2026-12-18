@@ -18,6 +18,7 @@
             <a href="">Mapa</a>
             <a href="">Misiones</a>
             <a href="#" id="btnDia">Mañana</a>
+            <a href="#" id="btnGuardar">Guardar</a>
             <a href="../index.php?controlador=CPartidas&metodo=visualizarCargarPartidas">Partida</a>
         </nav>
     </header>
@@ -62,7 +63,7 @@
                 Inventario
             </button>
 
-            <button onclick="location.href='relaciones.html'">
+            <button onclick="location.href='../index.php?controlador=CPersonajes&metodo=mostrarRelaciones&' + location.search.slice(1)">
                 Relaciones
             </button>
 

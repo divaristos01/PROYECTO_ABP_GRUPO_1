@@ -105,7 +105,7 @@ main {
 header nav {
   /* grid de 4 columnas iguales para los botones del menu */
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   width: 100%;
   height: 100%;
 }
@@ -321,5 +321,99 @@ header nav a:hover {
 
   .tiempo button {
     font-size: 15px;
+  }
+}
+
+/* ================= AVISOS DE RELACIÓN (♥ Metrika +10) ================= */
+#avisos-relacion {
+  position: absolute;
+  top: 85px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.aviso-relacion {
+  min-width: 210px;
+  background-color: #d48e18;
+  color: #442c02;
+  border: 4px solid #442c02;
+  border-radius: 14px;
+  padding: 6px 14px 10px;
+  font-family: "Jersey 10", sans-serif;
+  font-size: 26px;
+  opacity: 0;
+  /* entra desde la derecha, se queda y se desvanece */
+  animation: aviso-entrar 0.45s ease-out forwards,
+             aviso-salir 0.5s ease-in 5.5s forwards;
+}
+
+.aviso-relacion p {
+  margin: 0 0 4px;
+}
+
+.aviso-relacion.sube p {
+  animation: latido 0.6s ease-in-out 0.5s 2;
+}
+
+.aviso-relacion.baja {
+  background-color: #8a8a8a;
+}
+
+.aviso-relacion.baja p {
+  animation: temblor 0.4s ease-in-out 0.5s 2;
+}
+
+.barra-relacion {
+  width: 100%;
+  height: 12px;
+  background-color: #442c02;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.nivel-relacion {
+  height: 100%;
+  background-color: #e0405a;
+  transition: width 0.9s ease-in-out;
+}
+
+.aviso-relacion.baja .nivel-relacion {
+  background-color: #5a6b7a;
+}
+
+@keyframes aviso-entrar {
+  from { opacity: 0; transform: translateX(120%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes aviso-salir {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.15); }
+}
+
+@keyframes temblor {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-5px); }
+  75%      { transform: translateX(5px); }
+}
+
+@media (max-width: 768px) {
+  #avisos-relacion {
+    top: 70px;
+    right: 10px;
+  }
+
+  .aviso-relacion {
+    min-width: 160px;
+    font-size: 20px;
   }
 }

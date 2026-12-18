@@ -139,10 +139,49 @@ export class VistaEscena {
     tomarDecisiones(numOpcion) {
         if (!this.dialogoActual) return;
         const { idPersonaje, num_dialogo } = this.dialogoActual;
-        this.controlador.registrarDecision(idPersonaje, num_dialogo, numOpcion);
+        let cambios = this.controlador.registrarDecision(idPersonaje, num_dialogo, numOpcion);
+        this.mostrarCambiosRelacion(cambios);
 
         // Pinta la escena (o la pantalla de fin si la historia ha terminado)
         this.visualizarTiempo();
+    }
+
+    // Avisos animados arriba a la derecha: "♥ Metrika +10" con una barra que
+    // se llena (o se vacía) hasta la relación nueva. Desaparecen solos
+    mostrarCambiosRelacion(cambios) {
+        if (!cambios || cambios.length === 0) return;
+
+        let contenedor = document.getElementById("avisos-relacion");
+        if (!contenedor) {
+            contenedor = document.createElement("div");
+            contenedor.id = "avisos-relacion";
+            this.escena.appendChild(contenedor);
+        }
+
+        cambios.forEach((cambio, i) => {
+            let sube = cambio.valor > 0;
+
+            let aviso = document.createElement("div");
+            aviso.className = "aviso-relacion " + (sube ? "sube" : "baja");
+            aviso.style.animationDelay = (i * 0.15) + "s";
+
+            let texto = document.createElement("p");
+            texto.textContent = `${sube ? "♥" : "💔"} ${cambio.nombre} ${sube ? "+" : ""}${cambio.valor}`;
+
+            let barra = document.createElement("div");
+            barra.className = "barra-relacion";
+            let nivel = document.createElement("div");
+            nivel.className = "nivel-relacion";
+            // empieza en el valor anterior y se anima hasta el nuevo
+            nivel.style.width = Math.min(100, Math.max(0, cambio.relacion - cambio.valor)) + "%";
+            barra.appendChild(nivel);
+
+            aviso.append(texto, barra);
+            contenedor.appendChild(aviso);
+
+            setTimeout(() => { nivel.style.width = cambio.relacion + "%"; }, 400 + i * 150);
+            setTimeout(() => aviso.remove(), 6100 + i * 150);
+        });
     }
 
     // Cuadro de texto inferior (.descripcion); se oculta si no hay texto
