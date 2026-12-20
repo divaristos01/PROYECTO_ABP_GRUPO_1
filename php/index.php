@@ -1,5 +1,4 @@
 <?php
-
     session_start();
     $controlador = $_GET["controlador"] ?? "CPartidas";
     $metodo      = $_GET["metodo"] ?? "mostrarLogin";

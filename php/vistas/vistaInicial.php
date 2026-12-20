@@ -13,9 +13,13 @@
 
     <div class="admin-container">
         <aside class="admin-sidebar">
-            <a href="index.php?controlador=CPersonajes&metodo=mostrarInfoPersonaje">PERSONAJES</a>
-            <a href="index.php?controlador=CDialogos&metodo=mostrarInfoDialogos" class="active">MENU DIALOGOS</a>
-            <a href="vistas/vistaAlta.html">ALTA DIALOGOS</a>
+            <a href="./index.php?controlador=CPersonajes&metodo=mostrarInfoPersonaje" class="active">PERSONAJES</a>
+            <a href="./index.php?controlador=CDialogos&metodo=mostrarInfoDialogos">MENU DIALOGOS</a>
+            <a href="./index.php?controlador=CDialogos&metodo=mostrarAltaDialogo">ALTA DIALOGOS</a>
+            <a href="./index.php?controlador=CObjetos&metodo=mostrarInfoObjetos">OBJETOS</a>
+            <a href="./index.php?controlador=CObjetos&metodo=mostrarAltaObjeto">ALTA OBJETOS</a>
+            <a href="./index.php?controlador=CLugares&metodo=mostrarInfoLugares">LUGARES</a>
+            <a href="./index.php?controlador=CLugares&metodo=mostrarAltaLugar">ALTA LUGARES</a>
         </aside>
 
         <main class="admin-content">
@@ -32,7 +36,7 @@
                             echo "<td>" . $fila['idPersonaje'] . "</td>";
                             echo "<td>" . $fila['nombre'] . "</td>";
                             echo '<td><img src="../img/' . $fila['sprite'] . '" alt="imagen"></td>';
-                            echo '<td><a href="vistas/vistaModPers.php?idPers='.$fila['idPersonaje'].'">MODIFICAR</a></td>';
+                            echo '<td><a href="index.php?controlador=CPersonajes&metodo=mostrarModificacionPersonaje&idPers=' . $fila['idPersonaje'] . '">MODIFICAR</a></td>';
                         echo "</tr>";
                     }
                 ?>

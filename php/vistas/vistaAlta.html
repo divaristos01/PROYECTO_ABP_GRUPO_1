@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ALTA</title>
-    <link rel="stylesheet" href="../../css/estilos.css">
+    <title>Alta de diálogo - Seven Days</title>
     <link rel="stylesheet" href="../css/estilos.css">
 </head>
 <body id="alta">
@@ -15,19 +14,26 @@
     <div id="contenedor-admin">
 
         <aside id="menu-admin">
-            <a href="../index.php?controlador=CPersonajes&metodo=mostrarInfoPersonaje">PERSONAJES</a>
-            <a href="../index.php?controlador=CDialogos&metodo=mostrarInfoDialogos" id="activo">DIÁLOGOS</a>
+            <a href="./index.php?controlador=CPersonajes&metodo=mostrarInfoPersonaje">PERSONAJES</a>
+            <a href="./index.php?controlador=CDialogos&metodo=mostrarInfoDialogos">MENU DIALOGOS</a>
+            <a href="./index.php?controlador=CDialogos&metodo=mostrarAltaDialogo" id="activo">ALTA DIALOGOS</a>
+            <a href="./index.php?controlador=CObjetos&metodo=mostrarInfoObjetos">OBJETOS</a>
+            <a href="./index.php?controlador=CObjetos&metodo=mostrarAltaObjeto">ALTA OBJETOS</a>
+            <a href="./index.php?controlador=CLugares&metodo=mostrarInfoLugares">LUGARES</a>
+            <a href="./index.php?controlador=CLugares&metodo=mostrarAltaLugar">ALTA LUGARES</a>
         </aside>
 
         <main id="contenido-admin">
 
-            <h1>NUEVO DIÁLOGO</h1>
+            <h2>NUEVO DIÁLOGO</h2>
 
-            <form id="form-alta-dialogo" action="../index.php?controlador=CDialogos&metodo=insertarDialogo" method="post">
+            <form id="form-alta-dialogo"
+                  action="./index.php?controlador=CDialogos&metodo=insertarDialogo"
+                  method="POST">
 
-                <input type="text" name="personaje" placeholder="idPersonaje">
+                <input type="text" name="personaje" placeholder="idPersonaje" required>
 
-                <input type="text" name="mensaje" placeholder="mensaje">
+                <input type="text" name="mensaje" placeholder="Mensaje" required>
 
                 <input type="submit" value="Enviar">
 
@@ -35,7 +41,7 @@
 
         </main>
 
-        <a href="../index.php?controlador=CDialogos&metodo=mostrarInfoDialogos" id="volver-admin">VOLVER</a>
+        <a href="./index.php?controlador=CDialogos&metodo=mostrarInfoDialogos" id="volver-admin">VOLVER</a>
 
     </div>
 

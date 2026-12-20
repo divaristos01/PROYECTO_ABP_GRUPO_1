@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALTA LUGAR</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="admin-page">
+    <h1>ALTA DE LUGAR</h1>
+
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <a href="./index.php?controlador=CPersonajes&metodo=mostrarInfoPersonaje">PERSONAJES</a>
+            <a href="./index.php?controlador=CDialogos&metodo=mostrarInfoDialogos">MENU DIALOGOS</a>
+            <a href="./index.php?controlador=CDialogos&metodo=mostrarAltaDialogo">ALTA DIALOGOS</a>
+            <a href="./index.php?controlador=CObjetos&metodo=mostrarInfoObjetos">OBJETOS</a>
+            <a href="./index.php?controlador=CObjetos&metodo=mostrarAltaObjeto">ALTA OBJETOS</a>
+            <a href="./index.php?controlador=CLugares&metodo=mostrarInfoLugares">LUGARES</a>
+            <a href="./index.php?controlador=CLugares&metodo=mostrarAltaLugar" class="active">ALTA LUGARES</a>
+        </aside>
+
+        <main class="admin-content">
+            <h1>NUEVO LUGAR</h1>
+            <form action="./index.php?controlador=CLugares&metodo=insertarLugar" method="POST" enctype="multipart/form-data">
+                <input type="text" name="nombre" placeholder="nombre" maxlength="50" required>
+                <label>Imágenes (PNG, JPG o WEBP, máx. 2 MB cada una; la primera quedará activa)</label>
+                <input type="file" name="imagenes[]" accept="image/png,image/jpeg,image/webp" multiple required>
+                <input type="submit" value="Enviar">
+            </form>
+        </main>
+
+        <a href="./index.php?controlador=CLugares&metodo=mostrarInfoLugares" class="btn-volver">VOLVER</a>
+    </div>
+</body>
+</html>

@@ -5,14 +5,6 @@
     class Partidas extends Conexion{
         public $error="";
 
-        public function visualizarGuardarPartidas(){
-
-        }
-
-        public function guardarPartidas(){
-
-        }
-
         public function visualizarCargarPartidas(){
             $sql = "SELECT p.*
                     FROM Partida p
@@ -63,34 +55,9 @@
                 return false;
             }
         }
-        
-        public function borrarPartida($idPartida, $jugador){
-            $sql="DELETE FROM Partida
-                  WHERE idPartida=?
-                  AND idUsuario=(SELECT idUsuario FROM Usuarios WHERE jugador=?)";
-
-            try{
-                $consulta = $this->conexion->prepare($sql);
-                $consulta->bind_param("is", $idPartida, $jugador);
-                $consulta->execute();
-                $borradas = $consulta->affected_rows;
-                $consulta->close();
-
-                if($borradas == 0){
-                    $this->error="No se ha encontrado la partida.";
-                    return false;
-                }
-
-                return true;
-
-            }catch(mysqli_sql_exception $e){
-                $this->error="Error al borrar la partida: " . $e->getMessage();
-                return false;
-            }
-        }
 
         public function iniciarSesion($usuario, $contrasena) {
-            $sql = "SELECT * FROM Usuarios WHERE jugador = ?";
+            $sql = "SELECT * FROM Usuarios WHERE jugador = ? and esAdmin=1";
 
             try{
                 $consulta = $this->conexion->prepare($sql);
@@ -118,7 +85,7 @@
         }
 
         public function registrarUsuario($usuario, $contrasena) {
-            $sql = "INSERT INTO Usuarios (jugador, password) VALUES (?, ?)";
+            $sql = "INSERT INTO Usuarios (jugador, password, esAdmin) VALUES (?, ?, 1)";
 
             try{
                 $contrasena = password_hash($contrasena, PASSWORD_DEFAULT);
@@ -146,14 +113,5 @@
                 return false;
             }
         }
-        
-        public function eliminarUsuario($usuario) {
-            $sql = "DELETE FROM Usuarios WHERE jugador = ?";
-            $consulta = $this->conexion->prepare($sql);
-            $consulta->bind_param("s", $usuario);
-            $consulta->execute();
-            $consulta->close();
-            return;
-        }
-}
+    }
 ?>

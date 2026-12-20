@@ -13,9 +13,13 @@
 
     <div class="admin-container">
         <aside class="admin-sidebar">
-            <a href="index.php?controlador=CPersonajes&metodo=mostrarInfoPersonaje">PERSONAJES</a>
-            <a href="index.php?controlador=CDialogos&metodo=mostrarInfoDialogos" class="active">MENU DIALOGOS</a>
-            <a href="vistas/vistaAlta.html">ALTA DIALOGOS</a>
+            <a href="./index.php?controlador=CPersonajes&metodo=mostrarInfoPersonaje">PERSONAJES</a>
+            <a href="./index.php?controlador=CDialogos&metodo=mostrarInfoDialogos" class="active">MENU DIALOGOS</a>
+            <a href="./index.php?controlador=CDialogos&metodo=mostrarAltaDialogo">ALTA DIALOGOS</a>
+            <a href="./index.php?controlador=CObjetos&metodo=mostrarInfoObjetos">OBJETOS</a>
+            <a href="./index.php?controlador=CObjetos&metodo=mostrarAltaObjeto">ALTA OBJETOS</a>
+            <a href="./index.php?controlador=CLugares&metodo=mostrarInfoLugares">LUGARES</a>
+            <a href="./index.php?controlador=CLugares&metodo=mostrarAltaLugar">ALTA LUGARES</a>
         </aside>
 
         <main class="admin-content">
@@ -32,7 +36,7 @@
                             echo "<td>" . $fila['idPersonaje'] . "</td>";
                             echo "<td>" . $fila['num_dialogo'] . "</td>";
                             echo "<td>" . $fila['mensaje'] . "</td>";
-                            echo '<td><a href="vistas/vistaModDia.php?numD=' . $fila['num_dialogo'] . '&idPers=' . $fila['idPersonaje'] . '">MODIFICAR</a></td>';
+                            echo '<td><a href="index.php?controlador=CDialogos&metodo=mostrarModificacionDialogo&numD=' . $fila['num_dialogo'] . '&idPers=' . $fila['idPersonaje'] . '">MODIFICAR</a></td>';
                             echo '<td><a href="index.php?controlador=CDialogos&metodo=eliminarDialogo&numD=' . $fila['num_dialogo'] . '&idPers=' . $fila['idPersonaje'] . '">ELIMINAR</a></td>';
                         echo "</tr>";
                     }
@@ -40,7 +44,7 @@
             </table>
         </main>
 
-        <a href="index.php?controlador=CPersonajes&metodo=mostrarInfoPersonaje" class="btn-volver">VOLVER</a>
+        <a href="index.php?controlador=CPartidas&metodo=mostrarMenu" class="btn-volver">VOLVER</a>
     </div>
 </body>
 </html>

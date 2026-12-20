@@ -11,15 +11,23 @@
     <main class="contenedor">
 
         <h2>MENÚ PRINCIPAL</h2>
+        
+        <div class="menus">
+            <div class="menu">
+                <a href="index.php?controlador=CDialogos&metodo=mostrarInfoDialogos">GESTIONAR DIALOGOS</a>
+                <a href="index.php?controlador=CPersonajes&metodo=mostrarInfoPersonaje">GESTIONAR PERSONAJES</a>
+                <a href="index.php?controlador=CMisiones&metodo=mostrarMenuMisiones">GESTIONAR MISIONES</a>
+            </div>
 
-        <nav id="menu">
-            <a href="nuevaPartida.html">NUEVA PARTIDA</a>
-            <a href="index.php?controlador=CPartidas&metodo=visualizarCargarPartidas">CARGAR PARTIDA</a>
-            <a href="index.php?controlador=CPartidas&metodo=visualizarBorrarPartidas">BORRAR PARTIDA</a>
-            <a href="index.php?controlador=CMisiones&metodo=mostrarMenuMisiones">GESTIONAR MISIONES</a>
-        </nav>
+            <div class="menu">
+                <a href="index.php?controlador=CObjetos&metodo=mostrarInfoObjetos">GESTIONAR OBJETOS</a>
+                <a href="index.php?controlador=CLugares&metodo=mostrarInfoLugares">GESTIONAR LUGARES</a>
+            </div>
+        </div>
+
 
         <a id="cerrar" href="./index.php?controlador=CPartidas&metodo=cerrarSesion">CERRAR SESIÓN</a>
+
     </main>
 
 </body>
