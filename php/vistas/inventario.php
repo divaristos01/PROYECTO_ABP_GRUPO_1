@@ -11,32 +11,37 @@
     <link rel="stylesheet" href="../css/estilos.css">
 </head>
 
-<body>
+<body id="vista-inventario">
 
-    <main class="inventario">
+    <main id="inventario">
 
-        <section class="zona-inventario">
+        <section id="zonaInventario">
 
-            <h1 class="titulo">Inventario</h1>
+            <h1 id="tituloInventario">Inventario</h1>
 
-            <div class="grilla" id="inventario-grilla" role="list" aria-label="Objetos del inventario"></div>
+            <div id="inventario-grilla" role="list" aria-label="Objetos del inventario"></div>
 
         </section>
 
-        <section class="zona-personaje">
+        <section id="zonaPersonaje">
 
-            <h2 class="nombre-personaje" id="nombre-personaje"></h2>
+            <h2 id="nombre-personaje"><?php
+                if (isset($_SESSION['usuario'])) {
+                    echo htmlspecialchars($_SESSION['usuario']);
+                } else {
+                    echo "Jugador";
+                }
+            ?></h2>
 
-            <div class="retrato">
-                <img id="imagen-personaje" src="../img/personaje-placeholder.svg" alt="Retrato del personaje">
+            <div id="retratoInventario">
+                <img id="imagen-personaje" src="../img/jugador.png" alt="Retrato del personaje">
             </div>
 
         </section>
 
-        <p class="detalle-item" id="detalle-item" aria-live="polite"></p>
+        <p id="detalle-item" aria-live="polite"></p>
 
-        <button class="volver" id="boton-volver" type="button"
-                data-volver="index.php?controlador=CPartidas&metodo=mostrarVentanaJuego&idPartida=<?= $idPartida ?>">Volver</button>
+        <button id="boton-volver" type="button">Volver</button>
 
     </main>
 

@@ -1,12 +1,12 @@
+import { ModeloRelaciones } from "../modelos/ModeloRelaciones.js";
+
 export class ControladorRelaciones {
-    constructor(modelo, vista) {
-        this.modelo = modelo;
+    constructor(vista) {
+        this.modelo = new ModeloRelaciones();
         this.vista = vista;
 
-        // Obtenemos de la URL la partida y, en la ficha, el personaje
-        // (index.php?controlador=CPersonajes&metodo=mostrarFicha&idPersonaje=2&idPartida=0)
         let urlParams = new URLSearchParams(window.location.search);
-        this.idPartida = urlParams.get('idPartida') ?? 1;
+        this.idPartida = urlParams.get('idPartida') || 1;
         this.idPersonaje = urlParams.get('idPersonaje');
     }
 

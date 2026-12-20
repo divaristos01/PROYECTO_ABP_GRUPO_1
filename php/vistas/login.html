@@ -14,6 +14,16 @@
 
         <h2>Iniciar Sesión</h2>
 
+        <?php
+            // Mensaje del controlador (error o cuenta creada)
+            if (isset($datos["error"])) {
+                echo "<p id=\"mensaje-servidor\">" . htmlspecialchars($datos["error"]) . "</p>";
+            }
+            if (isset($datos["exito"])) {
+                echo "<p id=\"mensaje-servidor\" class=\"exito\">" . htmlspecialchars($datos["exito"]) . "</p>";
+            }
+        ?>
+
         <form id="form" action="./index.php?controlador=CPartidas&metodo=iniciarSesion" method="POST">
 
             <label for="usuario">Usuario</label>

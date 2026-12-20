@@ -1,16 +1,18 @@
+import ControladorUsuario from "../controladores/ControladorUsuario.js";
+
 export default class VistaUsuario {
 
-    constructor(controlador, form) {
+    constructor(form) {
 
-        this.controlador = controlador;
         this.form = form;
+        this.controlador = new ControladorUsuario(this);
 
-        // Validar mientras escribimos
+        // Para avisar del error al momento
         this.form.addEventListener("input", (evento) => {
 
             this.comprobarCampo(evento.target);
 
-            // Si cambia la contraseña, comprobar también su repetición
+            // La repetición depende de la contraseña
             if (evento.target.id === "contrasena") {
 
                 let repetir = this.form.querySelector("#repetir");
@@ -21,8 +23,7 @@ export default class VistaUsuario {
             }
         });
 
-        // Validar antes de enviar: si hay errores, no se envía;
-        // si no los hay, el formulario se envía normal a PHP
+        // Si hay errores no se envía a PHP
         this.form.addEventListener("submit", (evento) => {
             let errores = this.controlador.validar(this.form);
 

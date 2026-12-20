@@ -10,7 +10,10 @@
         }
 
         public function obtenerLugares(){
-            $sql = "SELECT * FROM Lugar";
+            // La imagen activa de LugarImagen manda; si no hay, la de Lugar
+            $sql = "SELECT l.idLugar, l.nombre, IFNULL(li.archivo, l.imagen) AS imagen
+                    FROM Lugar l
+                    LEFT JOIN LugarImagen li ON li.idLugar = l.idLugar AND li.activa = 1";
             return $this->ejecutarConsulta($sql, "los lugares");
         }
 
@@ -70,8 +73,7 @@
             return $this->ejecutarConsulta($sql, "los objetos de la partida", $usuario);
         }
 
-        // Ejecuta la consulta y devuelve las filas en un array.
-        // Con prepare + get_result los números llegan como int (no como string).
+        // Con get_result los números llegan como int y no como texto
         private function ejecutarConsulta($sql, $nombre, $usuario=null){
             try{
                 $consulta = $this->conexion->prepare($sql);

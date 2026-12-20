@@ -40,21 +40,25 @@
 
                     switch ($fila["ubicacion"]) {
                         case 1:
-                            $ubicacion = "Orilla";
+                            $ubicacion = "Playa";
                             break;
                         case 2:
-                            $ubicacion = "Bosque";
+                            $ubicacion = "Restos del avión";
                             break;
                         case 3:
-                            $ubicacion = "Mar";
+                            $ubicacion = "Selva";
                             break;
                         case 4:
-                            $ubicacion = "Campamento";
+                            $ubicacion = "Manantial";
+                            break;
+                        case 5:
+                            $ubicacion = "Cueva";
+                            break;
+                        case 6:
+                            $ubicacion = "Acantilado";
                             break;
                     }
 
-                    // El enlace pasa por index.php: el controlador CPartidas recoge el
-                    // idPartida y lo lleva a la vista ventanaJuego.
                     echo "<a href='index.php?controlador=CPartidas&metodo=mostrarVentanaJuego&idPartida=" .
                         (int)$fila["idPartida"] . "&cargar=1'>"
                         . " DÍA " .
@@ -65,7 +69,14 @@
                 }
             ?>
 
-            <a href="./index.php?controlador=CPartidas&metodo=mostrarMenu">Volver</a>
+            <?php
+                // Si vienes del juego, Volver te devuelve a la partida
+                $enlaceVolver = "./index.php?controlador=CPartidas&metodo=mostrarMenu";
+                if (isset($_GET["volver"]) && $_GET["volver"] == "juego" && isset($_GET["idPartida"])) {
+                    $enlaceVolver = "./index.php?controlador=CPartidas&metodo=mostrarVentanaJuego&idPartida=" . (int)$_GET["idPartida"];
+                }
+            ?>
+            <a href="<?php echo $enlaceVolver; ?>">Volver</a>
 
         </section>
 

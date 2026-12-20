@@ -1,11 +1,9 @@
-
 -- ============================================
 -- BASE DE DATOS: SEVEN DAYS
+-- OJO: borra la base de datos si ya existe
 -- =============================================
 
-CREATE DATABASE IF NOT EXISTS isladesierta
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_spanish_ci;
+SET NAMES utf8mb4;
 
 USE isladesierta;
 
@@ -32,7 +30,8 @@ CREATE TABLE Lugar (
 CREATE TABLE Personaje (
     idPersonaje TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
     nombre VARCHAR(15) NOT NULL,
-    sprite VARCHAR(50) NOT NULL,
+    -- LONGBLOB porque el diccionario pide varbinary(MAX)
+    sprite LONGBLOB NOT NULL,
 
     CONSTRAINT pk_personaje
         PRIMARY KEY (idPersonaje)
@@ -114,7 +113,11 @@ CREATE TABLE Usuarios (
     esAdmin BOOLEAN NOT NULL,
 
     CONSTRAINT pk_usuarios
-        PRIMARY KEY (idUsuario)
+        PRIMARY KEY (idUsuario),
+
+    -- para que no se repitan los nombres
+    CONSTRAINT uq_usuarios_jugador
+        UNIQUE (jugador)
 
 ) ENGINE=InnoDB;
 
@@ -196,6 +199,7 @@ CREATE TABLE Objeto (
     idObjeto TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
     nombre VARCHAR(40) NOT NULL,
     descripcion VARCHAR(500) NULL,
+    sprite LONGBLOB NULL,
 
     CONSTRAINT pk_objeto
         PRIMARY KEY (idObjeto)
@@ -272,8 +276,39 @@ CREATE TABLE PartidaObjeto (
 
 
 -- =============================================
--- FK de Opciones.cambiarMision (va aquí porque Misiones
--- se crea después de Opciones)
+-- 12. LUGARIMAGEN
+-- =============================================
+
+CREATE TABLE LugarImagen (
+    idImagen SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    idLugar TINYINT UNSIGNED NOT NULL,
+    archivo VARCHAR(50) NOT NULL,
+    activa BOOLEAN NULL,
+
+    CONSTRAINT pk_lugarimagen
+        PRIMARY KEY (idImagen),
+
+    CONSTRAINT uq_lugarimagen_archivo
+        UNIQUE (idLugar, archivo),
+
+    -- Solo una imagen activa por lugar (las demás van a NULL)
+    CONSTRAINT uq_lugarimagen_activa
+        UNIQUE (idLugar, activa),
+
+    CONSTRAINT chk_lugarimagen_activa
+        CHECK (activa IS NULL OR activa = 1),
+
+    CONSTRAINT fk_lugarimagen_lugar
+        FOREIGN KEY (idLugar)
+        REFERENCES Lugar(idLugar)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+
+) ENGINE=InnoDB;
+
+
+-- =============================================
+-- FK de cambiarMision (aquí porque Misiones se crea después)
 -- =============================================
 
 ALTER TABLE Opciones
@@ -284,10 +319,8 @@ ALTER TABLE Opciones
         ON UPDATE CASCADE;
 
 
-
-USE isladesierta;
-
--- INSERTAR PERSONAJES
+-- =============================================
+-- PERSONAJES
 -- =============================================
 
 INSERT INTO Personaje (nombre, sprite) VALUES
@@ -307,15 +340,37 @@ INSERT INTO Lugar (idLugar, nombre, imagen) VALUES
 (6, 'Acantilado', 'acantilado.png');
 
 -- =============================================
+-- IMÁGENES DE LOS LUGARES
+-- =============================================
+INSERT INTO LugarImagen (idLugar, archivo, activa) VALUES
+(1, 'playa.png', 1),
+(2, 'restos_avion.png', 1),
+(3, 'selva.png', 1),
+(4, 'manantial.png', 1),
+(5, 'cueva.png', 1),
+(6, 'acantilado.png', 1);
+
+-- =============================================
 -- OBJETOS
 -- =============================================
-INSERT INTO Objeto (idObjeto, nombre, descripcion) VALUES
-(1, 'Bengala', 'Una bengala de emergencia del avión. Solo sirve una vez.'),
-(2, 'Mechero', 'Un mechero encontrado entre las rocas. Imprescindible para el fuego.'),
-(3, 'Botiquin', 'Un botiquin con vendas y desinfectante.'),
-(4, 'Hacha', 'Un hacha para cortar madera y construir la balsa.'),
-(5, 'Mapa nautico', 'Muestra una ruta de barcos que pasa cerca de la isla.'),
-(6, 'Radio rota', 'Una radio estropeada. Quiza alguien pueda repararla.');
+-- El lugar y la probabilidad de cada objeto están en js/datos/api.json
+INSERT INTO Objeto (idObjeto, nombre, descripcion, sprite) VALUES
+(1, 'Bengala', 'Una bengala de emergencia del avión. Solo sirve una vez.', 'items/bengala.png'),
+(2, 'Mechero', 'Un mechero encontrado entre las rocas. Imprescindible para el fuego.', 'items/mechero.png'),
+(3, 'Botiquin', 'Un botiquin con vendas y desinfectante.', 'items/botiquin.png'),
+(4, 'Hacha', 'Un hacha para cortar madera y construir la balsa.', 'items/hacha.png'),
+(5, 'Mapa nautico', 'Muestra una ruta de barcos que pasa cerca de la isla.', 'items/mapa_nautico.png'),
+(6, 'Radio rota', 'Una radio estropeada. Quiza alguien pueda repararla.', 'items/radio_rota.png'),
+(7, 'Coco', 'Un coco caído de una palmera. Tiene agua dentro.', 'items/coco.png'),
+(8, 'Caña de pescar', 'Una caña improvisada con un palo y un hilo del avión.', 'items/cana_pescar.png'),
+(9, 'Cigarros', 'Un paquete de cigarros algo húmedo de la tienda del avión.', 'items/cigarros.png'),
+(10, 'Cerveza', 'Una lata de cerveza caliente que ha sobrevivido al accidente.', 'items/cerveza.png'),
+(11, 'Espejo de bolsillo', 'Un espejo pequeño. También sirve para hacer señales con el sol.', 'items/espejo.png'),
+(12, 'Palo', 'Un palo largo y recto. Útil para casi todo.', 'items/palo.png'),
+(13, 'Flor', 'Una flor tropical de colores muy vivos.', 'items/flor.png'),
+(14, 'Brújula', 'Una brújula vieja. La aguja todavía marca el norte.', 'items/brujula.png'),
+(15, 'Joyas', 'Unas joyas antiguas escondidas entre las piedras de la cueva.', 'items/joyas.png'),
+(16, 'Catalejo', 'Un catalejo oxidado. Desde el acantilado se ve muy lejos.', 'items/catalejo.png');
 
 -- =============================================
 -- MISIONES
@@ -392,7 +447,7 @@ INSERT INTO Dialogos (idPersonaje, num_dialogo, mensaje) VALUES
 (2, 26, 'Has cedido la balsa y te quedas con los que no quieren irse. Con el tiempo, esta isla empieza a parecer un hogar.'),
 (4, 27, 'La balsa no aguanta y se hunde. Nos rescatan horas después, empapados y sin hablar. Y la hice yo, que conste.'),
 (1, 28, 'La radio funciona y mi mensaje ha llegado a la patrulla. Naturalmente, ha sido gracias a mi mediación.'),
--- DIALOGOS DE AMBIENTE (sin opciones, no gastan tramo)
+-- DIALOGOS DE AMBIENTE (sin opciones)
 -- Mision 1: Despertar en la isla
 (1, 29, 'Hemos naufragado, que es lo que pasa cuando un avión no llega a su destino. Yo me quedo a la sombra, que alguien tiene que pensar.'),
 (3, 30, 'Este cangrejo dice que no es el primer avión que cae aquí. Bueno, lo dice con las pinzas, pero se le entiende.'),
@@ -468,7 +523,10 @@ INSERT INTO Dialogos (idPersonaje, num_dialogo, mensaje) VALUES
 -- Mision 19: La espera
 (2, 83, 'Sentarse a esperar no es un plan. Si la patrulla pasa hoy, tenemos que hacer algo, lo que sea.'),
 (3, 84, 'Yo tengo la radio y los cocos preparados. Si falla una cosa, probamos la otra. Ese es mi plan B. Y mi plan A.'),
-(4, 85, 'Rajoy tumbado y nosotros mirando al horizonte. Siete días aquí y nada ha cambiado.');
+(4, 85, 'Rajoy tumbado y nosotros mirando al horizonte. Siete días aquí y nada ha cambiado.'),
+-- DIA 1: dos decisiones más para llegar a 3
+(1, 86, 'Ya que estamos aquí, habrá que organizarse. Propongo que alguien busque comida, que alguien busque agua y que yo lo supervise todo. ¿Qué te parece?'),
+(4, 87, 'Esta noche alguien tiene que vigilar el fuego. Yo ya he trabajado bastante por hoy. ¿Te ofreces tú o se lo pedimos a Rajoy?');
 
 -- =============================================
 -- MISIONES <-> DIALOGOS
@@ -501,10 +559,12 @@ INSERT INTO MisionesDialogos (idMision, idPersonaje, num_dialogo) VALUES
 (16, 1, 74), (16, 2, 75), (16, 3, 76),
 (17, 1, 77), (17, 3, 78), (17, 4, 79),
 (18, 1, 80), (18, 2, 81), (18, 3, 82),
-(19, 2, 83), (19, 3, 84), (19, 4, 85);
+(19, 2, 83), (19, 3, 84), (19, 4, 85),
+-- Decisiones extra del dia 1
+(1, 1, 86), (1, 4, 87);
 
 -- =============================================
--- OPCIONES (cambiarMision = mision destino al elegir la opcion)
+-- OPCIONES (cambiarMision = misión a la que lleva)
 -- =============================================
 INSERT INTO Opciones (idPersonaje, num_dialogo, idOpciones, contenido, cambiarMision) VALUES
 -- Dia 1
@@ -570,4 +630,11 @@ INSERT INTO Opciones (idPersonaje, num_dialogo, idOpciones, contenido, cambiarMi
 (4, 18, 3, 'Cederla y quedarte', 26),
 (1, 19, 1, 'Gritar y agitar los brazos', 24),
 (1, 19, 2, 'Probar la radio', 28),
-(1, 19, 3, 'Rendirte', 22);
+(1, 19, 3, 'Rendirte', 22),
+-- Dia 1 (extra): solo cambian la relación
+(1, 86, 1, 'Buscar comida', NULL),
+(1, 86, 2, 'Buscar agua con Metrika', NULL),
+(1, 86, 3, 'Que trabaje él', NULL),
+(4, 87, 1, 'Vigilo yo el fuego', NULL),
+(4, 87, 2, 'Que lo vigile Rajoy', NULL),
+(4, 87, 3, 'Hacer turnos todos', NULL);

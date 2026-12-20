@@ -74,15 +74,6 @@
             return false;
         }
 
-        public function obtenerRespuesta(){
-            $sql="SELECT * FROM Dialogos";
-            $resultado=$this->conexion->query($sql);
-            if($resultado->num_rows==0){
-                $this->error="NO HAY DIALOGOS DISPONIBLES";
-            }elseif($resultado->num_rows>=1){
-                return $resultado;
-            }
-        }
         public function obtenerImagenPersonaje($idPersonaje) {
             $sql = "SELECT sprite FROM Personajes WHERE idPersonaje = '" . $idPersonaje . "'";
             $resultado = $this->conexion->query($sql);
@@ -90,7 +81,7 @@
                 $fila = $resultado->fetch_assoc();
                 return $fila['sprite'];
             } else {
-                return null; // O maneja el caso en que no haya resultados
+                return null;
             }
         }
         public function getMision($idPartida) {
@@ -100,7 +91,7 @@
                 $fila = $resultado->fetch_assoc();
                 return $fila['mision'];
             } else {
-                return null; // O maneja el caso en que no haya resultados
+                return null;
             }
         }
 
@@ -110,7 +101,7 @@
             if ($resultado && $resultado->num_rows > 0) {
                 return $resultado->fetch_assoc();
             } else {
-                return null; // O maneja el caso en que no haya resultados
+                return null;
             }
         }
     }

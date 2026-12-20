@@ -1,97 +1,46 @@
-export default class ControladorInventario {
+import { ModeloInventario } from "../modelos/ModeloInventario.js";
 
-    constructor(modelo) {
-        this.modelo = modelo;
+// Todo pasa por index.php
+const RUTA_JUEGO = "index.php?controlador=CPartidas&metodo=mostrarVentanaJuego";
 
-        this.inventario = [];
-        this.personaje = { nombre: "", imagen: "" };
+export class ControladorInventario {
+    constructor(vista) {
+        this.modelo = new ModeloInventario();
+        this.vista = vista;
+
+        let urlParams = new URLSearchParams(window.location.search);
+        this.idPartida = urlParams.get('idPartida') || 1;
     }
 
-    // Carga los datos y devuelve el estado que consume la vista
-    async iniciar() {
-
-        const datos = await this.modelo.cargar();
-
-        this.inventario = datos.inventario.map((item) => ({ ...item }));
-        this.personaje = { ...datos.personaje };
-
-        return this.estado();
+    async obtenerDatos() {
+        try {
+            await this.modelo.sacarDatos();
+            if (this.vista) {
+                this.vista.visualizarDatos();
+            } else {
+                console.error("Controlador: La vista no está asignada todavía.");
+            }
+        } catch (error) {
+            console.error("Controlador Error:", error);
+        }
     }
 
-    estado() {
+    obtenerHuecos() {
+        let huecos = this.modelo.obtenerObjetos(this.idPartida).slice(0, this.modelo.capacidad);
+        while (huecos.length < this.modelo.capacidad) {
+            huecos.push(null);
+        }
+        return huecos;
+    }
 
+    obtenerPlaceholders() {
         return {
-            personaje: this.personaje,
-            slots: this.obtenerSlots(),
-            placeholderItem: this.modelo.placeholderItem,
-            placeholderPersonaje: this.modelo.placeholderPersonaje
+            item: this.modelo.placeholderItem,
+            personaje: this.modelo.placeholderPersonaje
         };
     }
 
-    // Rellena con huecos vacíos hasta completar la capacidad
-    obtenerSlots() {
-
-        const slots = this.inventario.slice(0, this.modelo.capacidad);
-
-        while (slots.length < this.modelo.capacidad) {
-            slots.push(null);
-        }
-
-        return slots;
+    obtenerUrlVolver() {
+        return `${RUTA_JUEGO}&idPartida=${this.idPartida}`;
     }
-
-    // Añade un objeto, apilándolo si ya existe uno igual
-    agregar(item) {
-
-        const existente = this.inventario.find(
-            (guardado) => guardado.id === item.id && guardado.cantidad < this.modelo.maxPila
-        );
-
-        if (existente) {
-            existente.cantidad += 1;
-            return true;
-        }
-
-        if (this.inventario.length >= this.modelo.capacidad) {
-            return false;
-        }
-
-        this.inventario.push({ cantidad: 1, ...item });
-        return true;
-    }
-
-    quitar(indice, cantidad = 1) {
-
-        const item = this.inventario[indice];
-
-        if (!item) {
-            return null;
-        }
-
-        item.cantidad -= cantidad;
-
-        if (item.cantidad <= 0) {
-            this.inventario.splice(indice, 1);
-        }
-
-        return item;
-    }
-
-    usar(indice) {
-
-        const item = this.inventario[indice];
-
-        if (!item || !item.usable) {
-            return { exito: false, mensaje: "Ese objeto no se puede usar." };
-        }
-
-        this.quitar(indice, 1);
-
-        return {
-            exito: true,
-            mensaje: `Has usado ${item.nombre}.`,
-            estado: this.estado()
-        };
-    }
-
 }

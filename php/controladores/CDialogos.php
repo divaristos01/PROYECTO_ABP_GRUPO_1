@@ -44,11 +44,5 @@
             }
             return "EL DIALOGO SE HA ELIMINADO CORRECTAMENTE";
         }
-
-        public function obtenerRespuesta(){
-            $objDialogo=new Dialogos();
-            $datos=$objDialogo->obtenerRespuesta();
-            return $datos;
-        }
     }
 ?>

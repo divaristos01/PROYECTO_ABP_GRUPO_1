@@ -21,7 +21,7 @@
                 "PartidaObjeto"         => $objEscena->obtenerObjetosPartida($usuario)
             ];
 
-            $this->vista="vistas/json.php";
+            $this->vista="json";
             return $datos;
         }
     }

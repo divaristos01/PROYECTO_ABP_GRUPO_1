@@ -19,11 +19,11 @@
                 $this->guardarPersonajes($id, $datos['personajes']);
                 $this->guardarObjetos($id, $datos['objetos']);
 
-                $this->conexion->commit();   // todo ha ido bien: se guarda
+                $this->conexion->commit();
                 return $id;
 
             }catch(Exception $e){
-                $this->conexion->rollback(); // algo ha fallado: no se guarda nada
+                $this->conexion->rollback();  // si algo falla no se guarda nada a medias
                 $this->error = "Error al guardar: " . $e->getMessage();
                 return false;
             }
@@ -35,11 +35,11 @@
                 SELECT idUsuario, ?, ?, ?, ? FROM Usuarios WHERE jugador=?");
             $consulta->bind_param("iiiis", $p['tramos'], $p['diaSemana'], $p['ubicacion'], $p['ramaHistoria'], $jugador);
             $consulta->execute();
-            return $this->conexion->insert_id; // el id nuevo
+            return $this->conexion->insert_id;
         }
 
         private function actualizarPartida($p, $jugador){
-            // Primero comprobamos que la partida es de este jugador
+            // Para que nadie guarde encima de una partida de otro
             $consulta = $this->conexion->prepare(
                 "SELECT idPartida FROM Partida WHERE idPartida=?
                 AND idUsuario=(SELECT idUsuario FROM Usuarios WHERE jugador=?)");
@@ -57,7 +57,6 @@
         }
 
         private function guardarPersonajes($id, $personajes){
-            // Borramos los anteriores e insertamos los actuales
             $consulta = $this->conexion->prepare("DELETE FROM personajePartidaLugar WHERE idPartida=?");
             $consulta->bind_param("i", $id);
             $consulta->execute();
@@ -79,7 +78,7 @@
             $consulta = $this->conexion->prepare(
                 "INSERT INTO PartidaObjeto (idPartida, idObjeto, estado) VALUES (?, ?, ?)");
             foreach($objetos as $o){
-                $consulta->bind_param("iis", $id, $o['idObjeto'], $o['estado']);
+                $consulta->bind_param("iii", $id, $o['idObjeto'], $o['estado']);
                 $consulta->execute();
             }
         }
@@ -188,8 +187,24 @@
             }
         }
 
+        public function borrarCuenta($usuario, $contrasena) {
+            if (!$this->iniciarSesion($usuario, $contrasena)) {
+                return false;
+            }
+            try{
+                $consulta = $this->conexion->prepare("DELETE FROM Usuarios WHERE jugador = ?");
+                $consulta->bind_param("s", $usuario);
+                $consulta->execute();
+                $consulta->close();
+                return true;
+            }catch(mysqli_sql_exception $e){
+                $this->error="Error al borrar la cuenta: " . $e->getMessage();
+                return false;
+            }
+        }
+
         public function registrarUsuario($usuario, $contrasena) {
-            $sql = "INSERT INTO Usuarios (jugador, password) VALUES (?, ?)";
+            $sql = "INSERT INTO Usuarios (jugador, password, esAdmin) VALUES (?, ?, 0)";
 
             try{
                 $contrasena = password_hash($contrasena, PASSWORD_DEFAULT);

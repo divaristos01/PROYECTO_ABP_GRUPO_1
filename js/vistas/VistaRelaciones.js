@@ -1,14 +1,16 @@
-// Ruta de las imágenes, relativa a php/index.php (que es quien carga la vista)
+import { ControladorRelaciones } from "../controladores/ControladorRelaciones.js";
+
+// Relativa a php/index.php, que es quien carga la vista
 const RUTA_IMG = "../img/";
 
 export class VistaRelaciones {
     controlador;
 
-    constructor(controlador) {
-        this.controlador = controlador;
+    constructor() {
+        this.controlador = new ControladorRelaciones(this);
+        this.controlador.obtenerDatos();
     }
 
-    // La llama el controlador cuando ya tiene los datos
     visualizarDatos() {
         this.ponerEnlaces();
 
@@ -19,7 +21,7 @@ export class VistaRelaciones {
         }
     }
 
-    // Añade la partida a los enlaces para no perderla al ir y volver
+    // Para no perder la partida al ir y volver
     ponerEnlaces() {
         let idPartida = this.controlador.idPartida;
 
@@ -27,20 +29,21 @@ export class VistaRelaciones {
             enlace.href += "&idPartida=" + idPartida;
         });
 
-        // ficha → lista de relaciones, y lista de relaciones → juego
-        // (el href de cada vista ya apunta a su index.php, aquí solo se añade la partida)
         let volver = document.getElementById("enlace-volver");
         volver.href += "&idPartida=" + idPartida;
     }
 
-    // Lista de relaciones: una barrita y un porcentaje debajo de cada personaje
     visualizarLista() {
         let personajes = this.controlador.obtenerPersonajes();
 
         personajes.forEach((personaje, i) => {
-            let barra = document.querySelector(`.barra-lista[data-id-personaje="${personaje.idPersonaje}"]`);
-            let texto = document.querySelector(`.porcentaje-lista[data-id-personaje="${personaje.idPersonaje}"]`);
+            // Los ids de relaciones.html llevan el id del personaje
+            let barra = document.getElementById("barra-" + personaje.idPersonaje);
+            let texto = document.getElementById("porcentaje-" + personaje.idPersonaje);
             if (!barra || !texto) return;
+
+            let estado = document.getElementById("estado-" + personaje.idPersonaje);
+            this.mostrarEstado(estado, barra.closest(".personaje"), personaje.vivo);
 
             if (personaje.relacion === null) {
                 texto.textContent = "--";
@@ -50,7 +53,7 @@ export class VistaRelaciones {
             let nivel = barra.querySelector(".nivel-lista");
             this.colorear(nivel, personaje.relacion);
 
-            // se llenan una detrás de otra
+            // Una detrás de otra para que se note la animación
             setTimeout(() => {
                 nivel.style.width = personaje.relacion + "%";
                 this.contar(texto, personaje.relacion);
@@ -62,7 +65,6 @@ export class VistaRelaciones {
         }
     }
 
-    // Ficha de un personaje: nombre, imagen, gustos y la barra de relación
     visualizarFicha() {
         let personaje = this.controlador.obtenerPersonaje();
 
@@ -88,6 +90,9 @@ export class VistaRelaciones {
         });
         lista.replaceChildren(...elementos);
 
+        this.mostrarEstado(document.getElementById("estado"),
+                           document.getElementById("retrato"), personaje.vivo);
+
         let nivel = document.getElementById("nivel");
         let porcentaje = document.getElementById("porcentaje");
 
@@ -97,7 +102,6 @@ export class VistaRelaciones {
             return;
         }
 
-        // la barra sube desde 0 hasta la relación y el número cuenta a la vez
         this.colorear(nivel, personaje.relacion);
         nivel.style.height = "0%";
         setTimeout(() => {
@@ -106,7 +110,17 @@ export class VistaRelaciones {
         }, 300);
     }
 
-    // Color según lo buena que sea la relación
+    mostrarEstado(texto, contenedor, vivo) {
+        if (!texto || vivo === null) return;
+        if (vivo) {
+            texto.textContent = "Vivo";
+        } else {
+            texto.textContent = "Muerto";
+        }
+        texto.classList.toggle("muerto", !vivo);
+        if (contenedor) contenedor.classList.toggle("muerto", !vivo);
+    }
+
     colorear(nivel, relacion) {
         if (relacion >= 70) {
             nivel.classList.add("alta");
@@ -115,7 +129,6 @@ export class VistaRelaciones {
         }
     }
 
-    // El número sube de 0 hasta el valor en 1 segundo
     contar(elemento, valor) {
         let inicio = null;
         let paso = momento => {

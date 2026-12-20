@@ -10,29 +10,20 @@
     <link rel="stylesheet" href="../css/estilos.css">
 </head>
 
-<body id="ventana-juego" class="vista-mapa">
-
-    <header>
-        <nav>
-            <a href="index.php?controlador=CPartidas&metodo=mostrarMapa&idPartida=<?= $idPartida ?>">Mapa</a>
-            <a>Misiones</a>
-            <a>Mañana</a>
-            <a href="index.php?controlador=CPartidas&metodo=visualizarCargarPartidas">Partida</a>
-        </nav>
-    </header>
+<body id="ventana-juego">
 
     <main>
 
-        <section class="mapa" id="mapa" data-id-partida="<?= $idPartida ?>">
+        <section id="mapa">
 
-            <p class="mapa-ayuda">Elige a dónde quieres ir</p>
+            <p id="mapaAyuda">Elige a dónde quieres ir</p>
 
-            <div class="mapa-imagen">
+            <div id="mapaImagen">
                 <img src="../img/Mapa.png" alt="Mapa de la isla">
-                <div class="mapa-lugares" id="mapaLugares"></div>
+                <div id="mapaLugares"></div>
             </div>
 
-            <a class="mapa-volver" href="index.php?controlador=CPartidas&metodo=mostrarVentanaJuego&idPartida=<?= $idPartida ?>">Volver</a>
+            <a id="mapaVolver" href="index.php?controlador=CPartidas&metodo=mostrarVentanaJuego&idPartida=<?= $idPartida ?>">Volver</a>
         </section>
 
         <script type="module" src="../js/app.js"></script>

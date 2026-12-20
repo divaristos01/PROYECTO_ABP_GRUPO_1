@@ -15,26 +15,32 @@
 
     <header>
         <nav>
-            <a data-con-partida href="index.php?controlador=CPartidas&metodo=mostrarMapa&idPartida=<?= $idPartida ?>">Mapa</a>
-            <a>Misiones</a>
-            <a id="btnDia" href="index.php?controlador=CPartidas&metodo=mostrarVentanaJuego&idPartida=<?= $idPartida ?>">Mañana</a>
+            <a id="enlaceMapa" href="index.php?controlador=CPartidas&metodo=mostrarMapa&idPartida=<?= $idPartida ?>">Mapa</a>
+            <a id="enlaceMisiones" href="index.php?controlador=CPartidas&metodo=mostrarMisiones&idPartida=<?= $idPartida ?>">Misiones</a>
+            <a id="btnMenu" href="index.php?controlador=CPartidas&metodo=mostrarMenu">Menú principal</a>
             <a id="btnGuardar" href="index.php?controlador=CPartidas&metodo=mostrarVentanaJuego&idPartida=<?= $idPartida ?>">Guardar</a>
-            <a href="index.php?controlador=CPartidas&metodo=visualizarCargarPartidas">Partida</a>
+            <a id="enlaceCargar" href="index.php?controlador=CPartidas&metodo=visualizarCargarPartidas&volver=juego&idPartida=<?= $idPartida ?>">Cargar partida</a>
         </nav>
     </header>
 
     <main>
 
-        <section class="escena" id="escena">
+        <section id="escena">
 
-            <div class="tiempo">
+            <div id="tiempo">
                 <span id="reloj"></span>
-                <button id="btnTramo">Pasar tramo</button>
+                <button id="btnRecoger">Buscar objeto</button>
+                <button id="btnDar">Dar objeto</button>
+                <!-- Solo sale si hoy falta la misión -->
+                <p id="avisoMision" style="display:none"></p>
             </div>
 
-            <div class="personaje"></div>
+            <!-- Lo rellena VistaEscena.js al pulsar Dar objeto -->
+            <div id="panelDar" style="display:none"></div>
 
-            <div class="dialogos">
+            <div id="personajesEscena"></div>
+
+            <div id="dialogos">
 
                 <div class="dialogo" id="opcion1" style="display:none">
                     <span></span>
@@ -53,25 +59,16 @@
 
             </div>
 
-            <div class="descripcion" id="respuesta" style="display:none"></div>
+            <div id="respuesta" style="display:none"></div>
 
         </section>
 
-        <section class="opciones">
+        <section id="opciones">
 
-            <button type="button" data-con-partida
-                    data-destino="index.php?controlador=CPartidas&metodo=mostrarInventario&idPartida=<?= $idPartida ?>">
-                Inventario
-            </button>
+            <!-- app.js les pone la partida actual -->
+            <button type="button" id="btnInventario">Inventario</button>
 
-            <button type="button" data-con-partida
-                    data-destino="index.php?controlador=CPersonajes&metodo=mostrarRelaciones&idPartida=<?= $idPartida ?>">
-                Relaciones
-            </button>
-
-            <button type="button">
-                Configuración
-            </button>
+            <button type="button" id="btnRelaciones">Relaciones</button>
 
         </section>
 

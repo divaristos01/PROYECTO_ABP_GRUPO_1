@@ -1,19 +1,23 @@
-// Ruta de la ventana de juego. Todo pasa por php/index.php
+import { ModeloEscena } from "../modelos/ModeloEscena.js";
+
+// Todo pasa por index.php
 const RUTA_JUEGO = "index.php?controlador=CPartidas&metodo=mostrarVentanaJuego";
 
 export class ControladorEscena {
-    constructor(modelo, vista) {
-        this.modelo = modelo;
-        this.vista = vista; // Inicialmente puede ser null o venir del app.js
+    constructor(vista) {
+        this.modelo = new ModeloEscena();
+        this.vista = vista;
 
-        // Obtenemos de la URL si es una partida nueva
-        // (index.php?controlador=CPartidas&metodo=mostrarVentanaJuego&nueva=1)
-        // o el id de la partida a cargar (...&metodo=mostrarVentanaJuego&idPartida=1)
         let urlParams = new URLSearchParams(window.location.search);
         this.nueva = urlParams.get('nueva') == 1;
-        // cargar=1: viene de la lista de partidas, hay que leerla de la base de datos
+        // cargar=1: viene de la lista de partidas
         this.cargar = urlParams.get('cargar') == 1;
-        this.idPartida = this.nueva ? 0 : (urlParams.get('idPartida') ?? 1);
+        // 0 = partida nueva sin guardar
+        if (this.nueva) {
+            this.idPartida = 0;
+        } else {
+            this.idPartida = urlParams.get('idPartida') || 1;
+        }
     }
 
     async guardarPartida() {
@@ -37,11 +41,16 @@ export class ControladorEscena {
                 console.log('Controlador: Datos recibidos correctamente', datos);
 
                 if (this.nueva) {
-                    // Si se recarga la página, que siga en esta partida y no cree otra
+                    // Para que al recargar no se cree otra partida
                     history.replaceState(null, "", `${RUTA_JUEGO}&idPartida=0`);
                 } else if (this.cargar) {
-                    // Si se recarga la página, que no se pierda lo jugado desde que se cargó
+                    // Para que al recargar no se pierda lo jugado
                     history.replaceState(null, "", `${RUTA_JUEGO}&idPartida=${this.idPartida}`);
+                }
+
+                // Por si se guardó estando ya en un final
+                if (this.modelo.obtenerPartida(this.idPartida) && this.modelo.historiaTerminada(this.idPartida)) {
+                    this.modelo.actualizarPartida(this.idPartida, { terminada: true });
                 }
 
                 if (this.vista) {
@@ -61,12 +70,55 @@ export class ControladorEscena {
         return this.modelo.obtenerMomento(this.idPartida);
     }
 
+    // Cada acción gasta un tramo
     pasarTramo() {
-        return this.modelo.avanzarTramo(this.idPartida);
+        this.modelo.avanzarTramo(this.idPartida);
+        if (this.modelo.historiaTerminada(this.idPartida)) {
+            this.modelo.actualizarPartida(this.idPartida, { terminada: true });
+        }
+        return this.obtenerMomento();
     }
 
-    pasarDia() {
-        return this.modelo.avanzarDia(this.idPartida);
+    // Para el aviso de debajo del reloj
+    estadoMisionHoy() {
+        let hechas = 0;
+        if (this.modelo.misionCompletadaHoy(this.idPartida)) {
+            hechas = 1;
+        }
+        return {
+            hechas: hechas,
+            pendiente: this.modelo.obtenerMisionPendiente(this.idPartida)
+        };
+    }
+
+    esDeNoche() {
+        return this.obtenerMomento().tramo >= 3;
+    }
+
+    // Obliga a completar una misión al día
+    misionObligatoria() {
+        const { terminada } = this.obtenerMomento();
+        if (terminada || !this.esDeNoche()) return null;
+        if (this.modelo.misionCompletadaHoy(this.idPartida)) return null;
+        return this.modelo.obtenerMisionPendiente(this.idPartida);
+    }
+
+    // Buscar gasta el tramo aunque no se encuentre nada
+    recogerObjeto() {
+        const bloqueo = this.misionObligatoria();
+        if (bloqueo) return { bloqueo };
+
+        const resultado = this.modelo.recogerObjeto(this.idPartida);
+        if (resultado) this.pasarTramo();
+        return resultado;
+    }
+
+    obtenerObjetosJugador() {
+        return this.modelo.obtenerObjetosJugador(this.idPartida);
+    }
+
+    darObjeto(idObjeto, idPersonaje) {
+        return this.modelo.darObjeto(this.idPartida, idObjeto, idPersonaje);
     }
 
     obtenerEscenaActual() {
@@ -81,24 +133,31 @@ export class ControladorEscena {
     }
 
     obtenerDialogo(idPersonaje) {
-        return this.modelo.obtenerDialogoSiguiente(this.idPartida, idPersonaje);
+        const dialogo = this.modelo.obtenerDialogoSiguiente(this.idPartida, idPersonaje);
+        if (dialogo) {
+            return dialogo;
+        }
+        return this.modelo.obtenerCharla(this.idPartida, idPersonaje);
+    }
+
+    // La charla no gasta tiempo
+    terminarCharla(idPersonaje) {
+        return this.modelo.subirRelacionCharla(this.idPartida, idPersonaje);
     }
 
     registrarDecision(idPersonaje, numDialogo, idOpciones) {
-        const decisionesAntes = this.modelo.datos.Decisiones?.length ?? 0;
+        const decisionesAntes = this.modelo.datos.Decisiones.length;
         let cambios = this.modelo.registrarDecision(
             this.idPartida, idPersonaje, numDialogo, idOpciones
         );
-        const registrada = (this.modelo.datos.Decisiones?.length ?? 0) > decisionesAntes;
+        const registrada = this.modelo.datos.Decisiones.length > decisionesAntes;
 
-        // Una opción válida consume UN TRAMO, nunca un día completo.
-        // avanzarTramo() ya se encarga de pasar de noche a la mañana siguiente
-        // cuando corresponda, y también actualiza las ubicaciones según rutina.json.
+        // Solo elegir una opción gasta el tramo
         if (registrada && idOpciones !== null && idOpciones !== undefined) {
             this.pasarTramo();
         }
 
-        // Comprobar el final después de registrar la decisión y avanzar el tramo.
+        // Por si con esta decisión se ha llegado a un final
         if (registrada && this.modelo.historiaTerminada(this.idPartida)) {
             this.modelo.actualizarPartida(this.idPartida, { terminada: true });
         }

@@ -18,5 +18,11 @@
     $CControlador = new $controlador;
     $datos = $CControlador->$metodo();
 
-    include __DIR__ . "/" . $CControlador->vista;
+    // "json" es para las peticiones del JavaScript, no para una página
+    if($CControlador->vista === "json"){
+        header("Content-Type: application/json; charset=utf-8");
+        echo json_encode($datos, JSON_UNESCAPED_UNICODE);
+    }else{
+        include __DIR__ . "/" . $CControlador->vista;
+    }
 ?>
