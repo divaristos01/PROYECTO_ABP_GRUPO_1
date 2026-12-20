@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Seven Days</title>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <main class="contenedor">
+
+        <h2>Iniciar Sesión</h2>
+
+        <?php
+            // Mensaje del controlador (error o cuenta creada)
+            if (isset($datos["error"])) {
+                echo "<p id=\"mensaje-servidor\">" . htmlspecialchars($datos["error"]) . "</p>";
+            }
+            if (isset($datos["exito"])) {
+                echo "<p id=\"mensaje-servidor\" class=\"exito\">" . htmlspecialchars($datos["exito"]) . "</p>";
+            }
+        ?>
+
+        <form id="form" action="./index.php?controlador=CPartidas&metodo=iniciarSesion" method="POST">
+
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" name="usuario">
+            <small id="error-usuario"></small>
+
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" name="contrasena">
+            <small id="error-contrasena"></small>
+
+            <button type="submit" class="entrar">Entrar</button>
+
+            <div>
+
+
+                <a class="entrar" href="./index.php?controlador=CPartidas&metodo=mostrarBorrarCuenta">Borrar cuenta</a>
+
+                <a class="entrar" href="./index.php?controlador=CPartidas&metodo=mostrarRegistro">Registrarse</a>
+
+            </div>
+
+        </form>
+        <script  type="module" src="../js/app.js"></script>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RELACIONES</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body id="vista-relaciones">
+    <header>
+        <h1>Relaciones</h1>
+    </header>
+
+    <main>
+        <section id="personajes">
+            <article class="personaje" id="rajoy">
+                <a href="index.php?controlador=CPersonajes&metodo=mostrarFicha&idPersonaje=1">
+                    <img src="../img/rajoy.png" alt="Rajoy">
+                    Rajoy
+                </a>
+                <div class="barra-lista" id="barra-1"><div class="nivel-lista"></div></div>
+                <p class="porcentaje-lista" id="porcentaje-1"></p>
+                <p class="estado-lista" id="estado-1"></p>
+            </article>
+
+            <article class="personaje" id="barajas">
+                <a href="index.php?controlador=CPersonajes&metodo=mostrarFicha&idPersonaje=3">
+                    <img src="../img/barajas.png" alt="Barajas">
+                    Barajas
+                </a>
+                <div class="barra-lista" id="barra-3"><div class="nivel-lista"></div></div>
+                <p class="porcentaje-lista" id="porcentaje-3"></p>
+                <p class="estado-lista" id="estado-3"></p>
+            </article>
+
+            <article class="personaje" id="metrika">
+                <a href="index.php?controlador=CPersonajes&metodo=mostrarFicha&idPersonaje=2">
+                    <img src="../img/metrika.png" alt="Metrika">
+                    Metrika
+                </a>
+                <div class="barra-lista" id="barra-2"><div class="nivel-lista"></div></div>
+                <p class="porcentaje-lista" id="porcentaje-2"></p>
+                <p class="estado-lista" id="estado-2"></p>
+            </article>
+
+            <article class="personaje" id="ester">
+                <a href="index.php?controlador=CPersonajes&metodo=mostrarFicha&idPersonaje=4">
+                    <img src="../img/ester_exposito.png" alt="Ester Expósito">
+                    Ester Expósito
+                </a>
+                <div class="barra-lista" id="barra-4"><div class="nivel-lista"></div></div>
+                <p class="porcentaje-lista" id="porcentaje-4"></p>
+                <p class="estado-lista" id="estado-4"></p>
+            </article>
+
+            <div id="volver">
+                <a id="enlace-volver" href="index.php?controlador=CPartidas&metodo=mostrarVentanaJuego">Volver</a>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../js/app.js"></script>
+</body>
+</html>

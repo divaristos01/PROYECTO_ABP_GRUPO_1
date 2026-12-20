@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrar cuenta - Seven Days</title>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <main class="contenedor">
+
+        <h2>Borrar cuenta</h2>
+
+        <?php
+            // Mensaje del controlador (error o cuenta creada)
+            if (isset($datos["error"])) {
+                echo "<p id=\"mensaje-servidor\">" . htmlspecialchars($datos["error"]) . "</p>";
+            }
+            if (isset($datos["exito"])) {
+                echo "<p id=\"mensaje-servidor\" class=\"exito\">" . htmlspecialchars($datos["exito"]) . "</p>";
+            }
+        ?>
+
+        <form id="form" action="./index.php?controlador=CPartidas&metodo=borrarCuenta" method="POST" novalidate>
+
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" name="usuario" required>
+            <small id="error-usuario">Introduce tu usuario.</small>
+
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" name="contrasena" required>
+            <small id="error-contrasena">Introduce tu contraseña.</small>
+
+            <label>
+                <input type="checkbox" id="confirmar" name="confirmar" required>
+                Confirmo que quiero borrar mi cuenta.
+            </label>
+            <small id="error-confirmar">Debes confirmar que quieres eliminar tu cuenta.</small>
+
+            <button type="submit" class="entrar">Borrar cuenta</button>
+
+            <div>
+
+
+                <a class="entrar" href="./index.php?controlador=CPartidas&metodo=mostrarRegistro">Registrarse</a>
+
+                <a class="entrar" href="./index.php?controlador=CPartidas&metodo=mostrarLogin">Iniciar sesión</a>
+
+            </div>
+
+        </form>
+        <script  type="module" src="../js/app.js"></script>
+    </main>
+
+</body>
+</html>
+
