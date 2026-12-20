@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Borrar cuenta - Seven Days</title>
     <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../css/login.css">
+    <link rel="stylesheet" href="../css/estilos.css">
 </head>
 <body>
 
@@ -14,7 +14,17 @@
 
         <h2>Borrar cuenta</h2>
 
-        <form id="form" action="borrar_cuenta.php" method="POST" novalidate>
+        <?php
+            // Mensaje del controlador (error o cuenta creada)
+            if (isset($datos["error"])) {
+                echo "<p id=\"mensaje-servidor\">" . htmlspecialchars($datos["error"]) . "</p>";
+            }
+            if (isset($datos["exito"])) {
+                echo "<p id=\"mensaje-servidor\" class=\"exito\">" . htmlspecialchars($datos["exito"]) . "</p>";
+            }
+        ?>
+
+        <form id="form" action="./index.php?controlador=CPartidas&metodo=borrarCuenta" method="POST" novalidate>
 
             <label for="usuario">Usuario</label>
             <input type="text" id="usuario" name="usuario" required>
@@ -32,12 +42,17 @@
 
             <button type="submit" class="entrar">Borrar cuenta</button>
 
-            <div class="botones">
-                <input type="button" value="Volver" onclick="window.location.href='login.html'">
+            <div>
+
+
+                <a class="entrar" href="./index.php?controlador=CPartidas&metodo=mostrarRegistro">Registrarse</a>
+
+                <a class="entrar" href="./index.php?controlador=CPartidas&metodo=mostrarLogin">Iniciar sesión</a>
+
             </div>
 
         </form>
-        <script src="../js/app.js"></script>
+        <script  type="module" src="../js/app.js"></script>
     </main>
 
 </body>

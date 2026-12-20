@@ -5,6 +5,84 @@
     class Partidas extends Conexion{
         public $error="";
 
+        public function guardarPartida($datos, $jugador){
+            try{
+                $this->conexion->begin_transaction();
+
+                $p = $datos['partida'];
+                if($p['idPartida'] == 0){
+                    $id = $this->insertarPartida($p, $jugador);
+                }else{
+                    $id = $this->actualizarPartida($p, $jugador);
+                }
+
+                $this->guardarPersonajes($id, $datos['personajes']);
+                $this->guardarObjetos($id, $datos['objetos']);
+
+                $this->conexion->commit();
+                return $id;
+
+            }catch(Exception $e){
+                $this->conexion->rollback();  // si algo falla no se guarda nada a medias
+                $this->error = "Error al guardar: " . $e->getMessage();
+                return false;
+            }
+        }
+
+        private function insertarPartida($p, $jugador){
+            $consulta = $this->conexion->prepare(
+                "INSERT INTO Partida (idUsuario, tramos, diaSemana, ubicacion, ramaHistoria)
+                SELECT idUsuario, ?, ?, ?, ? FROM Usuarios WHERE jugador=?");
+            $consulta->bind_param("iiiis", $p['tramos'], $p['diaSemana'], $p['ubicacion'], $p['ramaHistoria'], $jugador);
+            $consulta->execute();
+            return $this->conexion->insert_id;
+        }
+
+        private function actualizarPartida($p, $jugador){
+            // Para que nadie guarde encima de una partida de otro
+            $consulta = $this->conexion->prepare(
+                "SELECT idPartida FROM Partida WHERE idPartida=?
+                AND idUsuario=(SELECT idUsuario FROM Usuarios WHERE jugador=?)");
+            $consulta->bind_param("is", $p['idPartida'], $jugador);
+            $consulta->execute();
+            if(!$consulta->get_result()->fetch_assoc()){
+                throw new Exception("Esa partida no es tuya o no existe.");
+            }
+
+            $consulta = $this->conexion->prepare(
+                "UPDATE Partida SET tramos=?, diaSemana=?, ubicacion=?, ramaHistoria=? WHERE idPartida=?");
+            $consulta->bind_param("iiiii", $p['tramos'], $p['diaSemana'], $p['ubicacion'], $p['ramaHistoria'], $p['idPartida']);
+            $consulta->execute();
+            return $p['idPartida'];
+        }
+
+        private function guardarPersonajes($id, $personajes){
+            $consulta = $this->conexion->prepare("DELETE FROM personajePartidaLugar WHERE idPartida=?");
+            $consulta->bind_param("i", $id);
+            $consulta->execute();
+
+            $consulta = $this->conexion->prepare(
+                "INSERT INTO personajePartidaLugar (idPartida, idPersonaje, idLugar, vivo, relacion)
+                VALUES (?, ?, ?, ?, ?)");
+            foreach($personajes as $x){
+                $consulta->bind_param("iiiis", $id, $x['idPersonaje'], $x['idLugar'], $x['vivo'], $x['relacion']);
+                $consulta->execute();
+            }
+        }
+
+        private function guardarObjetos($id, $objetos){
+            $consulta = $this->conexion->prepare("DELETE FROM PartidaObjeto WHERE idPartida=?");
+            $consulta->bind_param("i", $id);
+            $consulta->execute();
+
+            $consulta = $this->conexion->prepare(
+                "INSERT INTO PartidaObjeto (idPartida, idObjeto, estado) VALUES (?, ?, ?)");
+            foreach($objetos as $o){
+                $consulta->bind_param("iii", $id, $o['idObjeto'], $o['estado']);
+                $consulta->execute();
+            }
+        }
+
         public function visualizarCargarPartidas(){
             $sql = "SELECT p.*
                     FROM Partida p
@@ -56,6 +134,31 @@
             }
         }
 
+        public function borrarPartida($idPartida, $jugador){
+            $sql="DELETE FROM Partida
+                  WHERE idPartida=?
+                  AND idUsuario=(SELECT idUsuario FROM Usuarios WHERE jugador=?)";
+
+            try{
+                $consulta = $this->conexion->prepare($sql);
+                $consulta->bind_param("is", $idPartida, $jugador);
+                $consulta->execute();
+                $borradas = $consulta->affected_rows;
+                $consulta->close();
+
+                if($borradas == 0){
+                    $this->error="No se ha encontrado la partida.";
+                    return false;
+                }
+
+                return true;
+
+            }catch(mysqli_sql_exception $e){
+                $this->error="Error al borrar la partida: " . $e->getMessage();
+                return false;
+            }
+        }
+
         public function iniciarSesion($usuario, $contrasena) {
             $sql = "SELECT * FROM Usuarios WHERE jugador = ?";
 
@@ -84,8 +187,24 @@
             }
         }
 
+        public function borrarCuenta($usuario, $contrasena) {
+            if (!$this->iniciarSesion($usuario, $contrasena)) {
+                return false;
+            }
+            try{
+                $consulta = $this->conexion->prepare("DELETE FROM Usuarios WHERE jugador = ?");
+                $consulta->bind_param("s", $usuario);
+                $consulta->execute();
+                $consulta->close();
+                return true;
+            }catch(mysqli_sql_exception $e){
+                $this->error="Error al borrar la cuenta: " . $e->getMessage();
+                return false;
+            }
+        }
+
         public function registrarUsuario($usuario, $contrasena) {
-            $sql = "INSERT INTO Usuarios (jugador, password) VALUES (?, ?)";
+            $sql = "INSERT INTO Usuarios (jugador, password, esAdmin) VALUES (?, ?, 0)";
 
             try{
                 $contrasena = password_hash($contrasena, PASSWORD_DEFAULT);

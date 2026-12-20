@@ -3,21 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/cargarPartida.css">
-    <title>Cargar Partida</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+<title>Cargar Partida</title>
 </head>
-<body>
+<body id="cargar-partida">
     <main>
 
-        <section>
-            <p>Usuario: <?php echo $_SESSION['usuario']; ?></p>
+        <section id="usuario">
+            <p>Usuario: <?php echo htmlspecialchars($_SESSION['usuario']); ?></p>
         </section>
 
-        <section>
+        <section id="partidas">
             <h2>Cargar Partida</h2>
             <?php
+                if (empty($datos)) {
+                    echo "<p>No tienes partidas guardadas.</p>";
+                    $datos = [];
+                }
+
                 foreach ($datos as $fila) {
+
+                    $tramo = "";
+                    $ubicacion = "";
 
                     switch ($fila["tramos"]) {
                         case 1:
@@ -33,34 +40,46 @@
 
                     switch ($fila["ubicacion"]) {
                         case 1:
-                            $ubicacion = "Orilla";
+                            $ubicacion = "Playa";
                             break;
                         case 2:
-                            $ubicacion = "Bosque";
+                            $ubicacion = "Restos del avión";
                             break;
                         case 3:
-                            $ubicacion = "Mar";
+                            $ubicacion = "Selva";
                             break;
                         case 4:
-                            $ubicacion = "Campamento";
+                            $ubicacion = "Manantial";
+                            break;
+                        case 5:
+                            $ubicacion = "Cueva";
+                            break;
+                        case 6:
+                            $ubicacion = "Acantilado";
                             break;
                     }
 
-                    echo "<a href='../index.php?controlador=CPartidas&metodo=cargarPartida&idPartida=" .
-                        $fila["idPartida"] . "'>" 
-                        ." DÍA " .
-                        $fila["diaSemana"] . " - " .
+                    echo "<a href='index.php?controlador=CPartidas&metodo=mostrarVentanaJuego&idPartida=" .
+                        (int)$fila["idPartida"] . "&cargar=1'>"
+                        . " DÍA " .
+                        (int)$fila["diaSemana"] . " - " .
                         $tramo . " - " .
                         $ubicacion .
                         "</a><br>";
                 }
             ?>
 
-            <a href="./vistas/menu.html">Volver</a>
+            <?php
+                // Si vienes del juego, Volver te devuelve a la partida
+                $enlaceVolver = "./index.php?controlador=CPartidas&metodo=mostrarMenu";
+                if (isset($_GET["volver"]) && $_GET["volver"] == "juego" && isset($_GET["idPartida"])) {
+                    $enlaceVolver = "./index.php?controlador=CPartidas&metodo=mostrarVentanaJuego&idPartida=" . (int)$_GET["idPartida"];
+                }
+            ?>
+            <a href="<?php echo $enlaceVolver; ?>">Volver</a>
 
         </section>
 
     </main>
-
 </body>
 </html>

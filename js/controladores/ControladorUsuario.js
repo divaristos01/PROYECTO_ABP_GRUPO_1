@@ -1,60 +1,54 @@
+import ModeloUsuario from "../modelos/ModeloUsuario.js";
 
 export default class ControladorUsuario {
 
-    constructor(modelo) {
-        this.modelo = modelo;
+    constructor(vista) {
+        this.vista = vista;
+        this.modelo = new ModeloUsuario();
     }
 
-    // VALIDAR FORMULARIO
     validar(form) {
 
-        let datos = {
-            usuario: form.getElementById("usuario")?.value || "",
-            contrasena: form.getElementById("contrasena")?.value || "",
-            repetir: form.getElementById("repetir")?.value || "",
-            confirmar: form.getElementById("confirmar")?.checked || false
-        };
+        // Así sirve para los tres formularios
+        let datos = { usuario: "", contrasena: "", confirmar: false };
+        let usuario = document.getElementById("usuario");
+        let contrasena = document.getElementById("contrasena");
+        let confirmar = document.getElementById("confirmar");
+        if (usuario) datos.usuario = usuario.value;
+        if (contrasena) datos.contrasena = contrasena.value;
+        if (confirmar) datos.confirmar = confirmar.checked;
 
         let accion = form.getAttribute("action");
 
         return this.validarDatos(datos, accion);
     }
 
-    // COMPROBAR LOS DATOS
     validarDatos(datos, accion) {
 
         let errores = {};
 
-        // Usuario
         if (datos.usuario.trim() === "") {
             errores.usuario = "Introduce tu usuario.";
         } else if (datos.usuario.trim().length < 3) {
             errores.usuario = "El usuario debe tener al menos 3 caracteres.";
         }
 
-        // Contraseña
         if (datos.contrasena === "") {
             errores.contrasena = "Introduce tu contraseña.";
         }
 
-        // Registro
-        if (accion === "registro.php") {
+        // Solo el registro exige una contraseña segura
+        if (accion.includes("metodo=registrar")) {
 
             if (datos.contrasena.length < 6) {
                 errores.contrasena = "Mínimo 6 caracteres.";
             } else if (!/[A-Z]/.test(datos.contrasena)) {
                 errores.contrasena = "Debe contener una mayúscula.";
             }
-
-            if (datos.repetir === "") {
-                errores.repetir = "Repite la contraseña.";
-            } else if (datos.repetir !== datos.contrasena) {
-                errores.repetir = "Las contraseñas no coinciden.";
-            }
         }
 
-        // Borrar cuenta
-        if (accion === "borrar_cuenta.php") {
+        // Para no borrar la cuenta sin querer
+        if (accion.includes("metodo=borrarCuenta")) {
 
             if (!datos.confirmar) {
                 errores.confirmar = "Debes confirmar el borrado.";
@@ -64,7 +58,6 @@ export default class ControladorUsuario {
         return errores;
     }
 
-    // PROCESAR FORMULARIO
     async procesar(form) {
 
         let errores = this.validar(form);
@@ -102,7 +95,7 @@ export default class ControladorUsuario {
         }
     }
 
-    // PRUEBAS DE VALIDACIÓN
+    // Pruebas de las validaciones (salen en la consola)
     probarValidaciones() {
 
         let pruebas = [
@@ -114,7 +107,7 @@ export default class ControladorUsuario {
                     contrasena: "SevenDays123",
                     repetir: "SevenDays123"
                 },
-                accion: "registro.php"
+                accion: "./index.php?controlador=CPartidas&metodo=registrar"
             },
 
             {
@@ -124,7 +117,7 @@ export default class ControladorUsuario {
                     contrasena: "SevenDays123",
                     repetir: "SevenDays123"
                 },
-                accion: "registro.php"
+                accion: "./index.php?controlador=CPartidas&metodo=registrar"
             },
 
             {
@@ -134,7 +127,7 @@ export default class ControladorUsuario {
                     contrasena: "Ab1",
                     repetir: "Ab1"
                 },
-                accion: "registro.php"
+                accion: "./index.php?controlador=CPartidas&metodo=registrar"
             },
 
             {
@@ -144,7 +137,7 @@ export default class ControladorUsuario {
                     contrasena: "sevendays123",
                     repetir: "sevendays123"
                 },
-                accion: "registro.php"
+                accion: "./index.php?controlador=CPartidas&metodo=registrar"
             },
 
             {
@@ -154,7 +147,7 @@ export default class ControladorUsuario {
                     contrasena: "SevenDays123",
                     repetir: "SevenDays456"
                 },
-                accion: "registro.php"
+                accion: "./index.php?controlador=CPartidas&metodo=registrar"
             },
 
             {
@@ -164,7 +157,7 @@ export default class ControladorUsuario {
                     contrasena: "SevenDays123",
                     repetir: "SevenDays123"
                 },
-                accion: "registro.php"
+                accion: "./index.php?controlador=CPartidas&metodo=registrar"
             },
 
             {
@@ -174,7 +167,7 @@ export default class ControladorUsuario {
                     contrasena: "SevenDays123",
                     confirmar: false
                 },
-                accion: "borrar_cuenta.php"
+                accion: "./index.php?controlador=CPartidas&metodo=borrarCuenta"
             },
 
             {
@@ -184,7 +177,7 @@ export default class ControladorUsuario {
                     contrasena: "SevenDays123",
                     confirmar: true
                 },
-                accion: "borrar_cuenta.php"
+                accion: "./index.php?controlador=CPartidas&metodo=borrarCuenta"
             }
 
         ];
@@ -196,13 +189,12 @@ export default class ControladorUsuario {
                 prueba.accion
             );
 
-            let resultado = Object.keys(errores).length === 0;
+            let resultado = "ERROR";
+            if (Object.keys(errores).length === 0) {
+                resultado = "CORRECTO";
+            }
 
-            console.log(
-                prueba.nombre,
-                resultado ? "CORRECTO" : "ERROR",
-                errores
-            );
+            console.log(prueba.nombre, resultado, errores);
 
         });
     }

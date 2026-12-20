@@ -1,29 +1,28 @@
 <?php
     session_start();
-    if(!isset($_POST['usuario'])){
-        if(!isset($_SESSION['usuario'])){
-            session_abort();
-            header("Location: ./vistas/login.html");
-            exit;
-        }
+    $controlador = $_GET["controlador"] ?? "CPartidas";
+    $metodo      = $_GET["metodo"] ?? "mostrarLogin";
+
+    $publicos = ["mostrarLogin", "mostrarRegistro", "mostrarBorrarCuenta",
+                 "iniciarSesion", "iniciarSesionAdmin", "registrar", "borrarCuenta"];
+
+    $esPublico = ($controlador === "CPartidas") && in_array($metodo, $publicos, true);
+
+    if(!isset($_SESSION['usuario']) && !$esPublico){
+        $controlador = "CPartidas";
+        $metodo = "mostrarLogin";
     }
-    if(isset($_GET["controlador"])){
-        $controlador=$_GET["controlador"];
+
+    require_once __DIR__ . "/controladores/" . $controlador . ".php";
+
+    $CControlador = new $controlador;
+    $datos = $CControlador->$metodo();
+
+    // "json" es para las peticiones del JavaScript, no para una página
+    if($CControlador->vista === "json"){
+        header("Content-Type: application/json; charset=utf-8");
+        echo json_encode($datos, JSON_UNESCAPED_UNICODE);
     }else{
-        $controlador="CPersonajes";
+        include __DIR__ . "/" . $CControlador->vista;
     }
-
-    //método por defecto
-    if(isset($_GET["metodo"])){
-        $metodo=$_GET["metodo"];
-    }else{
-        $metodo="mostrarInfoPersonaje";
-    }
-
-    require_once "controladores/" . $controlador . ".php";
-
-    $CControlador=new $controlador;
-    $datos=$CControlador->$metodo();
-
-    include $CControlador->vista;
 ?>
